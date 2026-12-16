@@ -38,9 +38,9 @@
   .link-card p { color:var(--muted); font-size:.9rem; }
   .up { display:block; margin-top:26px; color:var(--purple); text-decoration:none; font-size:.9rem; }</style>
 </head>
-<body><div class="wrap"><header><h1><a href='../index.html'>Révisions IFSI</a></h1>
+<body><div class="wrap"><header><h1><a href='../../index.html'>Révisions IFSI</a></h1>
 <p>UE B.1 « Sciences biomédicales »</p></header>
-<div class='crumb'><a href='../index.html'>Accueil</a> › Domaine B « Pratiques cliniques infirmières, qualité et gestion des risques »</div>
+<div class='crumb'><a href='../../index.html'>Accueil</a> › Domaine B « Pratiques cliniques infirmières, qualité et gestion des risques »</div>
 <nav class='cards'><div class='domain'>
 <a class='row' href='antiarythmiques/index.html'>Antiarythmiques<span class='badge todo' data-slug='antiarythmiques'>?</span></a>
 <a class='row' href='antihypertenseurs/index.html'>Antihypertenseurs<span class='badge todo' data-slug='antihypertenseurs'>?</span></a>
@@ -82,9 +82,10 @@
 <a class='row' href='traumas-craniens/index.html'>Traumas crâniens<span class='badge todo' data-slug='traumas-craniens'>?</span></a>
 <a class='row' href='traumas-du-membre-inferieur/index.html'>Traumas du membre inférieur<span class='badge todo' data-slug='traumas-du-membre-inferieur'>?</span></a>
 <a class='row' href='traumas-du-membre-superieur/index.html'>Traumas du membre supérieur<span class='badge todo' data-slug='traumas-du-membre-superieur'>?</span></a>
+<a class='row' href='vieillissement-physiologique-et-pathologique/index.html'>Vieillissement physiologique et pathologique<span class='badge todo' data-slug='vieillissement-physiologique-et-pathologique'>?</span></a>
 </div></nav>
 <script>
-fetch('../stats.json').then(r=>r.json()).then(function(cat){
+fetch('../../stats.json').then(r=>r.json()).then(function(cat){
   var p; try { p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}'); } catch(e){ p={}; }
   document.querySelectorAll('[data-slug]').forEach(function(el){
     var s = el.dataset.slug, q = p[s], read = p['__read__'+s], quizOk = q && q.done;

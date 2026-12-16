@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Vieillissement physiologique et pathologique — IFSI</title>
+<style>
+  :root { --purple:#6d4aff; --purple-dark:#5233cc; --green:#2e9e5b; --red:#d64545; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:24px 16px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  header { text-align:center; margin-bottom:24px; }
+  header h1 { color:var(--purple); font-size:1.6rem; }
+  header p { color:var(--muted); margin-top:6px; font-size:.95rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:24px; margin-bottom:16px; }
+  .meta { display:flex; justify-content:space-between; color:var(--muted); font-size:.9rem; margin-bottom:14px; }
+  .qnum { background:var(--purple); color:#fff; border-radius:999px; padding:2px 12px; font-weight:700; font-size:.85rem; }
+  h2.q { font-size:1.1rem; line-height:1.45; margin-bottom:18px; }
+  .opt { display:block; width:100%; text-align:left; background:#f3f1ff; border:2px solid transparent; border-radius:12px; padding:13px 16px; margin-bottom:10px; cursor:pointer; font-size:.98rem; color:var(--text); transition:all .15s ease; }
+  .opt:hover:not(:disabled) { border-color:var(--purple); }
+  .opt:disabled { cursor:default; opacity:.85; }
+  .opt.correct { background:#e5f6ec; border-color:var(--green); font-weight:700; }
+  .opt.wrong { background:#fdeaeb; border-color:var(--red); }
+  .expl { display:none; background:#fffbe8; border-left:4px solid #e5b800; padding:12px 14px; border-radius:8px; font-size:.92rem; margin-top:6px; line-height:1.5; }
+  .expl.show { display:block; }
+  .btn { background:var(--purple); color:#fff; border:none; border-radius:12px; padding:12px 22px; font-size:1rem; font-weight:700; cursor:pointer; }
+  .btn:hover { background:var(--purple-dark); }
+  .btn.ghost { background:transparent; color:var(--purple); border:2px solid var(--purple); }
+  .hidden { display:none; }
+  #result .big { font-size:2.4rem; font-weight:800; color:var(--purple); text-align:center; }
+  #result .lbl { text-align:center; color:var(--muted); margin-bottom:16px; }
+  .bars { margin:14px 0; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.9rem; }
+  .bar-label { width:130px; color:var(--muted); }
+  .bar-track { flex:1; background:#eee9ff; border-radius:8px; height:14px; overflow:hidden; }
+  .bar-fill { height:100%; background:var(--purple); border-radius:8px; }
+  .advice { background:#eef6ff; border-left:4px solid #3d84ff; padding:12px 14px; border-radius:8px; font-size:.92rem; line-height:1.5; }
+</style>
+<script>
+(function(){
+  var QZ = "vieillissement-physiologique-et-pathologique";
+  function save(score, total){
+    try {
+      var p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}');
+      var prev = p[QZ] || {};
+      p[QZ] = {best: Math.max(prev.best||0, score), last: score, total: total,
+               attempts: (prev.attempts||0)+1, done: score/total >= 0.5};
+      localStorage.setItem('ifsi_progress', JSON.stringify(p));
+    } catch(e){}
+  }
+  window.addEventListener('load', function(){
+    var _orig = window.finish;
+    if (typeof _orig !== 'function') return;
+    window.finish = function(){
+      _orig.apply(this, arguments);
+      try { save(window.score||0, (window.QUESTIONS&&window.QUESTIONS.length)||12); } catch(e){}
+    };
+  });
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🧓 Quiz Vieillissement physiologique et pathologique</h1>
+    <p>Sujet âgé, syndromes gériatriques, troubles neurocognitifs, décubitus — niveau partiel IFSI · 12 questions · pièges classiques inclus</p>
+  </header>
+  <div id="quiz"></div>
+  <div id="result" class="card hidden">
+    <div class="big" id="score">–</div>
+    <div class="lbl" id="scorelbl"></div>
+    <div class="bars" id="bars"></div>
+    <div class="advice" id="advice"></div>
+    <div style="text-align:center; margin-top:16px;">
+      <button class="btn ghost" onclick="location.reload()">↻ Recommencer</button>
+    </div>
+  </div>
+</div>
+<script>
+var QUESTIONS = [
+  { q:"Selon le cours, le vieillissement est…",
+    opts:["Un état pathologique inéluctable","Un processus continu durant toute la vie adulte, qui n'est pas un état pathologique","Une maladie chronique évolutive","Un processus qui débute à la retraite"],
+    a:1, ex:"Le vieillissement n'est PAS un état pathologique, mais un facteur de risque d'entrée dans l'état pathologique si aucune action de prévention n'est menée. « Un état pathologique » est le piège classique." },
+  { q:"La fragilité, selon le cours, c'est…",
+    opts:["Un état définitif de dépendance","Une diminution des réserves altérant les mécanismes d'adaptation au stress — état réversible","Un stade obligatoire avant la démence","Une maladie chronique évolutive"],
+    a:1, ex:"Fragilité = diminution des réserves ; un stress minimum peut précipiter des complications sévères, voire létales. Point clé : elle est RÉVERSIBLE — d'où tout l'intérêt de la prévention." },
+  { q:"Parmi les critères de Fried, lequel n'est PAS correct ?",
+    opts:["Perte de poids de 5% en un an","Vitesse de marche inférieure à 0,8 mètre par seconde","Fatigabilité","Perte de 5 kilogrammes en six mois"],
+    a:3, ex:"Les 5 critères : perte de poids 5% en UN an (exemple : 3 kilogrammes pour une personne de 60 kilogrammes), vitesse de marche inférieure à 0,8 mètre par seconde, fatigabilité, activité physique, force de préhension. « 5 kilogrammes en six mois » est une invention piège." },
+  { q:"Une dénutrition protéino-énergétique est retenue devant…",
+    opts:["Un index de masse corporelle inférieur à 22 seul","Une perte de poids seule","Un critère phénotypique ET un critère étiologique","Une baisse de la prise alimentaire sur 3 jours"],
+    a:2, ex:"Il faut 1 critère PHÉNOTYPIQUE (perte de poids, OU index de masse corporelle inférieur à 22, OU perte de force musculaire) PLUS 1 critère ÉTIOLOGIQUE (évènement médical aigu ou maladie chronique ou maligne, OU baisse de la prise alimentaire sur UNE semaine). Un seul critère ne suffit pas." },
+  { q:"Cas clinique : Madame D., 88 ans, hospitalisée pour fracture du col fémoral, refuse de se lever par peur de chuter et reste alitée. Quel risque psychique le cours identifie-t-il ?",
+    opts:["Un syndrome confusionnel","Une maladie d'Alzheimer","Un syndrome de glissement","Une dépression iatrogène"],
+    a:2, ex:"Le tableau du décubitus liste « risque de syndrome de glissement » (découragement, inactivité, repli). Rôle infirmier : stimuler l'autonomie, valoriser les capacités, activités et échanges, accompagner les craintes, surveiller sommeil et humeur." },
+  { q:"Quelle surveillance du poids le cours recommande-t-il contre la dénutrition ?",
+    opts:["1 fois par semaine à l'hôpital, 1 fois par mois à domicile","Chaque jour partout","1 fois par mois à l'hôpital, 1 fois par semaine à domicile","Uniquement à l'admission"],
+    a:0, ex:"Textuel : 1 fois par semaine à l'hôpital, 1 fois par mois à domicile, avec la surveillance alimentaire (la plus fiable). Attention à l'inversion domicile/hôpital, piège classique." },
+  { q:"Une chute est dite « à répétition » à partir de…",
+    opts:["1 chute par mois","2 chutes par an","5 chutes par an","3 chutes par trimestre"],
+    a:1, ex:"À répétition = 2 par an. Et « grave » = conséquences traumatiques, impossibilité de se relever du sol, ou chute sous anticoagulant. Le chiffre à retenir : 2 par an." },
+  { q:"Madame R., 85 ans, présente brutalement depuis deux jours une agitation nocturne et une désorientation. Elle ne reconnaît pas l'infirmière venue hier. De quoi s'agit-il le plus probablement ?",
+    opts:["D'une maladie d'Alzheimer débutante","D'un trouble neurocognitif stable","D'un syndrome confusionnel","D'un stade avancé de démence"],
+    a:2, ex:"Mot-clé : BRUTAL, en quelques heures à quelques jours — « rupture » avec l'état antérieur. La démence s'installe PROGRESSIVEMENT. Le syndrome confusionnel touche principalement l'ATTENTION et est souvent réversible avec le traitement de la cause (ici : penser épine irritative — infection, rétention aiguë d'urine, fécalome, iatrogénie, douleur…)." },
+  { q:"Quelle est la différence fondamentale entre démence et syndrome confusionnel ?",
+    opts:["La démence touche surtout l'attention ; le syndrome confusionnel touche surtout la mémoire","La démence touche surtout la mémoire ; le syndrome confusionnel touche surtout l'attention","Les deux touchent surtout la mémoire","Les deux sont habituellement réversibles"],
+    a:1, ex:"Démence : mémoire, installation progressive, origine lésionnelle, généralement irréversible. Syndrome confusionnel : ATTENTION, installation aiguë, lié à une maladie aiguë ou une intoxication médicamenteuse, souvent réversible. L'inversion mémoire/attention est LE piège de l'examen." },
+  { q:"Un résident ne reconnaît plus les couverts posés devant lui, alors que ses yeux fonctionnent bien. Son médecin parle d'agnosie. Que faire au repas ?",
+    opts:["Lui donner à manger pour éviter les situations d'échec","Ne présenter que le couvert utile au plat servi et le placer de manière ergonomique","Lui présenter tous les couverts pour qu'il choisisse","Attendre qu'il demande de l'aide"],
+    a:1, ex:"L'agnosie = incapacité d'identifier les objets malgré des fonctions sensorielles intactes. Le cours impose : favoriser l'autonomie PLUTÔT que donner à manger, présenter uniquement le couvert adapté au plat (cuillère pour la soupe), nommer les plats, ne servir qu'un plat à la fois, vaisselle unie." },
+  { q:"Concernant le Mini Mental Status, quelle affirmation est exacte ?",
+    opts:["Il diagnostique à lui seul les troubles neurocognitifs","Il doit être réalisé à l'hôpital, idéalement pendant un épisode aigu","Il dépiste et caractérise l'évolution, en situation d'équilibre, pondéré au niveau d'études","Il explore uniquement la mémoire"],
+    a:2, ex:"Trois pièges corrigés d'un coup : il NE diagnostique PAS à lui seul ; il se fait en situation d'ÉQUILIBRE (pas à l'hôpital, pas pendant un épisode aigu) ; il doit être PONDÉRÉ au niveau d'études. Il explore aussi le rappel de mots par catégories (listes d'animaux, de plantes)." },
+  { q:"L'escarre est définie comme…",
+    opts:["Une rougeur qui disparaît à la vitropression","Une lésion cutanée d'origine ischémique liée à une compression des tissus mous entre un plan dur et les saillies osseuses","Une mycose des plis cutanés","Une dermite liée à l'incontinence"],
+    a:1, ex:"Définition du National Pressure Ulcer Advisory Panel (1989) : lésion cutanée ISCHÉMIQUE par compression des tissus mous entre plan dur et saillies osseuses. La rougeur qui ne DISPARAIT PAS à la vitropression est le signe d'alerte (fausse : « qui disparaît »). Rappel du cours : contre-indication aux effleurages, « on peut tout mettre dessus sauf le patient »." }
+];
+var cur=0, score=0, answered=false, catScores={};
+function esc(s){ return s.replace(/</g,"&lt;"); }
+function render(){
+  answered=false;
+  if(cur>=QUESTIONS.length){ finish(); return; }
+  const Q=QUESTIONS[cur];
+  document.getElementById('quiz').innerHTML='<div class="card"><div class="meta"><span class="qnum">Q'+(cur+1)+'/'+QUESTIONS.length+'</span><span>Score: '+score+'</span></div><h2 class="q">'+esc(Q.q)+'</h2>'+Q.opts.map((o,i)=>'<button class="opt" id="opt'+i+'" onclick="pick('+i+')">'+esc(o)+'</button>').join('')+'<div class="expl" id="expl"></div><div style="margin-top:14px;text-align:right;"><button class="btn hidden" id="next" onclick="next()">Suivante →</button></div></div>';
+}
+function pick(i){
+  if(answered) return; answered=true;
+  const Q=QUESTIONS[cur];
+  for(let k=0;k<Q.opts.length;k++){ const b=document.getElementById('opt'+k); b.disabled=true; if(k===Q.a) b.classList.add('correct'); }
+  if(i!==Q.a){ document.getElementById('opt'+i).classList.add('wrong'); } else { score++; catScores[cur]=true; }
+  const ex=document.getElementById('expl');
+  ex.textContent=(i===Q.a?"✅ Correct — ":"❌ Non — ")+Q.ex;
+  ex.classList.add('show');
+  document.getElementById('next').classList.remove('hidden');
+}
+function next(){ cur++; render(); }
+function finish(){
+  document.getElementById('quiz').classList.add('hidden');
+  const r=document.getElementById('result'); r.classList.remove('hidden');
+  document.getElementById('score').textContent=score+'/'+QUESTIONS.length;
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let lbl,adv;
+  if(pct>=90){ lbl="Niveau partiel validé — excellent."; adv="Tu maîtrises les pièges (démence contre syndrome confusionnel, critères de Fried, seuils chiffrés). Relis juste les groupes iso-ressources 2 et 1 la veille de l'examen : c'est la dernière inversion possible."; }
+  else if(pct>=70){ lbl="Solide — quelques pièges à revoir."; adv="Revois les questions ratées, surtout la paire démence/syndrome confusionnel (mémoire/attention, aigu/progressif) et les valeurs chiffrées (5% en un an, 0,8 mètre par seconde, 2 chutes par an, 1,5 litre par jour, index de masse corporelle inférieur à 22), puis refais le quiz."; }
+  else if(pct>=50){ lbl="Fragmentaire — fiche à relire avant de retenter."; adv="Relis la fiche §3 (troubles neurocognitifs) et §4 (complications du décubitus) en entier, plus le tableau des classifications du §2. Ces trois blocs portent la majorité des questions de partiel. Puis retente le quiz."; }
+  else { lbl="Risque d'échec — reprends le cours pas à pas."; adv="Reprends la fiche depuis l'histoire du §1 (elle donne la logique : réserves, fragilité, cascade gériatrique, triade mobilité-nutrition-apaisement). Ne cherche pas le par-cœur avant d'avoir compris la différence démence/syndrome confusionnel, puis remonte les tableaux."; }
+  document.getElementById('scorelbl').textContent=lbl;
+  document.getElementById('advice').innerHTML="<strong>Conseil :</strong> "+adv;
+  document.getElementById('bars').innerHTML=QUESTIONS.map((Q,i)=>'<div class="bar-row"><div class="bar-label">Q'+(i+1)+'</div><div class="bar-track"><div class="bar-fill" style="width:'+(catScores[i]?100:0)+'%"></div></div><span>'+(catScores[i]?'✔':'✘')+'</span></div>').join('');
+}
+render();
+</script>
+</body>
+</html>

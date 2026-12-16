@@ -147,17 +147,16 @@ def ue_page(domains):
     pages = {}
     for d, ues in domains.items():
         for u, mods in ues.items():
-            root = "../"
+            root = "../../"
             body = ["<header><h1><a href='" + root + "index.html'>Révisions IFSI</a></h1>",
                     "<p>%s</p></header>" % esc(u),
-                    "<div class='crumb'><a href='%sindex.html'>Accueil</a> › %s</div>" % (root, esc(d)),
-                    "<nav class='cards'><div class='domain'>"]
+                    "<div class='crumb'><a href='%sindex.html'>Accueil</a> › %s</div>" % (root, esc(d)),                    "<nav class='cards'><div class='domain'>"]
             for m in mods:
                 body.append("<a class='row' href='%s/index.html'>%s<span class='badge todo' data-slug='%s'>?</span></a>"
                             % (slug(m["module"]), esc(m["module"]), m["slug"]))
             body.append("</div></nav>")
             js = """
-fetch('../stats.json').then(r=>r.json()).then(function(cat){
+fetch('../../stats.json').then(r=>r.json()).then(function(cat){
   var p; try { p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}'); } catch(e){ p={}; }
   document.querySelectorAll('[data-slug]').forEach(function(el){
     var s = el.dataset.slug, q = p[s], read = p['__read__'+s], quizOk = q && q.done;

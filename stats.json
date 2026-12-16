@@ -482,5 +482,38 @@
   "status": "DONE",
   "fiche": "fiches/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-1-sciences-biomedicales/traumas-du-membre-superieur/",
   "quiz": "quiz/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-1-sciences-biomedicales/traumas-du-membre-superieur/"
+ },
+ {
+  "module": "Vieillissement physiologique et pathologique",
+  "domaine": "Domaine B « Pratiques cliniques infirmières, qualité et gestion des risques »",
+  "ue": "UE B.1 « Sciences biomédicales »",
+  "slug": "vieillissement-physiologique-et-pathologique",
+  "dslug": "domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques",
+  "uslug": "ue-b-1-sciences-biomedicales",
+  "status": "TODO",
+  "fiche": "fiches/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-1-sciences-biomedicales/vieillissement-physiologique-et-pathologique/",
+  "quiz": "quiz/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-1-sciences-biomedicales/vieillissement-physiologique-et-pathologique/"
+ },
+ {
+  "module": "Circuits des déchets, du linge et des repas",
+  "domaine": "Domaine B « Pratiques cliniques infirmières, qualité et gestion des risques »",
+  "ue": "UE B.3 « Pratiques et interventions infirmières »",
+  "slug": "circuits-des-dechets-du-linge-et-des-repas",
+  "dslug": "domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques",
+  "uslug": "ue-b-3-pratiques-et-interventions-infirmieres",
+  "status": "TODO",
+  "fiche": "fiches/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-3-pratiques-et-interventions-infirmieres/circuits-des-dechets-du-linge-et-des-repas/",
+  "quiz": "quiz/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-3-pratiques-et-interventions-infirmieres/circuits-des-dechets-du-linge-et-des-repas/"
+ },
+ {
+  "module": "Examens complémentaires",
+  "domaine": "Domaine B « Pratiques cliniques infirmières, qualité et gestion des risques »",
+  "ue": "UE B.3 « Pratiques et interventions infirmières »",
+  "slug": "examens-complementaires",
+  "dslug": "domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques",
+  "uslug": "ue-b-3-pratiques-et-interventions-infirmieres",
+  "status": "TODO",
+  "fiche": "fiches/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-3-pratiques-et-interventions-infirmieres/examens-complementaires/",
+  "quiz": "quiz/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-3-pratiques-et-interventions-infirmieres/examens-complementaires/"
  }
 ]
