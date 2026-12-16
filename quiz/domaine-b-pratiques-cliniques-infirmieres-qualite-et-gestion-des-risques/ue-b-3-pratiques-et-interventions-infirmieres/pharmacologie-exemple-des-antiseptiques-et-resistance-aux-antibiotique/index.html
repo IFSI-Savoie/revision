@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Antiseptiques & résistance aux antibiotiques — IFSI</title>
+<style>
+  :root { --purple:#6d4aff; --purple-dark:#5233cc; --green:#2e9e5b; --red:#d64545; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:24px 16px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  header { text-align:center; margin-bottom:24px; }
+  header h1 { color:var(--purple); font-size:1.6rem; }
+  header p { color:var(--muted); margin-top:6px; font-size:.95rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:24px; margin-bottom:16px; }
+  .meta { display:flex; justify-content:space-between; color:var(--muted); font-size:.9rem; margin-bottom:14px; }
+  .qnum { background:var(--purple); color:#fff; border-radius:999px; padding:2px 12px; font-weight:700; font-size:.85rem; }
+  h2.q { font-size:1.1rem; line-height:1.45; margin-bottom:18px; }
+  .opt { display:block; width:100%; text-align:left; background:#f3f1ff; border:2px solid transparent; border-radius:12px; padding:13px 16px; margin-bottom:10px; cursor:pointer; font-size:.98rem; color:var(--text); transition:all .15s ease; }
+  .opt:hover:not(:disabled) { border-color:var(--purple); }
+  .opt:disabled { cursor:default; opacity:.85; }
+  .opt.correct { background:#e5f6ec; border-color:var(--green); font-weight:700; }
+  .opt.wrong { background:#fdeaeb; border-color:var(--red); }
+  .expl { display:none; background:#fffbe8; border-left:4px solid #e5b800; padding:12px 14px; border-radius:8px; font-size:.92rem; margin-top:6px; line-height:1.5; }
+  .expl.show { display:block; }
+  .btn { background:var(--purple); color:#fff; border:none; border-radius:12px; padding:12px 22px; font-size:1rem; font-weight:700; cursor:pointer; }
+  .btn:hover { background:var(--purple-dark); }
+  .btn.ghost { background:transparent; color:var(--purple); border:2px solid var(--purple); }
+  .hidden { display:none; }
+  #result .big { font-size:2.4rem; font-weight:800; color:var(--purple); text-align:center; }
+  #result .lbl { text-align:center; color:var(--muted); margin-bottom:16px; }
+  .bars { margin:14px 0; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.9rem; }
+  .bar-label { width:130px; color:var(--muted); }
+  .bar-track { flex:1; background:#eee9ff; border-radius:8px; height:14px; overflow:hidden; }
+  .bar-fill { height:100%; background:var(--purple); border-radius:8px; }
+  .advice { background:#eef6ff; border-left:4px solid #3d84ff; padding:12px 14px; border-radius:8px; font-size:.92rem; line-height:1.5; }
+</style>
+<script>
+(function(){
+  var QZ = "pharmacologie-exemple-des-antiseptiques-et-resistance-aux-antibiotique";
+  function save(score, total){
+    try {
+      var p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}');
+      var prev = p[QZ] || {};
+      p[QZ] = {best: Math.max(prev.best||0, score), last: score, total: total,
+               attempts: (prev.attempts||0)+1, done: score/total >= 0.5};
+      localStorage.setItem('ifsi_progress', JSON.stringify(p));
+    } catch(e){}
+  }
+  window.addEventListener('load', function(){
+    var _orig = window.finish;
+    if (typeof _orig !== 'function') return;
+    window.finish = function(){
+      _orig.apply(this, arguments);
+      try { save(window.score||0, (window.QUESTIONS&&window.QUESTIONS.length)||12); } catch(e){}
+    };
+  });
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🧼 Quiz Antiseptiques & résistance aux antibiotiques</h1>
+    <p>UE B.3 Pratiques et interventions infirmières — niveau partiel · 12 questions · pièges classiques inclus</p>
+  </header>
+  <div id="quiz"></div>
+  <div id="result" class="card hidden">
+    <div class="big" id="score">–</div>
+    <div class="lbl" id="scorelbl"></div>
+    <div class="bars" id="bars"></div>
+    <div class="advice" id="advice"></div>
+    <div style="text-align:center; margin-top:16px;">
+      <button class="btn ghost" onclick="location.reload()">↻ Recommencer</button>
+    </div>
+  </div>
+</div>
+<script>
+var QUESTIONS = [
+  { q:"Un désinfectant se distingue d'un antiseptique parce qu'il…",
+    opts:["Agit sur les tissus vivants (peau, muqueuses, plaies)","Agit sur les milieux inertes (matériel, sol)","Peut avoir un usage interne","Est réservé aux champignons"],
+    a:1, ex:"Inversion piège : antiseptique = tissus VIVANTS ; désinfectant = milieux INERTES. L'usage interne, c'est celui des antibiotiques (qui peuvent être internes ou externes)." },
+  { q:"Quel produit est classé « faux antiseptique » selon le niveau de l'Autorisation de Mise sur le Marché ?",
+    opts:["L'eau oxygénée","Le Dakin®","La povidone iodée","L'alcool à 70°"],
+    a:0, ex:"Les faux antiseptiques n'ont pas de preuves d'efficacité ni d'Autorisation de Mise sur le Marché valide : c'est le cas de l'eau oxygénée. Dakin®, povidone iodée et alcool 70° sont des antiseptiques MAJEURS." },
+  { q:"Parmi ces familles chimiques, laquelle regroupe des antiseptiques INTERMÉDIAIRES (et non majeurs) ?",
+    opts:["Les biguanides","Les dérivés iodés","Les ammoniums quaternaires","Les dérivés chlorés"],
+    a:2, ex:"Les ammoniums quaternaires (benzalkonium…) ont un spectre ÉTROIT : antiseptiques intermédiaires. Iodés, chlorés, biguanides et alcools sont majeurs." },
+  { q:"Lequel de ces antiseptiques n'a AUCUNE contre-indication et une très bonne tolérance, utilisable en pédiatrie ?",
+    opts:["La povidone iodée","La chlorhexidine","L'hypochlorite de sodium (Dakin®)","L'alcool à 70°"],
+    a:2, ex:"Le cours est explicite : les dérivés chlorés n'ont aucune contre-indication. Pièges : la povidone iodée est contre-indiquée avant 1 mois, l'alcool avant 30 mois, et la chlorhexidine a des contre-indications (œil, oreille moyenne, muqueuses)." },
+  { q:"Cas clinique : antisepsie de la peau saine d'un nouveau-né avant un soin. Quel antiseptique privilégier ?",
+    opts:["La Bétadine® dermique","La chlorhexidine aqueuse","L'alcool à 70° coloré en bleu","Le mercurochrome"],
+    a:1, ex:"Réflexe du cours : nouveau-nés → chlorhexidine AQUEUSE. La polyvidone iodée est contre-indiquée avant 1 mois (immaturité cutanée et thyroïdienne), l'alcool est déconseillé avant 30 mois, et le mercurochrome est à déconseiller." },
+  { q:"Pourquoi l'activité de la povidone iodée exige-t-elle des applications répétées toutes les 4 à 6 heures ?",
+    opts:["Parce qu'elle est toxique à forte dose","Parce qu'elle a une activité faiblement rémanente","Parce qu'elle est inactivée par l'oxygène","Parce qu'elle détruit les tissus au-delà de 6 heures"],
+    a:1, ex:"Les dérivés iodés ont une activité FAIBLEMENT rémanente : au moins 2 fois par jour, au mieux toutes les 4 à 6 heures. À l'inverse, la chlorhexidine a une forte rémanence (pas plus de 2 applications par jour). Piège croisé classique." },
+  { q:"L'alcool à 70° est peu actif sous forme d'éthanol pur car…",
+    opts:["Il s'évapore instantanément","La dénaturation des protéines bactériennes nécessite la présence d'eau","Il devient toxique pour la peau","Il inactive les autres antiseptiques"],
+    a:1, ex:"Mécanisme précis du cours : les alcools dénaturent les protéines bactériennes, un processus qui nécessite de l'eau — donc l'alcool absolu est peu actif. Ils sont certes volatils (peu rémanents), mais ce n'est pas l'explication demandée ici." },
+  { q:"Quel délai d'action respecter après application d'alcool sur une peau saine avant une injection ?",
+    opts:["3 secondes","30 secondes","3 minutes","10 minutes"],
+    a:1, ex:"Délai d'action de 30 secondes. Chiffre exigible tel quel." },
+  { q:"Cas clinique : vous devez préparer un site de prélèvement sanguin chez un patient, mais le médecin demande aussi un dosage d'alcoolémie. Quel antiseptique est formellement contre-indiqué ?",
+    opts:["La chlorhexidine aqueuse","La povidone iodée","L'alcool à 70°","Le Dakin®"],
+    a:2, ex:"Contre-indication à connaître : pas d'alcool avant un prélèvement pour dosage d'alcoolémie (il fausse le résultat). Piège : ce n'est pas une allergie mais une interférence analytique." },
+  { q:"Parmi ces mécanismes, lequel n'est PAS un mécanisme de résistance des bactéries aux antibiotiques cité dans le cours ?",
+    opts:["L'efflux","La dégradation enzymatique","La modification ou baisse de production de la cible","La stimulation de l'immunité de l'hôte"],
+    a:3, ex:"Les 4 mécanismes : efflux, dégradation enzymatique, baisse de la perméabilité, modification ou baisse de production de la cible. Stimuler l'immunité n'est pas un mécanisme de résistance." },
+  { q:"Quelle est la différence entre résistance NATURELLE et résistance ACQUISE ?",
+    opts:["La naturelle est prévisible, l'acquise est imprévisible et liée à l'utilisation des antibiotiques","La naturelle ne concerne que les virus","L'acquise est toujours présente dès la naissance de la bactérie","La naturelle nécessite des plasmides"],
+    a:0, ex:"Naturelle : bactéries insensibles au mode d'action (prévisible, définit le spectre théorique). Acquise : chez des bactéries habituellement sensibles, d'origine génétique (plasmides), imprévisible. Les plasmides concernent l'acquise, pas la naturelle — piège inversé." },
+  { q:"Une infirmière utilise la même famille d'antiseptique pour le nettoyage puis l'antisepsie, referme le flacon et respecte la concentration et le temps de contact. Pourquoi ces règles sont-elles capitales vis-à-vis de la résistance ?",
+    opts:["Elles diminuent le coût des soins","Une concentration trop faible peut engendrer une modification génétique des bactéries et les rendre résistantes","Elles évitent uniquement les allergies cutanées","Elles prolongent la conservation des flacons"],
+    a:1, ex:"Cœur du cours : la résistance acquise aux antiseptiques provient d'une mauvaise utilisation — une concentration trop faible peut créer une modification génétique. D'où : concentration, temps d'application, jamais de mélange ni de transvasement." }
+];
+var cur=0, score=0, answered=false, catScores={};
+function esc(s){ return s.replace(/</g,"&lt;"); }
+function render(){
+  answered=false;
+  if(cur>=QUESTIONS.length){ finish(); return; }
+  const Q=QUESTIONS[cur];
+  document.getElementById('quiz').innerHTML='<div class="card"><div class="meta"><span class="qnum">Q'+(cur+1)+'/'+QUESTIONS.length+'</span><span>Score: '+score+'</span></div><h2 class="q">'+esc(Q.q)+'</h2>'+Q.opts.map((o,i)=>'<button class="opt" id="opt'+i+'" onclick="pick('+i+')">'+esc(o)+'</button>').join('')+'<div class="expl" id="expl"></div><div style="margin-top:14px;text-align:right;"><button class="btn hidden" id="next" onclick="next()">Suivante →</button></div></div>';
+}
+function pick(i){
+  if(answered) return; answered=true;
+  const Q=QUESTIONS[cur];
+  for(let k=0;k<Q.opts.length;k++){ const b=document.getElementById('opt'+k); b.disabled=true; if(k===Q.a) b.classList.add('correct'); }
+  if(i!==Q.a){ document.getElementById('opt'+i).classList.add('wrong'); } else { score++; catScores[cur]=true; }
+  const ex=document.getElementById('expl');
+  ex.textContent=(i===Q.a?"✅ Correct — ":"❌ Non — ")+Q.ex;
+  ex.classList.add('show');
+  document.getElementById('next').classList.remove('hidden');
+}
+function next(){ cur++; render(); }
+function finish(){
+  document.getElementById('quiz').classList.add('hidden');
+  const r=document.getElementById('result'); r.classList.remove('hidden');
+  document.getElementById('score').textContent=score+'/'+QUESTIONS.length;
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let lbl,adv;
+  if(pct>=90){ lbl="Niveau partiel validé — excellent."; adv="Tu maîtrises classifications, mécanismes et bons usages. Revois juste la veille de l'examen les chiffres clés : 30 secondes, 4 à 6 heures, 30 mois, 1 mois — ce sont les points faciles à perdre."; }
+  else if(pct>=70){ lbl="Solide — quelques pièges à revoir."; adv="Revois tes questions ratées : inversions antiseptique/désinfectant, niveaux majeur/intermédiaire/faux, et les contre-indications par âge. Refais le quiz après un tour de la fiche §3."; }
+  else if(pct>=50){ lbl="Fragmentaire — fiche à relire avant de retenter."; adv="Relis la fiche §2 (tableaux de classification) puis §3 (zoom familles). Apprends les 4 mécanismes de résistance et les réflexes par situation clinique (peau saine, plaie, muqueuse, nouveau-né) avant de retenter."; }
+  else { lbl="Risque d'échec — reprends le cours pas à pas."; adv="Reprends la fiche depuis l'histoire (§1) : comprendre la pression de sélection et la différence antiseptique/désinfectant/antibiotique permet de mémoriser le reste. Puis refais le quiz."; }
+  document.getElementById('scorelbl').textContent=lbl;
+  document.getElementById('advice').innerHTML="<strong>Conseil :</strong> "+adv;
+  document.getElementById('bars').innerHTML=QUESTIONS.map((Q,i)=>'<div class="bar-row"><div class="bar-label">Q'+(i+1)+'</div><div class="bar-track"><div class="bar-fill" style="width:'+(catScores[i]?100:0)+'%"></div></div><span>'+(catScores[i]?'✔':'✘')+'</span></div>').join('');
+}
+render();
+</script>
+</body>
+</html>

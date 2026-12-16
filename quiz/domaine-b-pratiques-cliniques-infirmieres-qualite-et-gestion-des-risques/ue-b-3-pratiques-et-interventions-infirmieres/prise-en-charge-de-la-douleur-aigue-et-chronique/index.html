@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Prise en charge de la douleur — IFSI</title>
+<style>
+  :root { --purple:#6d4aff; --purple-dark:#5233cc; --green:#2e9e5b; --red:#d64545; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:24px 16px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  header { text-align:center; margin-bottom:24px; }
+  header h1 { color:var(--purple); font-size:1.6rem; }
+  header p { color:var(--muted); margin-top:6px; font-size:.95rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:24px; margin-bottom:16px; }
+  .meta { display:flex; justify-content:space-between; color:var(--muted); font-size:.9rem; margin-bottom:14px; }
+  .qnum { background:var(--purple); color:#fff; border-radius:999px; padding:2px 12px; font-weight:700; font-size:.85rem; }
+  h2.q { font-size:1.1rem; line-height:1.45; margin-bottom:18px; }
+  .opt { display:block; width:100%; text-align:left; background:#f3f1ff; border:2px solid transparent; border-radius:12px; padding:13px 16px; margin-bottom:10px; cursor:pointer; font-size:.98rem; color:var(--text); transition:all .15s ease; }
+  .opt:hover:not(:disabled) { border-color:var(--purple); }
+  .opt:disabled { cursor:default; opacity:.85; }
+  .opt.correct { background:#e5f6ec; border-color:var(--green); font-weight:700; }
+  .opt.wrong { background:#fdeaeb; border-color:var(--red); }
+  .expl { display:none; background:#fffbe8; border-left:4px solid #e5b800; padding:12px 14px; border-radius:8px; font-size:.92rem; margin-top:6px; line-height:1.5; }
+  .expl.show { display:block; }
+  .btn { background:var(--purple); color:#fff; border:none; border-radius:12px; padding:12px 22px; font-size:1rem; font-weight:700; cursor:pointer; }
+  .btn:hover { background:var(--purple-dark); }
+  .btn.ghost { background:transparent; color:var(--purple); border:2px solid var(--purple); }
+  .hidden { display:none; }
+  #result .big { font-size:2.4rem; font-weight:800; color:var(--purple); text-align:center; }
+  #result .lbl { text-align:center; color:var(--muted); margin-bottom:16px; }
+  .bars { margin:14px 0; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.9rem; }
+  .bar-label { width:130px; color:var(--muted); }
+  .bar-track { flex:1; background:#eee9ff; border-radius:8px; height:14px; overflow:hidden; }
+  .bar-fill { height:100%; background:var(--purple); border-radius:8px; }
+  .advice { background:#eef6ff; border-left:4px solid #3d84ff; padding:12px 14px; border-radius:8px; font-size:.92rem; line-height:1.5; }
+</style>
+<script>
+(function(){
+  var QZ = "prise-en-charge-de-la-douleur-aigue-et-chronique";
+  function save(score, total){
+    try {
+      var p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}');
+      var prev = p[QZ] || {};
+      p[QZ] = {best: Math.max(prev.best||0, score), last: score, total: total,
+               attempts: (prev.attempts||0)+1, done: score/total >= 0.5};
+      localStorage.setItem('ifsi_progress', JSON.stringify(p));
+    } catch(e){}
+  }
+  window.addEventListener('load', function(){
+    var _orig = window.finish;
+    if (typeof _orig !== 'function') return;
+    window.finish = function(){
+      _orig.apply(this, arguments);
+      try { save(window.score||0, (window.QUESTIONS&&window.QUESTIONS.length)||12); } catch(e){}
+    };
+  });
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>😣 Quiz — Prise en charge de la douleur</h1>
+    <p>Échelles d'évaluation de la douleur — Domaine B · UE B3 S1 · 12 questions · pièges classiques inclus</p>
+  </header>
+  <div id="quiz"></div>
+  <div id="result" class="card hidden">
+    <div class="big" id="score">–</div>
+    <div class="lbl" id="scorelbl"></div>
+    <div class="bars" id="bars"></div>
+    <div class="advice" id="advice"></div>
+    <div style="text-align:center; margin-top:16px;">
+      <button class="btn ghost" onclick="location.reload()">↻ Recommencer</button>
+    </div>
+  </div>
+</div>
+<script>
+var QUESTIONS = [
+  { q:"Un homme de 48 ans, hospitalisé à J1 d'une cholécystectomie par laparotomie, est conscient, orienté et communique normalement. Quel MODE d'évaluation privilégier ?",
+    opts:["L'hétéro-évaluation, car il est hospitalisé en chirurgie","L'auto-évaluation, car il est conscient, orienté et communique normalement","Uniquement l'observation de ses constantes","L'hétéro-évaluation, car il vient d'être opéré"],
+    a:1, ex:"Piège : le service ou l'intervention récente ne décident rien. Le critère de choix du mode, c'est la capacité de la personne à communiquer sa douleur. Communicant → auto-évaluation (il exprime lui-même sa douleur)." },
+  { q:"Madame B, 87 ans, présente une maladie neurocognitive évoluée et communique très peu verbalement. Elle fronce les sourcils, serre les lèvres, gémit et repousse la main. Quelle famille d'échelles utiliser ?",
+    opts:["L'échelle visuelle analogique","L'échelle numérique","Une échelle d'hétéro-évaluation (Algoplus, Evendol ou échelle FLACC)","L'échelle verbale simple"],
+    a:2, ex:"Personne non ou peu communicante → le soignant évalue par l'observation des comportements : hétéro-évaluation. EN, EVS et EVA sont des échelles d'AUTO-évaluation, inutilisables ici : confusion classique entre les deux familles." },
+  { q:"Parmi ces propositions, laquelle classe CORRECTEMENT les échelles du cours ?",
+    opts:["EN, Evendol et EVA sont des échelles d'auto-évaluation","Algoplus, EN et FLACC sont des échelles d'hétéro-évaluation","EN, EVS et EVA sont d'auto-évaluation ; Algoplus, Evendol et FLACC sont d'hétéro-évaluation","FLACC, EVA et Algoplus sont des échelles d'hétéro-évaluation"],
+    a:2, ex:"Mémo : AUTO = la personne parle et s'évalue elle-même (EN, EVS, EVA). HÉTÉRO = le soignant observe (Algoplus, Evendol, FLACC). Les autres options mélangent volontairement les deux familles." },
+  { q:"Que signifie FLACC, citée dans le travaux dirigé ?",
+    opts:["Face, Legs, Activity, Cry, Consolability","Fréquence, Localisation, Ancienneté, Caractère, Chronologie","Face, Langage, Appétit, Cri, Conscience","Force, Locomotion, Activité, Circulation, Coloration"],
+    a:0, ex:"FLACC = Face, Legs, Activity, Cry, Consolability (visage, jambes, activité, cris, consolabilité) : échelle comportementale d'hétéro-évaluation. Les fausses expansions sont des attrape-nigauds." },
+  { q:"Léa, 2 ans, porte un plâtre pour une fracture du radius et du cubitus. Elle pleure dès qu'on touche le bras, se débat, refuse le jeu. Quels éléments fondent le repérage de sa douleur ?",
+    opts:["Uniquement ses pleurs","Ses seules constantes vitales","Des indices comportementaux : pleurs au toucher, refus du jeu habituel, agitation, position protectrice du bras","Sa verbalisation de la douleur"],
+    a:2, ex:"Chez l'enfant de 2 ans, la douleur se repère par les comportements observés (pleurs, agitation, refus de jeu, protection du membre). Les constantes peuvent être peu contributives, et un enfant de 2 ans ne verbalise pas encore une douleur de façon fiable." },
+  { q:"Tom, 11 ans, polyhandicap avec déficience intellectuelle sévère, ne communique pas verbalement. L'équipe note qu'il dort davantage, refuse son activité, grimace et se raidit lors des mobilisations du membre inférieur gauche. Quel indice joue un rôle clé dans le repérage ?",
+    opts:["L'absence de verbalisation, qui élimine la douleur","Le changement par rapport à son comportement habituel, signalé par l'équipe et sa mère","La présence d'un traumatisme retrouvé dans le dossier","Uniquement ses constantes vitales"],
+    a:1, ex:"Chez la personne non communicante, la comparaison avec le comportement habituel est un outil central : Tom, habituellement souriant et participant, dort plus, mange moins, refuse l'activité, grimace et se raidit. À noter : aucun traumatisme n'est retrouvé dans le dossier — cela n'empêche pas de rechercher la douleur." },
+  { q:"Dans la vignette 1, le patient a des constantes quasi normales (tension artérielle 132/78 millimètres de mercure, fréquence cardiaque 88 battements par minute, température 37,2 degrés Celsius). Quelle conclusion en tirer ?",
+    opts:["Il n'a probablement pas mal","Des constantes normales n'éliminent pas la douleur : il faut l'évaluer avec l'échelle adaptée","Les constantes suffisent à évaluer la douleur","Les constantes prouvent que la douleur est chronique"],
+    a:1, ex:"Piège du « il a de bonnes constantes donc ça va ». Le repérage repose sur la plainte exprimée (« j'ai mal à la cicatrice quand je bouge ou quand je tousse ») et les comportements (crispé, évite de se mobiliser), pas sur les constantes." },
+  { q:"Selon le travaux dirigé, l'évaluation de la douleur est :",
+    opts:["Uniquement quantitative (un score chiffré suffit)","Uniquement qualitative (une description suffit)","Quantitative ET qualitative","Uniquement comportementale"],
+    a:2, ex:"Évaluer, c'est mesurer l'intensité (quantitatif : un chiffre ou un score) ET décrire les caractéristiques (qualitatif : siège, circonstances — comme cette douleur « surtout quand je bouge ou quand je tousse »). Les « uniquement » sont presque toujours faux." },
+  { q:"Le protocole du service prévoit : « antalgique selon protocole si douleur ». Quelle est la démarche complète attendue ?",
+    opts:["Donner l'antalgique puis ne rien faire d'autre","Identifier et évaluer la douleur, donner l'antalgique selon le protocole, puis réévaluer et tracer","Attendre la demande du patient avant tout","Évaluer une seule fois, donner l'antalgique, et clore le dossier"],
+    a:1, ex:"Chaîne du cours : repérer → évaluer → appliquer le protocole → RÉÉVALUER l'efficacité → TRACER. La réévaluation et la traçabilité sont des pièges d'examen : une évaluation unique non tracée ne constitue pas une prise en charge." },
+  { q:"Parmi ces objectifs, lesquels sont cités dans les objectifs du travaux dirigé ?",
+    opts:["Repérer et identifier une douleur, évaluer, tracer l'évaluation","Guérir la douleur chronique","Prescrire les antalgiques de palier 3","Éviter tout traitement médicamenteux"],
+    a:0, ex:"Objectifs du travaux dirigé : identifier une douleur chez une personne soignée, évaluer après avoir choisi l'échelle adaptée, tracer l'évaluation. Le prescrire n'est pas un rôle infirmier, et « éviter tout traitement » contredit le protocole médicamenteux ET/OU non médicamenteux." },
+  { q:"Cas clinique : un patient conscient et orienté vous dit « j'ai mal à 4 sur l'échelle numérique quand je tousse ». Sa douleur a été traitée selon le protocole. Que faites-vous ensuite ?",
+    opts:["Rien : un score de 4 est négligeable","Vous réévaluez la douleur après le traitement et vous tracez l'évaluation","Vous passez directement à une échelle d'hétéro-évaluation","Vous demandez au patient de changer d'échelle à chaque réévaluation"],
+    a:1, ex:"L'objectif du semestre est évaluer, RÉÉVALUER et appliquer le protocole — quelle que soit l'échelle déjà utilisée. Et chaque évaluation doit être tracée. On ne change pas d'échelle sans raison : le mode est adapté, le patient communique." },
+  { q:"Quelle situation justifie une HÉTÉRO-évaluation de la douleur ?",
+    opts:["Un adulte conscient, orienté, communiquant normalement","Un patient qui décrit précisément sa douleur avec des mots","Une personne ne communiquant pas ou trop peu verbalement (jeune enfant, déficience intellectuelle sévère, maladie neurocognitive évoluée)","Tout patient hospitalisé en chirurgie"],
+    a:2, ex:"Le seul critère de choix du mode : la capacité à communiquer la douleur. Non ou peu communicant → hétéro-évaluation (Algoplus, Evendol, FLACC). Être hospitalisé, opéré ou à jeun ne bascule jamais vers l'hétéro-évaluation." }
+];
+var cur=0, score=0, answered=false, catScores={};
+function esc(s){ return s.replace(/</g,"&lt;"); }
+function render(){
+  answered=false;
+  if(cur>=QUESTIONS.length){ finish(); return; }
+  const Q=QUESTIONS[cur];
+  document.getElementById('quiz').innerHTML='<div class="card"><div class="meta"><span class="qnum">Q'+(cur+1)+'/'+QUESTIONS.length+'</span><span>Score: '+score+'</span></div><h2 class="q">'+esc(Q.q)+'</h2>'+Q.opts.map((o,i)=>'<button class="opt" id="opt'+i+'" onclick="pick('+i+')">'+esc(o)+'</button>').join('')+'<div class="expl" id="expl"></div><div style="margin-top:14px;text-align:right;"><button class="btn hidden" id="next" onclick="next()">Suivante →</button></div></div>';
+}
+function pick(i){
+  if(answered) return; answered=true;
+  const Q=QUESTIONS[cur];
+  for(let k=0;k<Q.opts.length;k++){ const b=document.getElementById('opt'+k); b.disabled=true; if(k===Q.a) b.classList.add('correct'); }
+  if(i!==Q.a){ document.getElementById('opt'+i).classList.add('wrong'); } else { score++; catScores[cur]=true; }
+  const ex=document.getElementById('expl');
+  ex.textContent=(i===Q.a?"✅ Correct — ":"❌ Non — ")+Q.ex;
+  ex.classList.add('show');
+  document.getElementById('next').classList.remove('hidden');
+}
+function next(){ cur++; render(); }
+function finish(){
+  document.getElementById('quiz').classList.add('hidden');
+  const r=document.getElementById('result'); r.classList.remove('hidden');
+  document.getElementById('score').textContent=score+'/'+QUESTIONS.length;
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let lbl,adv;
+  if(pct>=90){ lbl="Niveau partiel validé — excellent."; adv="Tu maîtrises la logique auto/hétéro-évaluation et la chaîne repérer-évaluer-réévaluer-tracer. Revois juste la signification exacte de FLACC (Face, Legs, Activity, Cry, Consolability) la veille de l'examen."; }
+  else if(pct>=70){ lbl="Solide — quelques pièges à revoir."; adv="Revois les questions ratées : la confusion EN/EVS/EVA (auto) contre Algoplus/Evendol/FLACC (hétéro) est le piège le plus rentable à sécuriser, ainsi que le rôle des constantes normales et des « uniquement »."; }
+  else if(pct>=50){ lbl="Fragmentaire — fiche à relire avant de retenter."; adv="Relis la fiche §2 (tableaux des échelles) et §4 (choix du mode) en entier, puis retente le quiz. Le critère unique du choix — la capacité de la personne à communiquer — doit devenir un réflexe."; }
+  else { lbl="Risque d'échec — reprends le cours pas à pas."; adv="Reprends la fiche depuis le début (§1 raconte la logique d'ensemble). Apprends d'abord les deux familles d'échelles par cœur, puis la chaîne repérer-évaluer-réévaluer-tracer, avant de refaire ce quiz."; }
+  document.getElementById('scorelbl').textContent=lbl;
+  document.getElementById('advice').innerHTML="<strong>Conseil :</strong> "+adv;
+  document.getElementById('bars').innerHTML=QUESTIONS.map((Q,i)=>'<div class="bar-row"><div class="bar-label">Q'+(i+1)+'</div><div class="bar-track"><div class="bar-fill" style="width:'+(catScores[i]?100:0)+'%"></div></div><span>'+(catScores[i]?'✔':'✘')+'</span></div>').join('');
+}
+render();
+</script>
+</body>
+</html>

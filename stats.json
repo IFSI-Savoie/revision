@@ -490,7 +490,7 @@
   "slug": "vieillissement-physiologique-et-pathologique",
   "dslug": "domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques",
   "uslug": "ue-b-1-sciences-biomedicales",
-  "status": "TODO",
+  "status": "DONE",
   "fiche": "fiches/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-1-sciences-biomedicales/vieillissement-physiologique-et-pathologique/",
   "quiz": "quiz/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-1-sciences-biomedicales/vieillissement-physiologique-et-pathologique/"
  },
@@ -501,7 +501,7 @@
   "slug": "circuits-des-dechets-du-linge-et-des-repas",
   "dslug": "domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques",
   "uslug": "ue-b-3-pratiques-et-interventions-infirmieres",
-  "status": "TODO",
+  "status": "DONE",
   "fiche": "fiches/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-3-pratiques-et-interventions-infirmieres/circuits-des-dechets-du-linge-et-des-repas/",
   "quiz": "quiz/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-3-pratiques-et-interventions-infirmieres/circuits-des-dechets-du-linge-et-des-repas/"
  },
@@ -512,8 +512,41 @@
   "slug": "examens-complementaires",
   "dslug": "domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques",
   "uslug": "ue-b-3-pratiques-et-interventions-infirmieres",
-  "status": "TODO",
+  "status": "DONE",
   "fiche": "fiches/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-3-pratiques-et-interventions-infirmieres/examens-complementaires/",
   "quiz": "quiz/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-3-pratiques-et-interventions-infirmieres/examens-complementaires/"
+ },
+ {
+  "module": "Les précautions complémentaires - isolement protecteur",
+  "domaine": "Domaine B « Pratiques cliniques infirmières, qualité et gestion des risques »",
+  "ue": "UE B.3 « Pratiques et interventions infirmières »",
+  "slug": "les-precautions-complementaires-isolement-protecteur",
+  "dslug": "domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques",
+  "uslug": "ue-b-3-pratiques-et-interventions-infirmieres",
+  "status": "DONE",
+  "fiche": "fiches/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-3-pratiques-et-interventions-infirmieres/les-precautions-complementaires-isolement-protecteur/",
+  "quiz": "quiz/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-3-pratiques-et-interventions-infirmieres/les-precautions-complementaires-isolement-protecteur/"
+ },
+ {
+  "module": "Pharmacologie - exemple des antiseptiques et résistance aux antibiotique",
+  "domaine": "Domaine B « Pratiques cliniques infirmières, qualité et gestion des risques »",
+  "ue": "UE B.3 « Pratiques et interventions infirmières »",
+  "slug": "pharmacologie-exemple-des-antiseptiques-et-resistance-aux-antibiotique",
+  "dslug": "domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques",
+  "uslug": "ue-b-3-pratiques-et-interventions-infirmieres",
+  "status": "DONE",
+  "fiche": "fiches/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-3-pratiques-et-interventions-infirmieres/pharmacologie-exemple-des-antiseptiques-et-resistance-aux-antibiotique/",
+  "quiz": "quiz/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-3-pratiques-et-interventions-infirmieres/pharmacologie-exemple-des-antiseptiques-et-resistance-aux-antibiotique/"
+ },
+ {
+  "module": "Prise en charge de la douleur aigue et chronique",
+  "domaine": "Domaine B « Pratiques cliniques infirmières, qualité et gestion des risques »",
+  "ue": "UE B.3 « Pratiques et interventions infirmières »",
+  "slug": "prise-en-charge-de-la-douleur-aigue-et-chronique",
+  "dslug": "domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques",
+  "uslug": "ue-b-3-pratiques-et-interventions-infirmieres",
+  "status": "DONE",
+  "fiche": "fiches/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-3-pratiques-et-interventions-infirmieres/prise-en-charge-de-la-douleur-aigue-et-chronique/",
+  "quiz": "quiz/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-3-pratiques-et-interventions-infirmieres/prise-en-charge-de-la-douleur-aigue-et-chronique/"
  }
 ]

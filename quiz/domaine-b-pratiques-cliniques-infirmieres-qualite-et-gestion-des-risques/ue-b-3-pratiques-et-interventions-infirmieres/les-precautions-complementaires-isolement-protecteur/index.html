@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Précautions complémentaires — IFSI</title>
+<style>
+  :root { --purple:#6d4aff; --purple-dark:#5233cc; --green:#2e9e5b; --red:#d64545; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:24px 16px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  header { text-align:center; margin-bottom:24px; }
+  header h1 { color:var(--purple); font-size:1.6rem; }
+  header p { color:var(--muted); margin-top:6px; font-size:.95rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:24px; margin-bottom:16px; }
+  .meta { display:flex; justify-content:space-between; color:var(--muted); font-size:.9rem; margin-bottom:14px; }
+  .qnum { background:var(--purple); color:#fff; border-radius:999px; padding:2px 12px; font-weight:700; font-size:.85rem; }
+  h2.q { font-size:1.1rem; line-height:1.45; margin-bottom:18px; }
+  .opt { display:block; width:100%; text-align:left; background:#f3f1ff; border:2px solid transparent; border-radius:12px; padding:13px 16px; margin-bottom:10px; cursor:pointer; font-size:.98rem; color:var(--text); transition:all .15s ease; }
+  .opt:hover:not(:disabled) { border-color:var(--purple); }
+  .opt:disabled { cursor:default; opacity:.85; }
+  .opt.correct { background:#e5f6ec; border-color:var(--green); font-weight:700; }
+  .opt.wrong { background:#fdeaeb; border-color:var(--red); }
+  .expl { display:none; background:#fffbe8; border-left:4px solid #e5b800; padding:12px 14px; border-radius:8px; font-size:.92rem; margin-top:6px; line-height:1.5; }
+  .expl.show { display:block; }
+  .btn { background:var(--purple); color:#fff; border:none; border-radius:12px; padding:12px 22px; font-size:1rem; font-weight:700; cursor:pointer; }
+  .btn:hover { background:var(--purple-dark); }
+  .btn.ghost { background:transparent; color:var(--purple); border:2px solid var(--purple); }
+  .hidden { display:none; }
+  #result .big { font-size:2.4rem; font-weight:800; color:var(--purple); text-align:center; }
+  #result .lbl { text-align:center; color:var(--muted); margin-bottom:16px; }
+  .bars { margin:14px 0; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.9rem; }
+  .bar-label { width:130px; color:var(--muted); }
+  .bar-track { flex:1; background:#eee9ff; border-radius:8px; height:14px; overflow:hidden; }
+  .bar-fill { height:100%; background:var(--purple); border-radius:8px; }
+  .advice { background:#eef6ff; border-left:4px solid #3d84ff; padding:12px 14px; border-radius:8px; font-size:.92rem; line-height:1.5; }
+</style>
+<script>
+(function(){
+  var QZ = "les-precautions-complementaires-isolement-protecteur";
+  function save(score, total){
+    try {
+      var p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}');
+      var prev = p[QZ] || {};
+      p[QZ] = {best: Math.max(prev.best||0, score), last: score, total: total,
+               attempts: (prev.attempts||0)+1, done: score/total >= 0.5};
+      localStorage.setItem('ifsi_progress', JSON.stringify(p));
+    } catch(e){}
+  }
+  window.addEventListener('load', function(){
+    var _orig = window.finish;
+    if (typeof _orig !== 'function') return;
+    window.finish = function(){
+      _orig.apply(this, arguments);
+      try { save(window.score||0, (window.QUESTIONS&&window.QUESTIONS.length)||12); } catch(e){}
+    };
+  });
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🛡️ Quiz Précautions complémentaires d'hygiène</h1>
+    <p>Prévention de la transmission croisée — niveau partiel IFSI · 12 questions · pièges classiques inclus</p>
+  </header>
+  <div id="quiz"></div>
+  <div id="result" class="card hidden">
+    <div class="big" id="score">–</div>
+    <div class="lbl" id="scorelbl"></div>
+    <div class="bars" id="bars"></div>
+    <div class="advice" id="advice"></div>
+    <div style="text-align:center; margin-top:16px;">
+      <button class="btn ghost" onclick="location.reload()">↻ Recommencer</button>
+    </div>
+  </div>
+</div>
+<script>
+var QUESTIONS = [
+  { q:"Les précautions complémentaires d'hygiène se mettent en place…",
+    opts:["À la place des précautions standard","Toujours en plus des précautions standard","Uniquement à la demande de l'infirmier","Seulement lorsque le patient est fébrile"],
+    a:1, ex:"Piège n°1 : les précautions complémentaires ne REMPLACENT jamais les précautions standard, elles s'y AJOUTENT (2e étage de l'escalier). Elles sont prescrites par le médecin, selon l'agent infectieux et/ou la symptomatologie." },
+  { q:"Selon le cours, la mise en place des précautions complémentaires repose sur…",
+    opts:["Une décision de l'équipe soignante en autonomie","Une prescription médicale, adaptée au contexte de l'établissement","Un protocole national identique dans tous les cas, sans variation","Le choix du patient et de sa famille"],
+    a:1, ex:"Trois points à retenir ensemble : sur PRESCRIPTION MÉDICALE, ADAPTÉES AU CONTEXTE DE L'ÉTABLISSEMENT, en fonction de l'agent infectieux et/ou de la symptomatologie. Ce n'est pas une décision infirmière autonome." },
+  { q:"Combien de types de précautions complémentaires d'hygiène le cours distingue-t-il ?",
+    opts:["2 : contact et respiratoire","3 : contact, gouttelettes, air","4 : contact, gouttelettes, air, protecteur","5 : un type par mode de transmission"],
+    a:1, ex:"Trois types exactement : PRÉCAUTIONS CONTACT, PRÉCAUTIONS GOUTTELETTES et PRÉCAUTIONS AIR. « Protecteur » et « 5 types » sont des distracteurs." },
+  { q:"Un patient est hospitalisé pour une diarrhée à Clostridium difficile. Quelles précautions complémentaires appliquer ?",
+    opts:["Précautions air","Précautions gouttelettes","Précautions contact","Aucune : les précautions standard suffisent"],
+    a:2, ex:"Piège : la diarrhée à Clostridium difficile (et la gastro-entérite) relève des précautions CONTACT, tout comme les bactéries multirésistantes (plaie, urine…) et les parasitoses (gale, poux). Pas besoin de précautions air ici." },
+  { q:"La gale fait partie des indications des précautions…",
+    opts:["Air","Contact","Gouttelettes","Aucune, c'est une parasitose bénigne"],
+    a:1, ex:"La gale et les poux sont des PARASITOSES → précautions CONTACT, avec un traitement SPÉCIFIQUE DU LINGE et un entretien spécifique de l'environnement selon le germe. L'« aucune » est le piège du faux 'bénin'." },
+  { q:"Parmi ces pathologies, laquelle relève des précautions AIR ?",
+    opts:["La rubéole","Les oreillons","La tuberculose","La pharyngite à streptocoque A"],
+    a:2, ex:"AIR = tuberculose, rougeole, SRAS, varicelle. Les trois autres (rubéole, oreillons, pharyngite à streptocoque A) — avec les infections à méningocoques et la coqueluche — sont des précautions GOUTTELETTES. Confusion air/gouttelettes = piège favori du partiel." },
+  { q:"Les infections à méningocoques, la coqueluche et les oreillons relèvent des précautions…",
+    opts:["Gouttelettes","Air","Contact","Air et contact simultanément"],
+    a:0, ex:"Gouttelettes : oreillons, rubéole, infections à méningocoques, coqueluche, pharyngite à streptocoque A. Ne pas les glisser dans la liste « air » (tuberculose, rougeole, SRAS, varicelle)." },
+  { q:"Parmi ces pathologies, lesquelles nécessitent des précautions à la fois CONTACT et AIR selon le tableau du cours ?",
+    opts:["Uniquement la varicelle","La grippe, l'adénovirus, la varicelle et le zona étendu ou chez immunodéprimé","Uniquement la tuberculose et le SRAS","Aucune : une pathologie n'est jamais dans deux catégories"],
+    a:1, ex:"Tableau à connaître : ADÉNOVIRUS, VARICELLE, ZONA (étendu ou chez immunodéprimé) et GRIPPE cochent les deux colonnes contact ET air. La tuberculose et le SRAS, eux, sont classés AIR uniquement." },
+  { q:"Vous devez entretenir les locaux de la chambre d'un patient tuberculeux (précautions air). Quel équipement porter, et quelle consigne respecter ?",
+    opts:["Un masque chirurgical, porte ouverte pour aérer","Un appareil de protection respiratoire FFP2, porte fermée","Un appareil de protection respiratoire FFP2, porte ouverte","Rien de particulier si le patient dort"],
+    a:1, ex:"En précautions AIR : entretien des locaux avec port d'un APPAREIL DE PROTECTION RESPIRATOIRE FFP2 et PORTE FERMÉE. Le masque chirurgical est insuffisant ici — il appartient à la logique « gouttelettes »." },
+  { q:"En précautions GOUTTELETTES, quand porte-t-on un masque chirurgical dès l'entrée dans la chambre ?",
+    opts:["Jamais, seul le FFP2 est utile","Lors de l'entretien des locaux en présence du patient","Uniquement la nuit","Pour toute manœuvre d'aérosolisation"],
+    a:1, ex:"Deux règles distinctes à ne pas mélanger : MASQUE CHIRURGICAL DÈS L'ENTRÉE dans la chambre si ENTRETIEN DES LOCAUX EN PRÉSENCE DU PATIENT ; APPAREIL DE PROTECTION RESPIRATOIRE pour TOUTE MANŒUVRE D'AÉROSOLISATION. La proposition 4 est donc le bon principe… mais pour l'aérosolisation, pas pour le masque chirurgical." },
+  { q:"En précautions CONTACT, quelle mesure organisationnelle le cours cite-t-il pour le matériel et l'environnement ?",
+    opts:["Individualisation du matériel si possible","Du matériel collectif pour tous les patients du service","Aucun entretien spécifique : les précautions standard suffisent","Un entretien identique quel que soit le germe"],
+    a:0, ex:"En précautions contact : INDIVIDUALISATION du matériel SI POSSIBLE, gestion des déchets de soins, gestion du linge et de la vaisselle (traitement SPÉCIFIQUE du linge pour les parasitoses), et ENTRETIEN SPÉCIFIQUE de l'environnement SELON LE GERME (Clostridium difficile, gale…), conformément au protocole de l'établissement." },
+  { q:"Selon la logique du cours, les précautions complémentaires d'hygiène visent à…",
+    opts:["Isoler le patient pour le protéger des infections des soignants (isolement protecteur)","Prévenir la transmission croisée : empêcher le micro-organisme du patient d'être transmis à autrui","Remplacer les précautions standard quand elles ont échoué","Éviter tout contact entre le patient et sa famille"],
+    a:1, ex:"Les précautions complémentaires d'hygiène s'inscrivent dans la PRÉVENTION DE LA TRANSMISSION CROISÉE : ce sont des MESURES BARRIÈRE contre la dissémination de l'agent infectieux du patient. La confusion avec l'isolement protecteur (protection du patient immunodéprimé) est le piège classique. Et elles ne remplacent JAMAIS les précautions standard." }
+];
+var cur=0, score=0, answered=false, catScores={};
+function esc(s){ return s.replace(/</g,"&lt;"); }
+function render(){
+  answered=false;
+  if(cur>=QUESTIONS.length){ finish(); return; }
+  const Q=QUESTIONS[cur];
+  document.getElementById('quiz').innerHTML='<div class="card"><div class="meta"><span class="qnum">Q'+(cur+1)+'/'+QUESTIONS.length+'</span><span>Score: '+score+'</span></div><h2 class="q">'+esc(Q.q)+'</h2>'+Q.opts.map((o,i)=>'<button class="opt" id="opt'+i+'" onclick="pick('+i+')">'+esc(o)+'</button>').join('')+'<div class="expl" id="expl"></div><div style="margin-top:14px;text-align:right;"><button class="btn hidden" id="next" onclick="next()">Suivante →</button></div></div>';
+}
+function pick(i){
+  if(answered) return; answered=true;
+  const Q=QUESTIONS[cur];
+  for(let k=0;k<Q.opts.length;k++){ const b=document.getElementById('opt'+k); b.disabled=true; if(k===Q.a) b.classList.add('correct'); }
+  if(i!==Q.a){ document.getElementById('opt'+i).classList.add('wrong'); } else { score++; catScores[cur]=true; }
+  const ex=document.getElementById('expl');
+  ex.textContent=(i===Q.a?"✅ Correct — ":"❌ Non — ")+Q.ex;
+  ex.classList.add('show');
+  document.getElementById('next').classList.remove('hidden');
+}
+function next(){ cur++; render(); }
+function finish(){
+  document.getElementById('quiz').classList.add('hidden');
+  const r=document.getElementById('result'); r.classList.remove('hidden');
+  document.getElementById('score').textContent=score+'/'+QUESTIONS.length;
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let lbl,adv;
+  if(pct>=90){ lbl="Niveau partiel validé — excellent."; adv="Tu maîtrises les trois types de précautions et leurs pièges. La veille de l'examen, re-récite simplement les listes repères (AIR : tuberculose, rougeole, SRAS, varicelle ; doubles dossiers contact+air : adénovirus, varicelle, zona étendu, grippe)."; }
+  else if(pct>=70){ lbl="Solide — quelques pièges à revoir."; adv="Revois surtout les distinctions matériel : FFP2 + porte fermée (air) versus masque chirurgical dès l'entrée et appareil de protection respiratoire pour l'aérosolisation (gouttelettes). Refais ensuite le quiz."; }
+  else if(pct>=50){ lbl="Fragmentaire — fiche à relire avant de retenter."; adv="Relis la fiche §2 (tableaux de classification) en entier : la majorité des erreurs vient des listes de pathologies mal mémorisées. Utilise l'astuce mnémotechnique, puis retente le quiz."; }
+  else { lbl="Risque d'échec — reprends le cours pas à pas."; adv="Reprends la fiche depuis le début (§1 : l'escalier standard/complémentaires aide à raisonner), puis apprends les listes pathologie par pathologie. Ne tente pas le quiz par cœur avant de savoir distinguer contact, gouttelettes et air."; }
+  document.getElementById('scorelbl').textContent=lbl;
+  document.getElementById('advice').innerHTML="<strong>Conseil :</strong> "+adv;
+  document.getElementById('bars').innerHTML=QUESTIONS.map((Q,i)=>'<div class="bar-row"><div class="bar-label">Q'+(i+1)+'</div><div class="bar-track"><div class="bar-fill" style="width:'+(catScores[i]?100:0)+'%"></div></div><span>'+(catScores[i]?'✔':'✘')+'</span></div>').join('');
+}
+render();
+</script>
+</body>
+</html>
