@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Système immunitaire — IFSI</title>
+<style>
+  :root { --purple:#6d4aff; --purple-dark:#5233cc; --green:#2e9e5b; --red:#d64545; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:24px 16px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  header { text-align:center; margin-bottom:24px; }
+  header h1 { color:var(--purple); font-size:1.6rem; }
+  header p { color:var(--muted); margin-top:6px; font-size:.95rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:24px; margin-bottom:16px; }
+  .meta { display:flex; justify-content:space-between; color:var(--muted); font-size:.9rem; margin-bottom:14px; }
+  .qnum { background:var(--purple); color:#fff; border-radius:999px; padding:2px 12px; font-weight:700; font-size:.85rem; }
+  h2.q { font-size:1.1rem; line-height:1.45; margin-bottom:18px; }
+  .opt { display:block; width:100%; text-align:left; background:#f3f1ff; border:2px solid transparent; border-radius:12px; padding:13px 16px; margin-bottom:10px; cursor:pointer; font-size:.98rem; color:var(--text); transition:all .15s ease; }
+  .opt:hover:not(:disabled) { border-color:var(--purple); }
+  .opt:disabled { cursor:default; opacity:.85; }
+  .opt.correct { background:#e5f6ec; border-color:var(--green); font-weight:700; }
+  .opt.wrong { background:#fdeaeb; border-color:var(--red); }
+  .expl { display:none; background:#fffbe8; border-left:4px solid #e5b800; padding:12px 14px; border-radius:8px; font-size:.92rem; margin-top:6px; line-height:1.5; }
+  .expl.show { display:block; }
+  .btn { background:var(--purple); color:#fff; border:none; border-radius:12px; padding:12px 22px; font-size:1rem; font-weight:700; cursor:pointer; }
+  .btn:hover { background:var(--purple-dark); }
+  .btn.ghost { background:transparent; color:var(--purple); border:2px solid var(--purple); }
+  .hidden { display:none; }
+  #result .big { font-size:2.4rem; font-weight:800; color:var(--purple); text-align:center; }
+  #result .lbl { text-align:center; color:var(--muted); margin-bottom:16px; }
+  .bars { margin:14px 0; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.9rem; }
+  .bar-label { width:130px; color:var(--muted); }
+  .bar-track { flex:1; background:#eee9ff; border-radius:8px; height:14px; overflow:hidden; }
+  .bar-fill { height:100%; background:var(--purple); border-radius:8px; }
+  .advice { background:#eef6ff; border-left:4px solid #3d84ff; padding:12px 14px; border-radius:8px; font-size:.92rem; line-height:1.5; }
+</style>
+<script>
+(function(){
+  var QZ = "systeme-immunitaire";
+  function save(score, total){
+    try {
+      var p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}');
+      var prev = p[QZ] || {};
+      p[QZ] = {best: Math.max(prev.best||0, score), last: score, total: total,
+               attempts: (prev.attempts||0)+1, done: score/total >= 0.5};
+      localStorage.setItem('ifsi_progress', JSON.stringify(p));
+    } catch(e){}
+  }
+  window.addEventListener('load', function(){
+    var _orig = window.finish;
+    if (typeof _orig !== 'function') return;
+    window.finish = function(){
+      _orig.apply(this, arguments);
+      try { save(window.score||0, (window.QUESTIONS&&window.QUESTIONS.length)||12); } catch(e){}
+    };
+  });
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🛡️ Quiz Système immunitaire</h1>
+    <p>Immunologie fondamentale, innée &amp; adaptative — niveau partiel IFSI · 12 questions · pièges classiques inclus</p>
+  </header>
+  <div id="quiz"></div>
+  <div id="result" class="card hidden">
+    <div class="big" id="score">–</div>
+    <div class="lbl" id="scorelbl"></div>
+    <div class="bars" id="bars"></div>
+    <div class="advice" id="advice"></div>
+    <div style="text-align:center; margin-top:16px;">
+      <button class="btn ghost" onclick="location.reload()">↻ Recommencer</button>
+    </div>
+  </div>
+</div>
+<script>
+var QUESTIONS = [
+  { q:"Quelle est la différence clé entre immunité INNÉE et ADAPTATIVE selon le cours ?",
+    opts:["L'innée est spécifique et garde mémoire ; l'adaptative est immédiate","L'innée est rapide, non spécifique et SANS mémoire ; l'adaptative est lente, spécifique et AVEC mémoire","Les deux sont spécifiques, seule la vitesse change","L'adaptative existe chez tous les organismes multicellulaires, l'innée chez les vertébrés"],
+    a:1, ex:"Innée : non spécifique, quelques minutes, pas de mémoire. Adaptative : spécifique de l'agent, délai de quelques jours, mémoire qui évite/limite la réinfection. Et c'est l'INNÉE qui est partout — l'adaptative n'existe que chez les vertébrés (dernière option = double inversion)." },
+  { q:"Les lymphocytes NK appartiennent à quelle branche de l'immunité ?",
+    opts:["L'immunité adaptative, car ce sont des lymphocytes","L'immunité innée, malgré leur nature lymphocytaire","L'immunité humorale","Aucune : ce sont des cellules présentatrices d'antigène"],
+    a:1, ex:"PIÈGE : « lymphocyte » ne veut pas dire « adaptatif ». Les NK sont des grands lymphocytes granuleux (5–20 % des lymphocytes) de l'immunité INNÉE, cytotoxiques contre les cellules tumorales ou infectées par des virus." },
+  { q:"Un patient souffre d'infections parasitaires récurrentes. Quel polynucléaire pensez-vous en priorité ?",
+    opts:["PN neutrophile","PN basophile","PN éosinophile","PN basophilique et neutrophile à égalité"],
+    a:2, ex:"Le PN éosinophile : élimination des parasites + rôle dans l'inflammation et l'allergie. Le neutrophile fait la phagocytose des microorganismes ; le basophile est l'homme de l'inflammation/allergie — pas des parasites." },
+  { q:"La cellule présentatrice de l'antigène (CPA) mise en avant dans le cours est :",
+    opts:["Le lymphocyte B","Le PN basophile","La cellule dendritique","Le globule rouge"],
+    a:2, ex:"La cellule dendritique est LA CPA du cours (avec phagocytose). Sans interaction ÉTROITE entre LT et CPA, pas d'activation du lymphocyte T — le macrophage joue aussi ce rôle d'initiateur dans l'immunité adaptative." },
+  { q:"Quelle cytokine ne fait PAS partie de la liste des cytokines pro-inflammatoires du cours ?",
+    opts:["IL-1","TNF-α","IL-6","IL-4"],
+    a:3, ex:"Les cytokines pro-inflammatoires citées sont IL-1, TNF-α, IL-6, IL-8. IL-4 n'apparaît pas dans la liste du cours — inventer des cytokines « qui semblent plausibles » est un piège facile à éviter en apprenant la liste fermée." },
+  { q:"Les 4 signes de l'inflammation locale selon le cours :",
+    opts:["Douleur, rougeur, chaleur, tuméfaction","Fièvre, fatigue, douleur, rougeur","Chaleur, purpura, douleur, œdème","Rougeur, prurit, fièvre, tuméfaction"],
+    a:0, ex:"Les 4 signes cardinaux : DOULEUR, ROUGEUR, CHALEUR, TUMÉFACTION. La fièvre est un signe général, pas local. La chaleur vient de la vasodilatation, la tuméfaction de l'exsudation plasmatique." },
+  { q:"La phagocytose du macrophage implique la fusion du phagosome avec les lysosomes. Comment nomme-t-on la vésicule résultante ?",
+    opts:["Le phagolysosome","Le lysophagosome","Le phagosome primaire","L'endosome tardif"],
+    a:0, ex:"PHAGOsome + LYsome = PHAGOLYSOSOME. Destruction par mécanismes microbicides : dérivés de l'oxygène, de l'oxyde d'azote, protéases. Rappel : la phagocytose est un processus qui NÉCESSITE DE L'ÉNERGIE." },
+  { q:"Le complément est activé par quelles classes d'immunoglobulines ?",
+    opts:["Toutes les classes sans distinction","IgG et IgM","IgA et IgE","IgE uniquement"],
+    a:1, ex:"Activation du complément : IgG/IgM uniquement — c'est écrit noir sur blanc dans « Fonction des Immunoglobulines ». Ne retiens pas « toutes » ou « IgE » : c'est le piège de l'option large." },
+  { q:"Quelle immunoglobuline traverse le placenta pour protéger le nouveau-né ?",
+    opts:["IgM","IgA","IgG","IgE"],
+    a:2, ex:"IgG = seules capables du passage TRANSPLANCENTAIRE, retrouvées dans le sang de l'enfant. L'IgM est surtout intravasculaire mais ne traverse pas ; l'IgA est aux muqueuses ; l'IgE est liée aux mastocytes/basophiles." },
+  { q:"Classez correctement : classe d'Ig la plus abondante / celle des muqueuses / celle de l'allergie.",
+    opts:["IgM / IgG / IgD","IgG / IgA / IgE","IgA / IgG / IgM","IgG / IgE / IgA"],
+    a:1, ex:"IgG = 70–80 % (la plus abondante, sang + tissus) ; IgA = muqueuses respiratoires et digestives ; IgE = 0,01 %, liée aux mastocytes et basophiles = allergie. Piège : croire que la plus abondante est celle des muqueuses car « on en parle beaucoup »." },
+  { q:"Face aux bactéries INTRACELLULAIRES, quelle réponse adaptative domine ?",
+    opts:["Les anticorps produits par les plasmocytes","Les lymphocytes T et les cellules NK","Le lysozyme salivaire","Les PN éosinophiles"],
+    a:1, ex:"Anticorps ++ = bactéries EXTRAcellulaires ; LT et NK ++ = bactéries INTRAcellulaires (cachées dans les cellules, inaccessibles aux anticorps). L'inversion de ce couple est LE piège de la question anti-bactérienne." },
+  { q:"Le thymus et la moelle osseuse sont qualifiés d'organes lymphoïdes :",
+    opts:["Secondaires/périphériques — lieux de la réponse","Primaires/centraux — production, prolifération et maturation des lymphocytes","Primaires, mais sites de la réponse adaptative","Secondaires, car le thymus involue"],
+    a:1, ex:"Thymus + moelle osseuse = organes PRIMAIRES/CENTRAUX (production et maturation des lymphocytes). Ganglions, rate, tissus lymphoïdes des muqueuses (GALT, BALT) = SECONDAIRES/PÉRIPHÉRIQUES, lieux où la réponse adaptative se met en place." }
+];
+var cur=0, score=0, answered=false, catScores={};
+function esc(s){ return s.replace(/</g,"&lt;"); }
+function render(){
+  answered=false;
+  if(cur>=QUESTIONS.length){ finish(); return; }
+  const Q=QUESTIONS[cur];
+  document.getElementById('quiz').innerHTML='<div class="card"><div class="meta"><span class="qnum">Q'+(cur+1)+'/'+QUESTIONS.length+'</span><span>Score: '+score+'</span></div><h2 class="q">'+esc(Q.q)+'</h2>'+Q.opts.map((o,i)=>'<button class="opt" id="opt'+i+'" onclick="pick('+i+')">'+esc(o)+'</button>').join('')+'<div class="expl" id="expl"></div><div style="margin-top:14px;text-align:right;"><button class="btn hidden" id="next" onclick="next()">Suivante →</button></div></div>';
+}
+function pick(i){
+  if(answered) return; answered=true;
+  const Q=QUESTIONS[cur];
+  for(let k=0;k<Q.opts.length;k++){ const b=document.getElementById('opt'+k); b.disabled=true; if(k===Q.a) b.classList.add('correct'); }
+  if(i!==Q.a){ document.getElementById('opt'+i).classList.add('wrong'); } else { score++; catScores[cur]=true; }
+  const ex=document.getElementById('expl');
+  ex.textContent=(i===Q.a?"✅ Correct — ":"❌ Non — ")+Q.ex;
+  ex.classList.add('show');
+  document.getElementById('next').classList.remove('hidden');
+}
+function next(){ cur++; render(); }
+function finish(){
+  document.getElementById('quiz').classList.add('hidden');
+  const r=document.getElementById('result'); r.classList.remove('hidden');
+  document.getElementById('score').textContent=score+'/'+QUESTIONS.length;
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let lbl,adv;
+  if(pct>=90){ lbl="Niveau partiel validé — excellent."; adv="Immunologie maîtrisée. Dernier contrôle : les pourcentages des 5 classes d'Ig (70–80 / 10–20 / 6–10 / 0,2 / 0,01) et la place des NK dans l'innée — les deux points où même les bons se trompent."; }
+  else if(pct>=70){ lbl="Solide — quelques pièges à revoir."; adv="Revois surtout : NK = innée (pas adaptative), complément activé par IgG/IgM seulement, et le couple extracellulaire-anticorps vs intracellulaire-LT/NK. Refais le quiz ensuite."; }
+  else if(pct>=50){ lbl="Fragmentaire — fiche à relire avant de retenter."; adv="Relis la fiche §1 (la logique soi/non-soi) puis §4 (les immunoglobulines). Apprends le tableau des 5 classes d'Ig par cœur : % + localisation + fonction. Retente ensuite."; }
+  else { lbl="Risque d'échec — reprends le cours pas à pas."; adv="Commence par distinguer innée/adaptative sur une feuille (spécificité, délai, mémoire) et le tableau des cellules (§2). Sans cette base, le reste du module restera flou."; }
+  document.getElementById('scorelbl').textContent=lbl;
+  document.getElementById('advice').innerHTML="<strong>Conseil :</strong> "+adv;
+  document.getElementById('bars').innerHTML=QUESTIONS.map((Q,i)=>'<div class="bar-row"><div class="bar-label">Q'+(i+1)+'</div><div class="bar-track"><div class="bar-fill" style="width:'+(catScores[i]?100:0)+'%"></div></div><span>'+(catScores[i]?'✔':'✘')+'</span></div>').join('');
+}
+render();
+</script>
+</body>
+</html>

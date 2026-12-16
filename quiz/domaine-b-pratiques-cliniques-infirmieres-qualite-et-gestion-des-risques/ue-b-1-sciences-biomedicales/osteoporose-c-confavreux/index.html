@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Ostéoporose — IFSI</title>
+<style>
+  :root { --purple:#6d4aff; --purple-dark:#5233cc; --green:#2e9e5b; --red:#d64545; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:24px 16px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  header { text-align:center; margin-bottom:24px; }
+  header h1 { color:var(--purple); font-size:1.6rem; }
+  header p { color:var(--muted); margin-top:6px; font-size:.95rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:24px; margin-bottom:16px; }
+  .meta { display:flex; justify-content:space-between; color:var(--muted); font-size:.9rem; margin-bottom:14px; }
+  .qnum { background:var(--purple); color:#fff; border-radius:999px; padding:2px 12px; font-weight:700; font-size:.85rem; }
+  h2.q { font-size:1.05rem; line-height:1.45; margin-bottom:18px; }
+  .opt { display:block; width:100%; text-align:left; background:#f3f1ff; border:2px solid transparent; border-radius:12px; padding:13px 16px; margin-bottom:10px; cursor:pointer; font-size:.98rem; color:var(--text); transition:all .15s ease; }
+  .opt:hover:not(:disabled) { border-color:var(--purple); }
+  .opt:disabled { cursor:default; opacity:.85; }
+  .opt.correct { background:#e5f6ec; border-color:var(--green); font-weight:700; }
+  .opt.wrong { background:#fdeaeb; border-color:var(--red); }
+  .expl { display:none; background:#fffbe8; border-left:4px solid #e5b800; padding:12px 14px; border-radius:8px; font-size:.92rem; margin-top:6px; line-height:1.5; }
+  .expl.show { display:block; }
+  .btn { background:var(--purple); color:#fff; border:none; border-radius:12px; padding:12px 22px; font-size:1rem; font-weight:700; cursor:pointer; }
+  .btn:hover { background:var(--purple-dark); }
+  .btn.ghost { background:transparent; color:var(--purple); border:2px solid var(--purple); }
+  .hidden { display:none; }
+  #result .big { font-size:2.4rem; font-weight:800; color:var(--purple); text-align:center; }
+  #result .lbl { text-align:center; color:var(--muted); margin-bottom:16px; }
+  .bars { margin:14px 0; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.9rem; }
+  .bar-label { width:130px; color:var(--muted); }
+  .bar-track { flex:1; background:#eee9ff; border-radius:8px; height:14px; overflow:hidden; }
+  .bar-fill { height:100%; background:var(--purple); border-radius:8px; }
+  .advice { background:#eef6ff; border-left:4px solid #3d84ff; padding:12px 14px; border-radius:8px; font-size:.92rem; line-height:1.5; }
+</style>
+<script>
+(function(){
+  var QZ = "osteoporose-c-confavreux";
+  function save(score, total){
+    try {
+      var p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}');
+      var prev = p[QZ] || {};
+      p[QZ] = {best: Math.max(prev.best||0, score), last: score, total: total,
+               attempts: (prev.attempts||0)+1, done: score/total >= 0.5};
+      localStorage.setItem('ifsi_progress', JSON.stringify(p));
+    } catch(e){}
+  }
+  window.addEventListener('load', function(){
+    var _orig = window.finish;
+    if (typeof _orig !== 'function') return;
+    window.finish = function(){
+      _orig.apply(this, arguments);
+      try { save(window.score||0, (window.QUESTIONS&&window.QUESTIONS.length)||12); } catch(e){}
+    };
+  });
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🦴 Quiz Ostéoporose</h1>
+    <p>Fragilité osseuse, diagnostic, traitement — niveau partiel IFSI · 12 questions · pièges classiques inclus</p>
+  </header>
+  <div id="quiz"></div>
+  <div id="result" class="card hidden">
+    <div class="big" id="score">–</div>
+    <div class="lbl" id="scorelbl"></div>
+    <div class="bars" id="bars"></div>
+    <div class="advice" id="advice"></div>
+    <div style="text-align:center; margin-top:16px;">
+      <button class="btn ghost" onclick="location.reload()">↻ Recommencer</button>
+    </div>
+  </div>
+</div>
+<script>
+var QUESTIONS = [
+  { q:"Un homme de 68 ans se fracture le fémur dans un accident de voiture (collision à 70 km/h). Peut-on parler de fracture ostéoporotique ?",
+    opts:["Oui : après 65 ans, toute fracture est ostéoporotique","Non : le traumatisme est important — la fracture ostéoporotique résulte d'un traumatisme d'énergie INFÉRIEURE à celle d'une chute de sa hauteur","Oui si la densitométrie est normale","Non : les fractures ostéoporotiques n'atteignent jamais le fémur"],
+    a:1, ex:"Point capital du cours : TOUTE FRACTURE N'EST PAS OSTÉOPOROTIQUE. La fracture ostéoporotique = localisation typique (tous les os sauf crâne, face, rachis cervical, T1-T3, mains, orteils) + FAIBLE TRAUMATISME (énergie < chute de sa propre hauteur). Un choc à 70 km/h casse un os sain. Et le fémur est justement une localisation sévère typique de l'ostéoporose." },
+  { q:"D'après le cours, quelles localisations sont EXCLUES de la définition de fracture ostéoporotique ?",
+    opts:["Le poignet et la hanche","Le crâne, la face, le rachis cervical, les 3 premières vertèbres thoraciques, les mains et les orteils","Le bassin et les côtes","L'extrémité supérieure de l'humérus"],
+    a:1, ex:"La fracture ostéoporotique touche TOUS LES OS SAUF : crâne, os de la face, rachis cervical, T1-T3, mains et orteils. Poignet, hanche, bassin, côtes multiples et ESH sont au contraire des localisations typiques — et sévères pour la plupart (le poignet étant la fracture mineure de référence). Attention à ne pas confondre « exclues » et « typiques » : c'est l'inversion proposée ici." },
+  { q:"Quelle est la chronologie typique des fractures ostéoporotiques chez la femme ?",
+    opts:["Hanche vers 50 ans, poignet vers 80 ans","Poignet (Pouteau-Colles) vers 50 ans, vertébrales dès 60 ans, hanche vers 80 ans","Vertébrales à 40 ans, hanche à 50 ans, poignet à 70 ans","Toutes les fractures surviennent au même âge"],
+    a:1, ex:"L'escalade du cours : poignet (Pouteau-Colles) ≈ 50 ANS — c'est le SIGNE D'APPEL de l'ostéoporose ; fractures vertébrales (dorsales/lombaires) dès 60 ANS, dont 1/3 asymptomatiques ; hanche ≈ 80 ANS avec morbidité majeure. Épidémiologie : 46 % des femmes feront une fracture ostéoporotique après 50 ans." },
+  { q:"Une patiente de 74 ans a eu une fracture vertébrale il y a 3 mois. Quel est le risque le plus important à lui expliquer ?",
+    opts:["Le risque de re-fracture est maximal dans l'année qui suit la première fracture (cascade fracturaire)","Sa densitométrie va nécessairement se normaliser","Une fracture vertébrale ne se récidive jamais","Le risque de re-fracture est constant sur 20 ans"],
+    a:0, ex:"CASCADE FRACTURAIRE : le risque de re-fracture est élevé L'ANNÉE suivant une fracture (quel que soit le type) ; après une fracture vertébrale, 1 personne sur 5 aura une NOUVELLE FV dans l'année ; la mortalité augmente à chaque nouvelle fracture. Message clinique : AGIR VITE — traiter tôt, dépister les fractures vertébrales infracliniques." },
+  { q:"Parmi ces fractures, laquelle est considérée comme NON SÉVÈRE (mineure) dans le cours ?",
+    opts:["Fracture du pelvis","Fracture du poignet","Fracture du tibia proximal","Fracture de l'humérus proximal"],
+    a:1, ex:"Fractures SÉVÈRES (augmentent la mortalité → indication de traiter) : pelvis, fémur distal, tibia proximal, côtes multiples, humérus proximal (+ vertébrales). Le POIGNET est l'exemple donné de fracture mineure : sévère ≠ douloureuse — c'est un pronostic vital. Une fracture non sévère ne veut pas dire « ignorer » : elle déclenche l'évaluation FRAX." },
+  { q:"La perte de taille de la patiente est mesurée à chaque consultation. Quel seuil doit faire suspecter une fracture vertébrale ?",
+    opts:["≥ 1 cm depuis la consultation précédente ou ≥ 2 cm vs taille à 20 ans","≥ 2 cm depuis la consultation précédente ou ≥ 4 cm vs la taille historique (à 20 ans)","≥ 5 cm en une année","Aucun : la perte de taille est un vieillissement normal"],
+    a:1, ex:"Règle du cours : perte de 2 CM OU PLUS par rapport à la consultation précédente, ou 4 CM OU PLUS par rapport à la taille historique (aujourd'hui vs 20 ans) → suspecter une fracture vertébrale. L'OR de fracture vertébrale passe de 5,1 (perte 1-2 cm) à 20,6 (> 4 cm) : la taille est un outil de dépistage simple et gratuit." },
+  { q:"Quel seuil de T-score en densitométrie définit l'ostéoporose ?",
+    opts:["T-score ≤ −1 DS à un des trois sites","T-score ≤ −2,5 DS au col fémoral, à la hanche totale ou à la colonne totale","T-score ≤ −2,5 DS uniquement au rachis","T-score ≤ −4 DS quel que soit le site"],
+    a:1, ex:"Ostéoporose = T-score ≤ −2,5 DS à UN des TROIS sites : col fémoral, hanche totale, colonne totale. À relier : chaque ↓ de 1 DS double le risque relatif de fracture (RR = 1,4-2,6). Le T-score = écart entre la DMO mesurée et la DMO théorique de l'adulte JEUNE de même sexe — facteur de risque osseux indépendant." },
+  { q:"Dans le bilan biologique initial d'une fragilité osseuse, quel élément est correct ?",
+    opts:["La PTH intacte est dosée systématiquement en première intention","Les marqueurs du remodelage osseux (CTX) sont prélevés l'après-midi","Le dosage de la 25-OH vitamine D et de la TSH fait partie du bilan minimal","La testostéronémie est demandée chez toutes les patientes"],
+    a:2, ex:"Bilan minimal : NFP, VS/CRP, Ca, P, albumine, créatinine, calciurie 24 h, EPP + hormones : 25-OH VITAMINE D et TSH. La PTH n'est PAS dosée en 1re intention — seulement devant calcémie élevée et/ou calciurie abaissée. Les CTX se prélèvent le MATIN À JEUN avant 9 h et leur mesure systématique ne fait pas consensus. La testostéronémie ne concerne que les HOMMES JEUNES." },
+  { q:"Quel est le principe et l'usage du FRAX® selon le cours ?",
+    opts:["Il remplace la densitométrie dans le diagnostic d'ostéoporose","Il calcule la probabilité de fracture à 10 ans (hanche + fractures majeures) et s'utilise quand l'indication au traitement n'est pas évidente","Il prédit la réponse aux bisphosphonates","Il mesure la masse osseuse au poignet"],
+    a:1, ex:"FRAX® : algorithme (12 cohortes internationales) calculant une PROBABILITÉ À 10 ANS de fracture de hanche et de fractures ostéoporotiques MAJEURES (hanche, humérus, vertèbre, poignet), à partir des FRCV + DMO du col fémoral. Outil D'AIDE À LA DÉCISION : on le calcule lorsque l'indication n'est pas évidente (fracture NON sévère — ex. poignet — ou absence de fracture). Il ne remplace ni la DEXA ni le diagnostic." },
+  { q:"Parmi ces facteurs de risque d'ostéoporose, lesquels le cours cite-t-il ?",
+    opts:["IMC > 30, ménopause tardive, alcool ≤ 1 verre/j","IMC < 19 kg/m², ménopause précoce < 40 ans, corticothérapie > 7,5 mg/j pendant ≥ 3 mois","Corticothérapie < 3 jours, hyperthyroïdie jamais, tabac non cité","ATCD familial de fracture du poignet au 2e degré"],
+    a:1, ex:"FRCV du cours : ATCD familial de fracture de HANCHE (1er degré), fracture personnelle par fragilité, âge, IMC BAS (< 19), ménopause PRÉCOCE (< 40 ans), PR et RIC, dysthyroïdie, tabagisme actif, alcool > 3 unités/j, CORTICOÏDES > 7,5 mg/j ≥ 3 mois, anti-aromatases (sein) et castration (prostate). Les inversions IMC haut/bas et ménopause tardive/précoce sont les pièges types." },
+  { q:"Quelle affirmation sur les classes thérapeutiques de l'ostéoporose est EXACTE ?",
+    opts:["Les bisphosphonates sont des ostéoformateurs de 1re ligne","Le dénosumab est un anticorps anti-RANKL (anti-résorbeur)","Le tériparatide est un anti-résorbeur réservé au poignet fracturé","Le romosozumab est un analogue de la PTH"],
+    a:1, ex:"Deux familles à ne jamais croiser : ANTI-RÉSORBEURS = bisphosphonates (1re ligne) + dénosumab (Ac anti-RANKL) ; OSTÉOFORMATEURS = tériparatide (ANALOGUE DE LA PTH) + romosozumab/blosozumab (Ac ANTI-SCLÉROSTINE). Autre mécanisme : ranélate de strontium. Et l'algorithme : ≥ 2 fractures vertébrales → TÉRIPARATIDE (ostéoformateur)." },
+  { q:"Avant de débuter un traitement de l'ostéoporose, quelles sont les 5 précautions du cours ?",
+    opts:["Apports calciques et vitamine D, exercice physique régulier EN CHARGE, arrêt du tabac (alcool ≤ 2 verres/j, café ≤ 6 tasses/j), dépistage du risque de chutes","Repos strict, immobilisation du rachis, calcium IV, arrêt de toute activité","Apports calciques uniquement, sans évaluation de la vitamine D","Poursuite du tabac sans influence osseuse, activité physique en décharge"],
+    a:0, ex:"Les 5 précautions : 1) évaluer les apports CALCiques (questionnaire de Fardellone) et adapter ; 2) vitamine D (supplémentation si carence) ; 3) exercices réguliers EN CHARGE (pas en décharge : c'est la charge qui stimule l'os) ; 4) arrêt tabac + alcool ≤ 2 verres/j + café ≤ 6 tasses/j ; 5) dépister le risque de CHUTES (80 % des fractures non vertébrales sont dues à une chute)." }
+];
+var cur=0, score=0, answered=false, catScores={};
+function esc(s){ return s.replace(/</g,"&lt;"); }
+function render(){
+  answered=false;
+  if(cur>=QUESTIONS.length){ finish(); return; }
+  const Q=QUESTIONS[cur];
+  document.getElementById('quiz').innerHTML='<div class="card"><div class="meta"><span class="qnum">Q'+(cur+1)+'/'+QUESTIONS.length+'</span><span>Score: '+score+'</span></div><h2 class="q">'+esc(Q.q)+'</h2>'+Q.opts.map((o,i)=>'<button class="opt" id="opt'+i+'" onclick="pick('+i+')">'+esc(o)+'</button>').join('')+'<div class="expl" id="expl"></div><div style="margin-top:14px;text-align:right;"><button class="btn hidden" id="next" onclick="next()">Suivante →</button></div></div>';
+}
+function pick(i){
+  if(answered) return; answered=true;
+  const Q=QUESTIONS[cur];
+  for(let k=0;k<Q.opts.length;k++){ const b=document.getElementById('opt'+k); b.disabled=true; if(k===Q.a) b.classList.add('correct'); }
+  if(i!==Q.a){ document.getElementById('opt'+i).classList.add('wrong'); } else { score++; catScores[cur]=true; }
+  const ex=document.getElementById('expl');
+  ex.textContent=(i===Q.a?"✅ Correct — ":"❌ Non — ")+Q.ex;
+  ex.classList.add('show');
+  document.getElementById('next').classList.remove('hidden');
+}
+function next(){ cur++; render(); }
+function finish(){
+  document.getElementById('quiz').classList.add('hidden');
+  const r=document.getElementById('result'); r.classList.remove('hidden');
+  document.getElementById('score').textContent=score+'/'+QUESTIONS.length;
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let lbl,adv;
+  if(pct>=90){ lbl="Niveau partiel validé — excellent."; adv="Tu maîtrises seuils et classifications. Révise une dernière fois la liste des exclusions (crâne, face, cervical, T1-T3, mains, orteils) et les fractures sévères : ce sont des points de QCM gratuits le jour J."; }
+  else if(pct>=70){ lbl="Solide — quelques pièges à revoir."; adv="Revois les questions ratées, puis le §3 de la fiche (démarche diagnostique). Sécurise les seuils chiffrés : T-score −2,5, taille −2/−4 cm, corticoïdes 7,5 mg/j ≥ 3 mois, 46 % des femmes après 50 ans."; }
+  else if(pct>=50){ lbl="Fragmentaire — fiche à relire avant de retenter."; adv="Relis d'abord §2 (impact : âges des fractures, sévère vs mineure, cascade fracturaire) puis §4 (traitements : anti-résorbeurs vs ostéoformateurs). Ces deux blocs portent la majorité des questions de partiel."; }
+  else { lbl="Risque d'échec — reprends le cours pas à pas."; adv="Reprends la fiche depuis l'histoire (§1) : quantité + qualité = résistance, et faible traumatisme = fracture ostéoporotique. Sans cette logique, seuils et listes s'empilent sans se comprendre. Refais le quiz ensuite."; }
+  document.getElementById('scorelbl').textContent=lbl;
+  document.getElementById('advice').innerHTML="<strong>Conseil :</strong> "+adv;
+  document.getElementById('bars').innerHTML=QUESTIONS.map((Q,i)=>'<div class="bar-row"><div class="bar-label">Q'+(i+1)+'</div><div class="bar-track"><div class="bar-fill" style="width:'+(catScores[i]?100:0)+'%"></div></div><span>'+(catScores[i]?'✔':'✘')+'</span></div>').join('');
+}
+render();
+</script>
+</body>
+</html>

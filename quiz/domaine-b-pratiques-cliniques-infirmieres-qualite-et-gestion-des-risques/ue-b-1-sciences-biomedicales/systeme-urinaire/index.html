@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Système urinaire — IFSI</title>
+<style>
+  :root { --purple:#6d4aff; --purple-dark:#5233cc; --green:#2e9e5b; --red:#d64545; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:24px 16px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  header { text-align:center; margin-bottom:24px; }
+  header h1 { color:var(--purple); font-size:1.6rem; }
+  header p { color:var(--muted); margin-top:6px; font-size:.95rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:24px; margin-bottom:16px; }
+  .meta { display:flex; justify-content:space-between; color:var(--muted); font-size:.9rem; margin-bottom:14px; }
+  .qnum { background:var(--purple); color:#fff; border-radius:999px; padding:2px 12px; font-weight:700; font-size:.85rem; }
+  h2.q { font-size:1.1rem; line-height:1.45; margin-bottom:18px; }
+  .opt { display:block; width:100%; text-align:left; background:#f3f1ff; border:2px solid transparent; border-radius:12px; padding:13px 16px; margin-bottom:10px; cursor:pointer; font-size:.98rem; color:var(--text); transition:all .15s ease; }
+  .opt:hover:not(:disabled) { border-color:var(--purple); }
+  .opt:disabled { cursor:default; opacity:.85; }
+  .opt.correct { background:#e5f6ec; border-color:var(--green); font-weight:700; }
+  .opt.wrong { background:#fdeaeb; border-color:var(--red); }
+  .expl { display:none; background:#fffbe8; border-left:4px solid #e5b800; padding:12px 14px; border-radius:8px; font-size:.92rem; margin-top:6px; line-height:1.5; }
+  .expl.show { display:block; }
+  .btn { background:var(--purple); color:#fff; border:none; border-radius:12px; padding:12px 22px; font-size:1rem; font-weight:700; cursor:pointer; }
+  .btn:hover { background:var(--purple-dark); }
+  .btn.ghost { background:transparent; color:var(--purple); border:2px solid var(--purple); }
+  .hidden { display:none; }
+  #result .big { font-size:2.4rem; font-weight:800; color:var(--purple); text-align:center; }
+  #result .lbl { text-align:center; color:var(--muted); margin-bottom:16px; }
+  .bars { margin:14px 0; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.9rem; }
+  .bar-label { width:130px; color:var(--muted); }
+  .bar-track { flex:1; background:#eee9ff; border-radius:8px; height:14px; overflow:hidden; }
+  .bar-fill { height:100%; background:var(--purple); border-radius:8px; }
+  .advice { background:#eef6ff; border-left:4px solid #3d84ff; padding:12px 14px; border-radius:8px; font-size:.92rem; line-height:1.5; }
+</style>
+<script>
+(function(){
+  var QZ = "systeme-urinaire";
+  function save(score, total){
+    try {
+      var p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}');
+      var prev = p[QZ] || {};
+      p[QZ] = {best: Math.max(prev.best||0, score), last: score, total: total,
+               attempts: (prev.attempts||0)+1, done: score/total >= 0.5};
+      localStorage.setItem('ifsi_progress', JSON.stringify(p));
+    } catch(e){}
+  }
+  window.addEventListener('load', function(){
+    var _orig = window.finish;
+    if (typeof _orig !== 'function') return;
+    window.finish = function(){
+      _orig.apply(this, arguments);
+      try { save(window.score||0, (window.QUESTIONS&&window.QUESTIONS.length)||12); } catch(e){}
+    };
+  });
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🫘 Quiz Système urinaire</h1>
+    <p>Anatomie de l'appareil urinaire &amp; physiologie rénale — niveau partiel IFSI · 12 questions · pièges classiques inclus</p>
+  </header>
+  <div id="quiz"></div>
+  <div id="result" class="card hidden">
+    <div class="big" id="score">–</div>
+    <div class="lbl" id="scorelbl"></div>
+    <div class="bars" id="bars"></div>
+    <div class="advice" id="advice"></div>
+    <div style="text-align:center; margin-top:16px;">
+      <button class="btn ghost" onclick="location.reload()">↻ Recommencer</button>
+    </div>
+  </div>
+</div>
+<script>
+var QUESTIONS = [
+  { q:"Quelle est la différence de sélectivité entre filtration, réabsorption et sécrétion selon le cours ?",
+    opts:["La filtration est sélective, la réabsorption ne l'est pas","Filtration peu sélective ; réabsorption et sécrétion sélectives","Les trois processus sont tous sélectifs","La sécrétion est passive et peu sélective, comme la filtration"],
+    a:1, ex:"Hiérarchie exacte du cours : la filtration glomérulaire est un processus passif et PEU sélectif ; la réabsorption et la sécrétion tubulaires sont toutes deux SÉLECTIVES. Confondre ces niveaux de sélectivité est le piège n°1 du domaine rénal." },
+  { q:"Chaque jour, combien de litres d'ultrafiltrat sont produits par les deux reins, et combien sont excrétés en urine ?",
+    opts:["Environ 3 litres filtrés et 1,5 litre excrété","180 litres filtrés et environ 1,5 litre excrété","125 litres filtrés et 20 litres excrétés","625 litres filtrés et 180 litres excrétés"],
+    a:1, ex:"180 litres de filtrat par jour (à 125 mL/min), dont 99 % sont réabsorbés : il ne reste qu'environ 1,5 litre d'urine, soit 1 %. Le « 3 litres » du piège correspond au volume plasmatique, pas au filtrat." },
+  { q:"Quelle est la valeur normale du débit de filtration glomérulaire pour les deux reins, et quelle est la fraction de filtration ?",
+    opts:["125 mL/min et une fraction de filtration de 20 %","625 mL/min et une fraction de filtration de 50 %","1 200 mL/min et une fraction de filtration de 20 %","85 mL/min et une fraction de filtration de 99 %"],
+    a:0, ex:"Débit de filtration glomérulaire = 125 mL/min ; débit plasmatique rénal ≈ 625 mL/min → fraction de filtration = 20 %. Ne pas confondre les 1 à 1,2 L/min (débit SANGUIN rénal), les 625 mL/min (débit PLASMATIQUE) et les 125 mL/min (FILTRATION)." },
+  { q:"Chez un patient en choc, la pression artérielle moyenne tombe à 40 mmHg. Que se passe-t-il au niveau rénal ?",
+    opts:["Rien de particulier : la filtration est maintenue jusqu'à 20 mmHg","La filtration augmente par vasoconstriction compensatrice","La filtration s'arrête : anurie et insuffisance rénale aiguë","Seule la sécrétion tubulaire s'arrête"],
+    a:2, ex:"L'autorégulation maintient un débit de filtration constant pour une pression artérielle moyenne entre 80 et 180 mmHg. En dessous de 45 mmHg, LA FILTRATION s'arrête → anurie → insuffisance rénale aiguë." },
+  { q:"Dans les capillaires glomérulaires, la pression hydrostatique est de 55 mmHg. Et dans les capillaires péritubulaires ?",
+    opts:["Environ 10 mmHg, favorisant la réabsorption","Environ 55 mmHg également","Environ 100 mmHg, favorisant la filtration","Environ 45 mmHg, juste sous le seuil critique"],
+    a:0, ex:"55 mmHg dans le glomérule (pression de FILTRATION) contre 10 mmHg dans les capillaires péritubulaires (pression favorable à la RÉABSORPTION). La chute de pression vient du diamètre de l'artériole efférente, plus petit que celui de l'afférente." },
+  { q:"Concernant le sodium et l'eau, que se passe-t-il dans le tubule proximal ?",
+    opts:["La réabsorption y est facultative, sous contrôle de l'aldostérone","65 % du sodium et de l'eau y sont très rapidement réabsorbés, de façon obligatoire","Toute la réabsorption du sodium se fait dans le tubule collecteur","Le sodium y est sécrété et l'eau réabsorbée"],
+    a:1, ex:"Le tubule proximal = réabsorption OBLIGATOIRE (non contrôlée) : 65 % du sodium et de l'eau. La réabsorption FACULTATIVE (contrôlée par l'aldostérone et la vasopressine) se situe dans la dernière partie du tubule — pas avant." },
+  { q:"Un patient diabétique présente du glucose dans les urines alors qu'il n'y a pas de lésion du filtre glomérulaire. Pourquoi ?",
+    opts:["Le glucose est sécrété activement par le tubule distal","Les transporteurs de réabsorption du glucose sont saturés : le mécanisme est dépassé","Le glucose n'est jamais filtré au niveau glomérulaire","Le glucose passe dans l'urine car il est lié aux protéines plasmatiques"],
+    a:1, ex:"Le glucose est normalement ENTIÈREMENT réabsorbé dans le tubule proximal, mais les mécanismes de transport sont SATURABLES : si la glycémie est trop élevée (diabète), la limite des transporteurs est dépassée → glycosurie." },
+  { q:"Quels sont les trois stimuli de la sécrétion de rénine par les cellules juxta-glomérulaires ?",
+    opts:["Hyperkaliémie, hyperglycémie et hypernatrémie","Augmentation de la pression artérielle, hypoxie et fièvre","Diminution de la pression artérielle, diminution de l'osmolarité plasmatique, stimulation du système nerveux sympathique","Stimulation parasympathique, alcalose et polyurie"],
+    a:2, ex:"Les trois déclencheurs exacts : baisse de la pression artérielle, baisse de l'osmolarité plasmatique, stimulation sympathique. Rénine → angiotensine II (vasoconstriction) + aldostérone (réabsorption du sodium, sécrétion du potassium)." },
+  { q:"Quelle hormone est sécrétée en réponse à une AUGMENTATION de l'osmolarité plasmatique ?",
+    opts:["L'aldostérone, par les glandes surrénales","La rénine, par les cellules juxta-glomérulaires","La vasopressine (hormone antidiurétique), par l'hypophyse","L'érythropoïétine, par le rein"],
+    a:2, ex:"Piège de boucle : la hausse d'osmolarité détectée par les osmorécepteurs déclenche la VASOPRESSINE (hypophyse) → réabsorption d'eau. L'aldostérone cible le sodium, la rénine répond à la chute de pression, l'érythropoïétine à l'hypoxie." },
+  { q:"Une hyponatrémie sévère (inférieure à 120 mOsm/L) provoque un gonflement cellulaire, en particulier cérébral. Quel mécanisme l'explique ?",
+    opts:["Sortie d'eau des cellules car le plasma devient hypertonique","Entrée d'eau dans les cellules par osmose car le plasma devient hypotonique","Fuite de sodium hors des neurones par transport actif","Augmentation de la pression hydrostatique intracrânienne d'origine vasculaire"],
+    a:1, ex:"Natrémie normale ≈ 140 mOsm/L. Si elle descend, le plasma devient HYPOTONIQUE et l'eau se déplace du côté concentré (l'intérieur des cellules) par osmose → gonflement cellulaire → maux de tête, confusion, convulsions, coma. Symétriquement, une hyperkaliémie sévère (&gt; 5) provoque des arythmies cardiaques graves." },
+  { q:"Chez un patient en ACIDOSE, que deviennent les échanges d'ions entre le plasma et les cellules, et quelles sont les conséquences ?",
+    opts:["Le potassium entre dans les cellules et la kaliémie baisse","Le potassium est relâché des cellules et la kaliémie s'élève","Il n'y a aucun échange entre protons et potassium","L'alcalose provoque une élévation de la kaliémie"],
+    a:1, ex:"En cas d'acidose, les protons entrent dans les cellules et le potassium en sort : la kaliémie S'ÉLÈVE (risque de troubles de l'excitabilité cardiaque). En cas d'alcalose, phénomène inverse : la kaliémie baisse. Inversion classique à retenir." },
+  { q:"La clairance de la créatinine permet d'évaluer le débit de filtration glomérulaire. Quelle est sa définition et sa valeur normale chez l'adulte ?",
+    opts:["Quantité de créatinine excrétée par jour ; normale 180 litres par minute","Volume de plasma complètement épuré d'une substance par unité de temps ; normale 85 à 125 mL/min","Vitesse à laquelle la créatinine est produite par le muscle ; normale 625 mL/min","Concentration urinaire de créatinine ; normale 80 à 110 mL/min"],
+    a:1, ex:"La clairance = VOLUME DE PLASMA complètement épuré d'une substance par unité de temps. Chez l'adulte : 85 à 125 mL/min. La créatininémie normale est, elle, de 80 à 110 µmol/L chez l'homme et 60 à 90 µmol/L chez la femme — attention aux unités et aux sexes." }
+];
+var cur=0, score=0, answered=false, catScores={};
+function esc(s){ return s.replace(/</g,"&lt;"); }
+function render(){
+  answered=false;
+  if(cur>=QUESTIONS.length){ finish(); return; }
+  const Q=QUESTIONS[cur];
+  document.getElementById('quiz').innerHTML='<div class="card"><div class="meta"><span class="qnum">Q'+(cur+1)+'/'+QUESTIONS.length+'</span><span>Score: '+score+'</span></div><h2 class="q">'+esc(Q.q)+'</h2>'+Q.opts.map((o,i)=>'<button class="opt" id="opt'+i+'" onclick="pick('+i+')">'+esc(o)+'</button>').join('')+'<div class="expl" id="expl"></div><div style="margin-top:14px;text-align:right;"><button class="btn hidden" id="next" onclick="next()">Suivante →</button></div></div>';
+}
+function pick(i){
+  if(answered) return; answered=true;
+  const Q=QUESTIONS[cur];
+  for(let k=0;k<Q.opts.length;k++){ const b=document.getElementById('opt'+k); b.disabled=true; if(k===Q.a) b.classList.add('correct'); }
+  if(i!==Q.a){ document.getElementById('opt'+i).classList.add('wrong'); } else { score++; catScores[cur]=true; }
+  const ex=document.getElementById('expl');
+  ex.textContent=(i===Q.a?"✅ Correct — ":"❌ Non — ")+Q.ex;
+  ex.classList.add('show');
+  document.getElementById('next').classList.remove('hidden');
+}
+function next(){ cur++; render(); }
+function finish(){
+  document.getElementById('quiz').classList.add('hidden');
+  const r=document.getElementById('result'); r.classList.remove('hidden');
+  document.getElementById('score').textContent=score+'/'+QUESTIONS.length;
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let lbl,adv;
+  if(pct>=90){ lbl="Niveau partiel validé — excellent."; adv="Tu maîtrises les chiffres clés et les boucles de régulation. La veille de l'examen, revoie juste les triades de valeurs (125 / 625 / 1–1,2 L par minute) et les couples hormone-stimulus : c'est là que les inversions coûtent des points."; }
+  else if(pct>=70){ lbl="Solide — quelques pièges à revoir."; adv="Revois les questions marquées faux : la plupart portent sur des confusions filtration/réabsorption/sécrétion et sur les valeurs normales (débit de filtration, créatininémie, pH). Relis les zooms 3 et 4 de la fiche, puis refais le quiz."; }
+  else if(pct>=50){ lbl="Fragmentaire — fiche à relire avant de retenter."; adv="Relis d'abord la section 2 de la fiche (les trois opérations du néphron et les six fonctions du rein), puis les zooms sur la filtration glomérulaire et les boucles hormonales. Ces blocs portent la majorité des questions de partiel."; }
+  else { lbl="Risque d'échec — reprends le cours pas à pas."; adv="Reprends la fiche depuis l'histoire en section 1 : comprendre que le rein filtre 180 litres et en réabsorbe 99 % aide à tout raisonner. Ensuite apprends les chiffres un par un (section 5) avant de retenter le quiz."; }
+  document.getElementById('scorelbl').textContent=lbl;
+  document.getElementById('advice').innerHTML="<strong>Conseil :</strong> "+adv;
+  document.getElementById('bars').innerHTML=QUESTIONS.map((Q,i)=>'<div class="bar-row"><div class="bar-label">Q'+(i+1)+'</div><div class="bar-track"><div class="bar-fill" style="width:'+(catScores[i]?100:0)+'%"></div></div><span>'+(catScores[i]?'✔':'✘')+'</span></div>').join('');
+}
+render();
+</script>
+</body>
+</html>

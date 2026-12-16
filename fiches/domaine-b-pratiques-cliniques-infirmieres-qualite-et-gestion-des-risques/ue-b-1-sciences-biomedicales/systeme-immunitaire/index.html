@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche — Système immunitaire</title>
+<style>
+  :root { --purple:#6d4aff; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; --accent:#e5b800; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); padding:24px 16px; }
+  .wrap { max-width:760px; margin:0 auto; }
+  header { text-align:center; margin-bottom:20px; }
+  header h1 { color:var(--purple); font-size:1.7rem; }
+  header p { color:var(--muted); margin-top:4px; font-size:.9rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:22px; margin-bottom:16px; }
+  h2 { color:var(--purple); font-size:1.15rem; margin-bottom:12px; }
+  p, li { line-height:1.6; font-size:.97rem; }
+  ul { padding-left:22px; margin:8px 0; }
+  .story { background:#f3f1ff; border-left:4px solid var(--purple); padding:12px 14px; border-radius:8px; line-height:1.6; }
+  table { border-collapse:collapse; width:100%; margin:8px 0; }
+  th, td { border:1px solid #e3e0f5; padding:8px 12px; text-align:left; font-size:.93rem; }
+  th { background:#f3f1ff; color:var(--purple); }
+  .tip { background:#fffbe8; border-left:4px solid var(--accent); padding:10px 14px; border-radius:8px; margin:10px 0; font-size:.93rem; }
+  .memo ol { padding-left:22px; }
+  .memo li { margin-bottom:7px; }
+  .memo b { color:var(--purple); }
+  footer { text-align:center; color:var(--muted); font-size:.8rem; margin-top:18px; }
+  @media print { body { background:#fff; padding:0; } .card { box-shadow:none; border:1px solid #ddd; page-break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🛡️ Fiche de révision — Système immunitaire</h1>
+    <p>Immunologie fondamentale, innée &amp; adaptative · UE B.1 Sciences biomédicales · Dr Ch. Dumestre-Pérard, CHU Grenoble-Alpes (IFSI AURA)</p>
+  </header>
+
+  <div class="card">
+    <h2>1 · L'histoire : garder l'intégrité du soi</h2>
+    <div class="story">
+      <p>L'immunologie est l'étude des <b>moyens de défense de l'organisme</b>. Sa fonction principale : maintenir <b>l'intégrité du soi</b> — éliminer ou neutraliser tout élément reconnu comme <b>étranger du soi</b> et potentiellement pathogène, en <b>ignorant les cellules de l'organisme</b> (le soi). La structure reconnue par le système immunitaire s'appelle un <b>antigène</b>. La réaction coordonnée de tous les acteurs est la <b>réponse immunitaire</b>, en deux temps : <b>identifier</b> l'agent pathogène, puis l'<b>éliminer</b>.</p>
+      <p>Deux lignes de défense se relaient. L'<b>immunité innée</b> (présente dans tous les organismes multicellulaires) est une barrière immédiate : <b>non spécifique</b>, rapide (quelques minutes), <b>sans mémoire</b>. L'<b>immunité adaptative</b> (chez les vertébrés) prend le relais en quelques jours : <b>spécifique</b> de l'agent pathogène, elle garde une <b>mémoire</b> qui évite ou limite toute réinfection.</p>
+      <p>Le retournement de l'histoire : la même machinerie, selon ce qu'elle reconnaît, fait des <b>réponses bénéfiques</b> ou <b>indésirables</b>. Agent infectieux → immunité protectrice (déficiente : infection récurrente). Substance inoffensive → <b>allergie</b>. Organe greffé → <b>rejet</b>. Organe du soi → <b>auto-immunité</b> (diabète type I, sclérose en plaques). Tumeur → immunité anti-tumorale (si déficiente : cancer). L'immunité déborde aussi vers la transplantation (rejet/tolérance) et la thérapeutique (vaccins, immunosuppresseurs).</p>
+      <p>Où tout se fabrique ? Les cellules immunitaires proviennent de la <b>moelle osseuse</b> (hématopoïèse ≈ 4×10¹¹ cellules/jour). Les organes <b>primaires/centraux</b> (thymus, moelle osseuse) produisent, font proliférer et maturer les lymphocytes ; les organes <b>secondaires/périphériques</b> (ganglions, rate, tissus lymphoïdes des muqueuses — GALT, BALT) sont les lieux où la réponse adaptative se met en place. Un lymphocyte réalise un circuit complet <b>sang → organe lymphoïde secondaire → sang</b> 1 à 2 fois par jour.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2 · Les cellules et leurs fonctions</h2>
+    <table>
+      <tr><th>Cellule</th><th>Fonction (d'après le cours)</th></tr>
+      <tr><td>PN neutrophile · monocyte/macrophage</td><td>Phagocytose : élimination des microorganismes</td></tr>
+      <tr><td>PN éosinophile</td><td>Élimination des parasites + rôle dans l'inflammation et l'allergie</td></tr>
+      <tr><td>PN basophile</td><td>Rôle dans l'inflammation et l'allergie</td></tr>
+      <tr><td>Lymphocyte B</td><td>Production d'anticorps</td></tr>
+      <tr><td>Lymphocyte T</td><td>Sécrétion de cytokines OU cytotoxicité</td></tr>
+      <tr><td>Lymphocyte NK (5–20 % des lymphocytes)</td><td>Destruction de cellules tumorales ou infectées par des virus</td></tr>
+      <tr><td>Cellule dendritique</td><td>Cellule présentatrice de l'antigène (CPA), phagocytose</td></tr>
+      <tr><td>Macrophage</td><td>Dans l'innée : phagocytose + cytokines pro-inflammatoires ; dans l'adaptative : initiation de la réponse spécifique</td></tr>
+    </table>
+    <div class="tip">💡 Ne confonds pas : les <b>NK appartiennent à l'INNÉE</b> (malgré être des lymphocytes), tandis que les lymphocytes <b>B et T</b> sont l'adaptative. Les NK sont « grands lymphocytes granuleux ».</div>
+  </div>
+
+  <div class="card">
+    <h2>3 · Zoom 1 — L'immunité innée : barrières, phagocytose, inflammation</h2>
+    <p><b>Barrières naturelles (peau et muqueuses) :</b></p>
+    <ul>
+      <li><b>Peau</b> : barrière mécanique (épiderme) + acidité inhibant certaines bactéries + sécrétion d'agents bactéricides</li>
+      <li><b>Voies respiratoires/digestives</b> : mucus qui emprisonne les microorganismes, poils des narines, <b>cils</b> qui font remonter le mucus chargé de débris</li>
+      <li><b>Suc gastique</b> : acidité + enzymes ; <b>acidité vaginale</b> : inhibe bactéries et champignons</li>
+      <li><b>Salive, larmes</b> : <b>lysozyme</b> détruisant la paroi de certaines bactéries</li>
+      <li><b>Urine</b> : pH acide + nettoyage des voies urinaires</li>
+    </ul>
+    <p><b>Phagocytose (macrophage) en 3 temps :</b> ① reconnaissance du micro-organisme → ② phagocytose (processus <b>nécessitant de l'énergie</b>), fusion phagosome + lysosomes = <b>phagolysosome</b> → ③ destruction par mécanismes microbicides (dérivés de l'oxygène, de l'oxyde d'azote, protéases).</p>
+    <p><b>Complément :</b> acteur majeur de l'innée — système d'environ <b>35 protéines</b>, essentiel dans l'inflammation et la défense anti-infectieuse (aide la capture de la bactérie, active la réponse inflammatoire, attire les cellules).</p>
+    <p><b>Inflammation aiguë</b> — 3 rôles : augmenter cellules et molécules sur le site, coagulation intravasculaire locale, stimuler la réparation tissulaire. Mécanisme : <b>vasodilatation</b> → ↑flux sanguin → <b>↑perméabilité capillaire</b> → exsudation plasmatique → expression de <b>sélectines</b> sur l'endothélium → <b>chimiotactisme</b> → <b>diapédèse</b> → recrutement de neutrophiles et macrophages. Les 4 signes locaux : <b>douleur, rougeur, chaleur, tuméfaction</b>. Cytokines de l'inflammation : <b>IL-1, TNF-α, IL-6, IL-8</b>. La communication cellulaire passe par contacts directs ou <b>cytokines</b> (messagers moléculaires).</p>
+    <div class="tip">💡 Logique des signes : rougeur/chaleur = vasodilatation ; tuméfaction = exsudation plasmatique ; douleur = la conséquence de tout cela sur les nocicepteurs locaux.</div>
+  </div>
+
+  <div class="card">
+    <h2>4 · Zoom 2 — L'immunité adaptative : lymphocytes et immunoglobulines</h2>
+    <p><b>Deux bras :</b> immunité à <b>médiation cellulaire</b> (lymphocytes T) et immunité <b>humorale</b> (lymphocytes B → plasmocytes → anticorps). Trois étapes successives : <b>reconnaissance</b> de l'antigène par les récepteurs spécifiques → <b>prolifération</b> des lymphocytes spécifiques → <b>différenciation</b> en cellules effectrices ou mémoire. L'activation du LT exige une <b>interaction étroite avec la cellule présentatrice de l'antigène</b> (cellule dendritique, macrophage).</p>
+    <p><b>Les immunoglobulines (Ig/anticorps)</b> : glycoprotéines sécrétées par les <b>plasmocytes</b> (dans le sérum), aussi présentes à la surface des lymphocytes B matures comme récepteurs. Structure commune avec une <b>partie variable</b> (liaison antigène) — d'où les 5 classes :</p>
+    <table>
+      <tr><th>Classe</th><th>% des Ig sériques</th><th>Où elles agissent (cours)</th></tr>
+      <tr><td><b>IgG</b></td><td>70–80 %</td><td>Compartiment intravasculaire ET tissus ; <b>seules capables du passage transplacentaire</b> (retrouvées dans le sang de l'enfant)</td></tr>
+      <tr><td><b>IgA</b></td><td>10–20 %</td><td>Surface des muqueuses (respiratoires, digestives…)</td></tr>
+      <tr><td><b>IgM</b></td><td>6–10 %</td><td>Surtout intravasculaire</td></tr>
+      <tr><td><b>IgD</b></td><td>0,2 %</td><td>—</td></tr>
+      <tr><td><b>IgE</b></td><td>0,01 %</td><td>Livrées aux <b>mastocytes et PN basophiles</b> (allergie)</td></tr>
+    </table>
+    <p><b>Fonctions des Ig :</b> reconnaître et fixer spécifiquement les antigènes ; activer le <b>complément (IgG/IgM)</b> ; se lier à des récepteurs cellulaires → phagocytose (macrophages, neutrophiles), allergie (basophiles, mastocytes), immunité anti-parasitaire (éosinophiles), lyse de la cible (NK).</p>
+    <p><b>Immunité anti-bactérienne :</b> innée (revêtement, complément, phagocytose neutrophiles/macrophages, cytokines) ; adaptative — <b>anticorps ++ pour les bactéries EXTRAcellulaires</b>, <b>lymphocytes T et NK ++ pour les bactéries INTRAcellulaires</b>. C'est LE couple d'opposition à retenir.</p>
+    <div class="tip">💡 Piège de classe : l'<b>IgM est intravasculaire</b> mais la plus abondante est l'<b>IgG</b> — et c'est l'IgG qui traverse le placenta, pas l'IgM. L'IgE (la plus rare, 0,01 %) est la star de l'allergie.</div>
+  </div>
+
+  <div class="card memo">
+    <h2>5 · Impératifs par cœur 🧠</h2>
+    <ol>
+      <li>Fonction principale : <b>intégrité du soi</b> — éliminer le non-soi en ignorant le soi</li>
+      <li><b>Innée : non spécifique, minutes, PAS de mémoire</b> · <b>Adaptative : spécifique, quelques jours, AVEC mémoire</b></li>
+      <li>NK = <b>innée</b> (5–20 % des lymphocytes) : cellules tumorales et infectées par des virus</li>
+      <li>Élimination des parasites = <b>PNe éosinophiles</b> ; inflammation/allergie = basophiles (+ éosinophiles)</li>
+      <li><b>CPA : cellule dendritique</b> (et macrophage) — l'activation du LT exige l'interaction étroite avec la CPA</li>
+      <li>Phagocytose : reconnaissance → phagosome + lysosome = <b>phagolysosome</b> (processus <b>énergétique</b>) → destruction</li>
+      <li>Complément = <b>≈ 35 protéines</b> ; inflammation : cytokines <b>IL-1, TNF-α, IL-6, IL-8</b></li>
+      <li>4 signes : <b>douleur, rougeur, chaleur, tuméfaction</b> ; cascade : vasodilatation → exsudation → sélectines → chimiotactisme → diapédèse</li>
+      <li>IgG <b>70–80 %</b>, transplacentaire ; IgA <b>10–20 %</b>, muqueuses ; IgM <b>6–10 %</b>, intravasculaire ; IgD 0,2 % ; IgE <b>0,01 %</b>, allergie</li>
+      <li>Complément activé par <b>IgG et IgM</b> uniquement</li>
+      <li>Bactéries <b>extracellulaires → anticorps</b> ; bactéries <b>intracellulaires → LT + NK</b></li>
+      <li>Organes <b>primaires : thymus + moelle osseuse</b> ; <b>secondaires : ganglions, rate, GALT/BALT</b></li>
+      <li>Auto-immunité = <b>diabète type I, sclérose en plaques</b> ; VIH = déficit immunitaire acquis</li>
+      <li>Réponse adaptative : LT (médiation cellulaire) + LB/plasmocytes (<b>humorale</b>) ; 3 étapes : <b>reconnaissance → prolifération → différenciation</b></li>
+      <li>Circuit lymphocytaire : sang → organe lymphoïde secondaire → sang, <b>1 à 2 fois par jour</b></li>
+    </ol>
+  </div>
+
+  <footer>Fiche générée à partir des cours IFSI AURA (Dr Ch. Dumestre-Pérard) — usage personnel de révision · Ctrl+P / ⌘+P pour imprimer en PDF</footer>
+</div>
+</body>
+</html>

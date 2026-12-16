@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Système sanguin, hémostase et groupes sanguins — IFSI</title>
+<style>
+  :root { --purple:#6d4aff; --purple-dark:#5233cc; --green:#2e9e5b; --red:#d64545; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:24px 16px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  header { text-align:center; margin-bottom:24px; }
+  header h1 { color:var(--purple); font-size:1.6rem; }
+  header p { color:var(--muted); margin-top:6px; font-size:.95rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:24px; margin-bottom:16px; }
+  .meta { display:flex; justify-content:space-between; color:var(--muted); font-size:.9rem; margin-bottom:14px; }
+  .qnum { background:var(--purple); color:#fff; border-radius:999px; padding:2px 12px; font-weight:700; font-size:.85rem; }
+  h2.q { font-size:1.1rem; line-height:1.45; margin-bottom:18px; }
+  .opt { display:block; width:100%; text-align:left; background:#f3f1ff; border:2px solid transparent; border-radius:12px; padding:13px 16px; margin-bottom:10px; cursor:pointer; font-size:.98rem; color:var(--text); transition:all .15s ease; }
+  .opt:hover:not(:disabled) { border-color:var(--purple); }
+  .opt:disabled { cursor:default; opacity:.85; }
+  .opt.correct { background:#e5f6ec; border-color:var(--green); font-weight:700; }
+  .opt.wrong { background:#fdeaeb; border-color:var(--red); }
+  .expl { display:none; background:#fffbe8; border-left:4px solid #e5b800; padding:12px 14px; border-radius:8px; font-size:.92rem; margin-top:6px; line-height:1.5; }
+  .expl.show { display:block; }
+  .btn { background:var(--purple); color:#fff; border:none; border-radius:12px; padding:12px 22px; font-size:1rem; font-weight:700; cursor:pointer; }
+  .btn:hover { background:var(--purple-dark); }
+  .btn.ghost { background:transparent; color:var(--purple); border:2px solid var(--purple); }
+  .hidden { display:none; }
+  #result .big { font-size:2.4rem; font-weight:800; color:var(--purple); text-align:center; }
+  #result .lbl { text-align:center; color:var(--muted); margin-bottom:16px; }
+  .bars { margin:14px 0; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.9rem; }
+  .bar-label { width:130px; color:var(--muted); }
+  .bar-track { flex:1; background:#eee9ff; border-radius:8px; height:14px; overflow:hidden; }
+  .bar-fill { height:100%; background:var(--purple); border-radius:8px; }
+  .advice { background:#eef6ff; border-left:4px solid #3d84ff; padding:12px 14px; border-radius:8px; font-size:.92rem; line-height:1.5; }
+</style>
+<script>
+(function(){
+  var QZ = "systeme-sanguin";
+  function save(score, total){
+    try {
+      var p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}');
+      var prev = p[QZ] || {};
+      p[QZ] = {best: Math.max(prev.best||0, score), last: score, total: total,
+               attempts: (prev.attempts||0)+1, done: score/total >= 0.5};
+      localStorage.setItem('ifsi_progress', JSON.stringify(p));
+    } catch(e){}
+  }
+  window.addEventListener('load', function(){
+    var _orig = window.finish;
+    if (typeof _orig !== 'function') return;
+    window.finish = function(){
+      _orig.apply(this, arguments);
+      try { save(window.score||0, (window.QUESTIONS&&window.QUESTIONS.length)||12); } catch(e){}
+    };
+  });
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🩸 Quiz Système sanguin, hémostase et groupes sanguins</h1>
+    <p>Sang, coagulation, groupes érythrocytaires — niveau partiel IFSI · 12 questions · pièges classiques inclus</p>
+  </header>
+  <div id="quiz"></div>
+  <div id="result" class="card hidden">
+    <div class="big" id="score">–</div>
+    <div class="lbl" id="scorelbl"></div>
+    <div class="bars" id="bars"></div>
+    <div class="advice" id="advice"></div>
+    <div style="text-align:center; margin-top:16px;">
+      <button class="btn ghost" onclick="location.reload()">↻ Recommencer</button>
+    </div>
+  </div>
+</div>
+<script>
+var QUESTIONS = [
+  { q:"Un globule rouge mesure environ 7 à 8 micromètres et une plaquette 2 à 5 micromètres. Quelle est la bonne paire de durées de vie ?",
+    opts:["Globule rouge : 7 jours ; plaquette : 120 jours","Globule rouge : 120 jours ; plaquette : 7 jours","Globule rouge : 24-72 heures ; plaquette : 120 jours","Globule rouge : 120 jours ; plaquette : 24-72 heures"],
+    a:1, ex:"Inversion piège : le globule rouge vit 120 JOURS (puis hémolyse physiologique), la plaquette vit 7 JOURS. Le 24-72 heures, c'est le réticulocyte, le « jeune globule rouge »." },
+  { q:"Chez un adulte, où trouve-t-on la moelle rouge active, lieu de l'hématopoïèse ?",
+    opts:["Dans toutes les cavités osseuses, comme chez l'enfant","Uniquement dans les os plats : os iliaque, côtes, sternum, sacrum","Dans la moelle épinière","Uniquement dans les os longs des membres"],
+    a:1, ex:"Piège : c'est chez l'ENFANT que la moelle rouge remplit toutes les cavités osseuses. Chez l'adulte, elle se limite aux os plats (iliaque, côtes, sternum, sacrum). Et attention : la moelle osseuse n'est PAS la moelle épinière." },
+  { q:"Parmi les propriétés des cellules souches hématopoïétiques, laquelle est correcte ?",
+    opts:["Elles sont pluripotentes, capables de se différencier en une seule lignée à la fois","Elles sont peu nombreuses (moins de 1 %) et possèdent autorenouvellement, différenciation et totipotence","Elles représentent 70-80 % des cellules de la moelle osseuse","Elles sont anucléées comme les globules rouges qu'elles produisent"],
+    a:1, ex:"Le cours cite 3 propriétés : autorenouvellement, différenciation, TOTIPOTENCE, et des cellules très immatures et peu nombreuses (<1 %). Le 70-80 %, ce sont les lymphocytes T parmi les lymphocytes circulants." },
+  { q:"Cas clinique : un patient a inhalé du monoxyde de carbone. Pourquoi l'hémoglobine ne transporte-t-elle plus l'oxygène ?",
+    opts:["Le monoxyde de carbone transforme le fer en Fe3+ (methémoglobine)","Le monoxyde de carbone a une affinité 200 fois supérieure à celle de l'oxygène et occupe le site de fixation","Le monoxyde de carbone détruit le noyau de l'hémoglobine","Il bloque la fixation du dioxyde de carbone, ce qui empêche indirectement celle de l'oxygène"],
+    a:1, ex:"Deux pièges distincts du cours : le monoxyde de carbone forme la carboxyhémoglobine avec une affinité 200 FOIS SUPÉRIEURE à l'oxygène. Le Fe3+ (methémoglobine) est un AUTRE mécanisme : impossible de fixer l'oxygène, mais sans monoxyde de carbone." },
+  { q:"Dans la cascade de la coagulation, où les voies extrinsèque (exogène) et intrinsèque (endogène) se réunissent-elles ?",
+    opts:["À l'activation de la thrombine (facteur IIa)","À l'activation du facteur X","Au passage du fibrinogène (facteur I) en fibrine (facteur Ia)","À l'activation du plasminogène en plasmine"],
+    a:1, ex:"Les deux voies se réunissent à l'ACTIVATION DU FACTEUR X. Avec l'aide du facteur V et du calcium, le facteur X transforme la prothrombine en thrombine, qui transforme le fibrinogène en fibrine. La plasmine, elle, appartient à la fibrinolyse (élimination du caillot), pas à la coagulation." },
+  { q:"Que faut-il retenir sur la synthèse des facteurs de coagulation ?",
+    opts:["Elle se fait dans la rate, dépendante de la Vitamine K","Elle se fait au niveau du foie, dépendante de la Vitamine K, et nécessite du calcium","Elle se fait dans les megacaryocytes, dépendante de l'érythropoïétine","Elle se fait au niveau du foie, indépendante de tout apport vitaminique"],
+    a:1, ex:"Trois éléments à réciter ensemble : foie + Vitamine K + calcium. Piège classique : oublier le calcium ou croire que c'est la moelle osseuse qui fabrique les facteurs de coagulation." },
+  { q:"La fibrinolyse permet l'élimination du caillot de fibrine. Quelles affirmations est EXACTE ?",
+    opts:["Son enzyme-clé, la plasmine, est active en permanence dans le sang circulant","Son enzyme-clé, la plasmine, est présente dans le sang sous forme de plasminogène, activé selon les besoins par l'activateur tissulaire ou l'urokinase","La fibrinolyse fait partie de la cascade de coagulation et précède l'activation du facteur X","La plasmine transforme le fibrinogène en fibrine insoluble"],
+    a:1, ex:"La plasmine circule sous forme INACTIVE de plasminogène ; son activation est très régulée (activateur tissulaire ou urokinase). Piège : la transformation du fibrinogène en fibrine, c'est la THROMBINE (facteur IIa), pas la plasmine — qui détruit le caillot, ne le construit pas." },
+  { q:"Quel lien unit l'antithrombine et l'héparine ?",
+    opts:["L'antithrombine active l'héparine au contact du caillot","L'antithrombine est un cofacteur de l'héparine, côté facteurs anticoagulants","L'antithrombine est un facteur procoagulant potentialisé par l'héparine","L'héparine remplace l'antithrombine quand elle est épuisée"],
+    a:1, ex:"Le cours place l'antithrombine (comme la Protéine C) parmi les facteurs ANTICOAGULANTS : l'antithrombine est cofacteur de l'héparine. Trop de procoagulants = thromboses ; trop d'anticoagulants = hémorragies : l'équilibre est une nécessité." },
+  { q:"Antigènes et anticorps du système ABO contre système rhésus : quelle proposition est EXACTE ?",
+    opts:["Rhésus : anticorps immunoglobulines M naturels et réguliers, sans passage transplacentaire","Système ABO : anticorps immunoglobulines G irréguliers et immuns, risque en grossesse","Système ABO : immunoglobulines M naturelles et régulières, sans passage transplacentaire ; rhésus : immunoglobulines G irrégulières et immunes","Les deux systèmes ont des anticorps naturels et réguliers de même nature"],
+    a:2, ex:"Inversion piège classique du domaine. ABO = immunoglobulines M, anticorps naturels ET réguliers, PAS de passage transplacentaire. Rhésus = immunoglobulines G, anticorps IRréguliers et IMMUNS, induits par une incompatibilité (grossesse ++, transfusion), d'où le passage transplacentaire possible." },
+  { q:"Où les antigènes de groupe des deux systèmes sont-ils exprimés ?",
+    opts:["Les antigènes ABO uniquement sur les globules rouges ; les antigènes rhésus sur toutes les membranes cellulaires","Les antigènes ABO sur toutes les membranes cellulaires sauf os, neurones et cornée ; les antigènes rhésus uniquement sur les globules rouges","Les deux systèmes uniquement sur la membrane érythrocytaire","Les antigènes ABO et rhésus sur toutes les cellules, y compris les neurones"],
+    a:1, ex:"C'est l'inverse du réflexe attendu : les antigènes ABO sont présents sur presque TOUTES les membranes cellulaires (sauf os, neurones et cornée) et dans de nombreux tissus, alors que le rhésus (comme Kell) est spécifique des globules rouges." },
+  { q:"Quelle est la différence entre une agglutinine « régulière » et une agglutinine « immunitaire » selon le cours ?",
+    opts:["La régulière est dirigée contre les antigènes des leucocytes ; l'immunitaire contre ceux des plaquettes","La régulière est présente chez les individus en l'absence de l'antigène correspondant ; l'immunitaire est non spontanée, induite (transfusion, grossesse)","La régulière est une immunoglobuline G ; l'immunitaire une immunoglobuline M","Régulière et immunitaire sont deux synonymes : ces anticorps sont toujours naturels"],
+    a:1, ex:"Vocabulaire-piège du cours : les agglutinines (anticorps anti-antigène érythrocytaire) sont NATURELLES (spontanées) ou IMMUNES (non spontanées, induites), et RÉGULIÈRES (présentes en l'absence de l'antigène correspondant) ou IRRÉGULIÈRES. Quand antigène et anticorps correspondants se rencontrent : agglutination, puis destruction des globules rouges = hémolyse." },
+  { q:"Le groupage ABO repose sur deux épreuves obligatoires, sur deux tubes. Quelles sont-elles ?",
+    opts:["Épreuve de Beth-Vincent (globules-tests) et épreuve de Simonin (sérums-tests)","Épreuve de Beth-Vincent (sérums-tests) et épreuve de Simonin (globules-tests)","Épreuve de Beth-Vincent pour la voie extrinsèque et épreuve de Simonin pour la voie intrinsèque","Une seule épreuve suffit si le résultat est clair ; la seconde est facultative"],
+    a:1, ex:"Inversion classique : Beth-Vincent = SÉRUMS-TESTS ; Simonin = GLOBULES-TESTS. Piège supplémentaire : ces épreuves n'ont rien à voir avec les voies de la coagulation, et la double épreuve est INDISPENSABLE ET OBLIGATOIRE (sécurité du groupage ABO +++), suivie du contrôle au lit du malade systématique avant transfusion." }
+];
+var cur=0, score=0, answered=false, catScores={};
+function esc(s){ return s.replace(/</g,"&lt;"); }
+function render(){
+  answered=false;
+  if(cur>=QUESTIONS.length){ finish(); return; }
+  const Q=QUESTIONS[cur];
+  document.getElementById('quiz').innerHTML='<div class="card"><div class="meta"><span class="qnum">Q'+(cur+1)+'/'+QUESTIONS.length+'</span><span>Score: '+score+'</span></div><h2 class="q">'+esc(Q.q)+'</h2>'+Q.opts.map((o,i)=>'<button class="opt" id="opt'+i+'" onclick="pick('+i+')">'+esc(o)+'</button>').join('')+'<div class="expl" id="expl"></div><div style="margin-top:14px;text-align:right;"><button class="btn hidden" id="next" onclick="next()">Suivante →</button></div></div>';
+}
+function pick(i){
+  if(answered) return; answered=true;
+  const Q=QUESTIONS[cur];
+  for(let k=0;k<Q.opts.length;k++){ const b=document.getElementById('opt'+k); b.disabled=true; if(k===Q.a) b.classList.add('correct'); }
+  if(i!==Q.a){ document.getElementById('opt'+i).classList.add('wrong'); } else { score++; catScores[cur]=true; }
+  const ex=document.getElementById('expl');
+  ex.textContent=(i===Q.a?"✅ Correct — ":"❌ Non — ")+Q.ex;
+  ex.classList.add('show');
+  document.getElementById('next').classList.remove('hidden');
+}
+function next(){ cur++; render(); }
+function finish(){
+  document.getElementById('quiz').classList.add('hidden');
+  const r=document.getElementById('result'); r.classList.remove('hidden');
+  document.getElementById('score').textContent=score+'/'+QUESTIONS.length;
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let lbl,adv;
+  if(pct>=90){ lbl="Niveau partiel validé — excellent."; adv="Tu maîtrises les chiffres, les cascades et les inversions ABO/rhésus. Veille simplement à revoir la veille de l'examen les couples d'épreuves (Beth-Vincent et Simonin) et les durées de vie (120 jours, 7 jours, 24-72 heures) : ce sont des points faciles à perdre par fatigue."; }
+  else if(pct>=70){ lbl="Solide — quelques pièges à revoir."; adv="Revois en priorité tes erreurs : la plupart viennent probablement des inversions (voie extrinsèque/intrinsèque, immunoglobulines M contre G, durée de vie plaquette contre globule rouge). Refais le quiz après avoir relu les tableaux de la fiche, section 2."; }
+  else if(pct>=50){ lbl="Fragmentaire — fiche à relire avant de retenter."; adv="Relis la fiche en entier, surtout les sections sur l'érythrocyte, la coagulation et les groupes sanguins. Retiens d'abord l'histoire globale (équilibre coagulation contre fibrinolyse, identité immunologique du globule rouge) : le par-cœur vient ensuite beaucoup plus facilement."; }
+  else { lbl="Risque d'échec — reprends le cours pas à pas."; adv="Reprends la fiche depuis la section 1 : comprends d'abord ce qu'est le sang (plasma plus cellules), puis où il est fabriqué (moelle osseuse), puis la cascade (thrombine, facteur X, fibrine) et enfin la carte d'identité des globules rouges (ABO et rhésus). Ne tente pas le quiz avant d'avoir relu la section des impératifs par cœur."; }
+  document.getElementById('scorelbl').textContent=lbl;
+  document.getElementById('advice').innerHTML="<strong>Conseil :</strong> "+adv;
+  document.getElementById('bars').innerHTML=QUESTIONS.map((Q,i)=>'<div class="bar-row"><div class="bar-label">Q'+(i+1)+'</div><div class="bar-track"><div class="bar-fill" style="width:'+(catScores[i]?100:0)+'%"></div></div><span>'+(catScores[i]?'✔':'✘')+'</span></div>').join('');
+}
+render();
+</script>
+</body>
+</html>

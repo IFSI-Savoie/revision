@@ -1,0 +1,239 @@
+#!/usr/bin/env python3
+"""Génère le site statique des révisions IFSI.
+
+Sources : Proton Drive (PDFs/fiches/quiz originaux, jamais modifiés) + JSON de suivi.
+Sortie  : ~/Sites/ifsi-revisions (index.html, pages UE/modules, fiches/, quiz/, stats.json)
+
+Le score des quiz est enregistré dans localStorage du navigateur (injection dans les
+copies uniquement — les originaux du Drive restent intacts).
+"""
+import json, os, re, shutil, unicodedata
+
+try:
+    from paths import DRIVE, STATUS
+except ImportError:
+    import sys, os
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from paths import DRIVE, STATUS
+SITE = os.path.expanduser("~/Sites/ifsi-revisions")
+
+def slug(text):
+    t = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-zA-Z0-9]+", "-", t).strip("-").lower()
+
+def esc(s):
+    return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+QUIZ_INJECT = """<script>
+(function(){
+  var QZ = %s;
+  function save(score, total){
+    try {
+      var p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}');
+      var prev = p[QZ] || {};
+      p[QZ] = {best: Math.max(prev.best||0, score), last: score, total: total,
+               attempts: (prev.attempts||0)+1, done: score/total >= 0.5};
+      localStorage.setItem('ifsi_progress', JSON.stringify(p));
+    } catch(e){}
+  }
+  window.addEventListener('load', function(){
+    var _orig = window.finish;
+    if (typeof _orig !== 'function') return;
+    window.finish = function(){
+      _orig.apply(this, arguments);
+      try { save(window.score||0, (window.QUESTIONS&&window.QUESTIONS.length)||12); } catch(e){}
+    };
+  });
+})();
+</script>"""
+
+STYLE = """  :root { --purple:#6d4aff; --purple-dark:#5233cc; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; --green:#2e9e5b; --gold:#e5b800; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); padding:24px 16px; }
+  .wrap { max-width:960px; margin:0 auto; }
+  header { text-align:center; margin-bottom:28px; }
+  header h1 a { color:var(--purple); text-decoration:none; font-size:1.9rem; }
+  header p { color:var(--muted); }
+  .crumb { color:var(--muted); font-size:.88rem; margin-bottom:14px; }
+  .crumb a { color:var(--purple); text-decoration:none; }
+  h1.mod { color:var(--purple); font-size:1.5rem; margin-bottom:18px; }
+  .progress-global { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:20px 24px; margin-bottom:24px; text-align:center; }
+  .track { background:#edeaff; border-radius:999px; height:14px; overflow:hidden; margin:0 auto; max-width:520px; }
+  .fill { background:linear-gradient(90deg,var(--purple),var(--green)); height:100%; border-radius:999px; width:0%%; transition:width .6s ease; }
+  #prog-count { margin-top:8px; color:var(--muted); font-size:.9rem; }
+  nav.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+  .domain { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:20px; }
+  .domain h3 { color:var(--purple); font-size:1rem; margin-bottom:12px; }
+  a.row { display:flex; justify-content:space-between; align-items:center; color:var(--text); text-decoration:none; background:#f3f1ff; border-radius:10px; padding:10px 12px; margin-bottom:8px; font-size:.92rem; border:2px solid transparent; transition:border .15s; }
+  a.row:hover { border-color:var(--purple); }
+  a.row .cnt { color:var(--muted); font-size:.82rem; }
+  .badge { display:inline-block; border-radius:999px; padding:3px 10px; font-weight:700; font-size:.78rem; }
+  .badge.ok { background:#e5f6ec; color:var(--green); }
+  .badge.read { background:#fffbe8; color:#9a7d00; }
+  .badge.todo { background:#f3f1ff; color:var(--purple); }
+  .status-row { display:flex; align-items:center; gap:14px; flex-wrap:wrap; background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:18px 22px; margin-bottom:24px; }
+  .score-best { color:var(--muted); font-size:.9rem; }
+  button.mark { background:var(--purple); color:#fff; border:none; border-radius:10px; padding:10px 18px; font-weight:700; cursor:pointer; font-size:.9rem; }
+  button.mark.done { background:var(--green); }
+  .links { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-bottom:24px; }
+  .link-card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:22px; text-decoration:none; color:var(--text); border:2px solid transparent; transition:border .15s; }
+  .link-card:hover { border-color:var(--purple); }
+  .link-card h2 { font-size:1.05rem; margin-bottom:6px; color:var(--purple); }
+  .link-card p { color:var(--muted); font-size:.9rem; }
+  .up { display:block; margin-top:26px; color:var(--purple); text-decoration:none; font-size:.9rem; }"""
+
+PAGE = """<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%s — Révisions IFSI</title>
+<style>%s</style>
+</head>
+<body><div class="wrap">%s%s
+<script>%s</script>
+</div></body></html>"""
+
+JS_PROGRESS_HOME = """
+fetch('stats.json').then(r=>r.json()).then(function(cat){
+  var p; try { p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}'); } catch(e){ p={}; }
+  var done = 0;
+  cat.forEach(function(m){
+    var q = p[m.slug], read = p['__read__'+m.slug];
+    if ((q && q.done) || read) done++;
+  });
+  var pct = Math.round(done/cat.length*100);
+  document.getElementById('prog-fill').style.width = pct+'%';
+  document.getElementById('prog-count').textContent = done + ' / ' + cat.length + ' modules réalisés (' + pct + '%)';
+});"""
+
+JS_MODULE = """
+var SLUG = %s;
+function P(){ try { return JSON.parse(localStorage.getItem('ifsi_progress')||'{}'); } catch(e){ return {}; } }
+function save(p){ try { localStorage.setItem('ifsi_progress', JSON.stringify(p)); } catch(e){} }
+function refresh(){
+  var p = P(), q = p[SLUG], read = p['__read__'+SLUG], quizOk = q && q.done;
+  var b = document.getElementById('badge');
+  if (read && quizOk) { b.className='badge ok'; b.textContent='Réalisé'; }
+  else if (read || quizOk) { b.className='badge read'; b.textContent=(read?'Fiche lue':'Quiz réussi')+' — presque !'; }
+  else { b.className='badge todo'; b.textContent='À faire'; }
+  document.getElementById('best').textContent = q
+    ? ('Meilleur score : '+q.best+'/'+q.total+' ('+q.attempts+' tentative'+(q.attempts>1?'s':'')+')')
+    : 'Pas encore de score enregistré';
+  var btn = document.getElementById('markBtn');
+  btn.className = read ? 'mark done' : 'mark';
+  btn.textContent = read ? 'Fiche lue' : 'Marquer la fiche comme lue';
+}
+document.getElementById('markBtn').onclick = function(){
+  var p = P(); p['__read__'+SLUG] = !p['__read__'+SLUG]; save(p); refresh();
+};
+refresh();"""
+
+def home_page(domains):
+    body = ["<header><h1><a href='index.html'>Révisions IFSI</a></h1>",
+            "<p>Fiches et quiz de révision — Cours 2026-2029</p></header>",
+            "<div class='progress-global'><div class='track'><div class='fill' id='prog-fill'></div></div>",
+            "<div id='prog-count'>Chargement…</div></div>", "<nav class='cards'>"]
+    for d, ues in domains.items():
+        body.append("<div class='domain'><h3>%s</h3>" % esc(d))
+        for u, mods in ues.items():
+            ndone = sum(1 for m in mods if m["status"] == "DONE")
+            body.append("<a class='row' href='%s'>%s<span class='cnt'>%d/%d</span></a>"
+                        % (slug(d) + "/" + slug(u) + "/index.html", esc(u), ndone, len(mods)))
+        body.append("</div>")
+    body.append("</nav>")
+    return PAGE % ("Accueil", STYLE, "\n".join(body), "", JS_PROGRESS_HOME)
+
+def ue_page(domains):
+    pages = {}
+    for d, ues in domains.items():
+        for u, mods in ues.items():
+            root = "../"
+            body = ["<header><h1><a href='" + root + "index.html'>Révisions IFSI</a></h1>",
+                    "<p>%s</p></header>" % esc(u),
+                    "<div class='crumb'><a href='%sindex.html'>Accueil</a> › %s</div>" % (root, esc(d)),
+                    "<nav class='cards'><div class='domain'>"]
+            for m in mods:
+                body.append("<a class='row' href='%s/index.html'>%s<span class='badge todo' data-slug='%s'>?</span></a>"
+                            % (slug(m["module"]), esc(m["module"]), m["slug"]))
+            body.append("</div></nav>")
+            js = """
+fetch('../stats.json').then(r=>r.json()).then(function(cat){
+  var p; try { p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}'); } catch(e){ p={}; }
+  document.querySelectorAll('[data-slug]').forEach(function(el){
+    var s = el.dataset.slug, q = p[s], read = p['__read__'+s], quizOk = q && q.done;
+    if (read && quizOk) { el.className='badge ok'; el.textContent='Réalisé'; }
+    else if (read || quizOk) { el.className='badge read'; el.textContent=read?'Lue':'Quiz'; }
+    else { el.className='badge todo'; el.textContent='À faire'; }
+  });
+});"""
+            pages[(slug(d), slug(u))] = PAGE % (u, STYLE, "\n".join(body), "", js)
+    return pages
+
+def module_page(m):
+    root = "../../../"
+    body = ["<div class='crumb'><a href='%sindex.html'>Accueil</a> › %s › %s</div>"
+            % (root, esc(m["domaine"]), esc(m["ue"])),
+            "<h1 class='mod'>%s</h1>" % esc(m["module"]),
+            "<div class='status-row'><span class='badge todo' id='badge'>À faire</span>",
+            "<span class='score-best' id='best'></span>",
+            "<button class='mark' id='markBtn'>Marquer la fiche comme lue</button></div>",
+            "<div class='links'>"]
+    if m["fiche"]:
+        body.append("<a class='link-card' href='%sindex.html'><h2>Fiche de révision</h2><p>Synthèse du cours, tableaux, impératifs par cœur. Imprimable.</p></a>" % (root + m["fiche"]))
+    if m["quiz"]:
+        body.append("<a class='link-card' href='%sindex.html'><h2>Quiz</h2><p>12 questions difficiles avec explication des pièges. Le score s'enregistre automatiquement.</p></a>" % (root + m["quiz"]))
+    body.append("</div><a class='up' href='%s%s/%s/index.html'>Retour à l'UE</a>"
+                % (root, m["dslug"], m["uslug"]))
+    return PAGE % (m["module"], STYLE, "\n".join(body), "", JS_MODULE % json.dumps(m["slug"]))
+
+def main():
+    for sub in ["fiches", "quiz"]:
+        shutil.rmtree(os.path.join(SITE, sub), ignore_errors=True)
+        os.makedirs(os.path.join(SITE, sub))
+    status = json.load(open(STATUS))
+    mods = status if isinstance(status, list) else status.get("modules", status)
+    catalog, skipped, domains = [], [], {}
+    for m in mods:
+        src_dir = os.path.join(DRIVE, m["relpath"])
+        if not os.path.isdir(src_dir):
+            skipped.append((m["module"], "dossier introuvable")); continue
+        fiches = [f for f in os.listdir(src_dir) if f.startswith("fiche_") and f.endswith(".html")]
+        quizs = [f for f in os.listdir(src_dir) if f.startswith("quiz_") and f.endswith(".html")]
+        if not fiches and not quizs:
+            skipped.append((m["module"], "pas de fiche/quiz")); continue
+        parts = [p for p in m["relpath"].split("/") if p.strip()]
+        entry = {"module": m["module"], "domaine": parts[0], "ue": parts[1] if len(parts) > 1 else "",
+                 "slug": slug(m["module"]), "dslug": slug(parts[0]),
+                 "uslug": slug(parts[1]) if len(parts) > 1 else "sans-ue",
+                 "status": m.get("status", ""), "fiche": None, "quiz": None}
+        fd = os.path.join(SITE, "fiches", entry["dslug"], entry["uslug"], entry["slug"])
+        qd = os.path.join(SITE, "quiz", entry["dslug"], entry["uslug"], entry["slug"])
+        if fiches:
+            os.makedirs(fd, exist_ok=True)
+            shutil.copy2(os.path.join(src_dir, fiches[0]), os.path.join(fd, "index.html"))
+            entry["fiche"] = "fiches/%s/%s/%s/" % (entry["dslug"], entry["uslug"], entry["slug"])
+        if quizs:
+            os.makedirs(qd, exist_ok=True)
+            html = open(os.path.join(src_dir, quizs[0]), encoding="utf-8").read()
+            html = html.replace("let cur=0, score=0", "var cur=0, score=0")
+            html = html.replace("const QUESTIONS =", "var QUESTIONS =", 1)
+            inject = QUIZ_INJECT % json.dumps(entry["slug"])
+            html = html.replace("</head>", inject + "\n</head>", 1)
+            open(os.path.join(qd, "index.html"), "w", encoding="utf-8").write(html)
+            entry["quiz"] = "quiz/%s/%s/%s/" % (entry["dslug"], entry["uslug"], entry["slug"])
+        catalog.append(entry)
+        domains.setdefault(entry["domaine"], {}).setdefault(entry["ue"] or "(sans UE)", []).append(entry)
+    # pages statiques
+    open(os.path.join(SITE, "index.html"), "w", encoding="utf-8").write(home_page(domains))
+    for (ds, us), html in ue_page(domains).items():
+        d = os.path.join(SITE, ds, us); os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(html)
+    for e in catalog:
+        d = os.path.join(SITE, e["dslug"], e["uslug"], e["slug"]); os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(module_page(e))
+    json.dump(catalog, open(os.path.join(SITE, "stats.json"), "w"), ensure_ascii=False, indent=1)
+    for name, why in skipped: print("ignoré:", name, "—", why)
+    print("OK —", len(catalog), "modules,", len(domains), "domaines")
+
+if __name__ == "__main__":
+    main()

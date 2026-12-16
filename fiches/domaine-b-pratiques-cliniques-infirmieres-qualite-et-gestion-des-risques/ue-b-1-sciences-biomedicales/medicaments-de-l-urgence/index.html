@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche — Médicaments de l'urgence</title>
+<style>
+  :root { --purple:#6d4aff; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; --accent:#e5b800; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); padding:24px 16px; }
+  .wrap { max-width:760px; margin:0 auto; }
+  header { text-align:center; margin-bottom:20px; }
+  header h1 { color:var(--purple); font-size:1.7rem; }
+  header p { color:var(--muted); margin-top:4px; font-size:.9rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:22px; margin-bottom:16px; }
+  h2 { color:var(--purple); font-size:1.15rem; margin-bottom:12px; }
+  p, li { line-height:1.6; font-size:.97rem; }
+  ul { padding-left:22px; margin:8px 0; }
+  .story { background:#f3f1ff; border-left:4px solid var(--purple); padding:12px 14px; border-radius:8px; line-height:1.6; }
+  table { border-collapse:collapse; width:100%; margin:8px 0; }
+  th, td { border:1px solid #e3e0f5; padding:8px 12px; text-align:left; font-size:.93rem; }
+  th { background:#f3f1ff; color:var(--purple); }
+  .tip { background:#fffbe8; border-left:4px solid var(--accent); padding:10px 14px; border-radius:8px; margin:10px 0; font-size:.93rem; }
+  .memo ol { padding-left:22px; }
+  .memo li { margin-bottom:7px; }
+  .memo b { color:var(--purple); }
+  footer { text-align:center; color:var(--muted); font-size:.8rem; margin-top:18px; }
+  @media print { body { background:#fff; padding:0; } .card { box-shadow:none; border:1px solid #ddd; page-break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🚨 Fiche de révision — Médicaments de l'urgence</h1>
+    <p>UE B.1 Sciences biomédicales · Claire Chapuis, Pharmacien — Pôle Pharmacie, CHU de Grenoble</p>
+  </header>
+
+  <div class="card">
+    <h2>1 · L'histoire : réparer une pompe en panne</h2>
+    <div class="story">
+      L'urgence cardiovasculaire se résume en un problème de plomberie et d'électricité : la pompe (cœur) ne délivre plus assez d'O₂
+      aux organes, ou le circuit électrique (rythme) se dérègle. Le <b>état de choc</b> = insuffisance circulatoire aiguë généralisée diminuant
+      la délivrance d'O₂ cellulaire → métabolisme anaérobie, <b>production de lactates</b>, défaillance d'organes. Clinique :
+      <b>PAM &lt; 70 mmHg</b>, oligurie, altération de la conscience, vasoconstriction cutanée. Trois familles de chocs : hypovolémique
+      (vraie — hémorragie — ou relative — anaphylaxie), cardiogénique (défaillance du muscle : IDM, EP), septique (vasoplégique +
+      hypovolémique + cardiogénique, endotoxines). Le raisonnement thérapeutique : d'abord <b>remplir</b> (cristalloïdes, albumine,
+      colloïdes), puis <b>stimuler</b> avec des amines — qui chacune « tirent » sur des leviers différents : contractilité (inotrope),
+      fréquence (chronotrope), vaisseaux (vasoconstriction/dilatation) — d'où le tableau récapitulatif à connaître par cœur.
+      En parallèle : corriger les urgences métaboliques (hyperkaliémie → calcium ; hypoglycémie → glucose), réparer le rythme
+      (atropine si cœur trop lent, amiodarone/adénosine/diltiazem/lidocaïne selon le trouble), et savoir <b>antidoter</b> :
+      chaque sédatif a son antagoniste (benzodiazépines → flumazénil ; opiacés → naloxone ; curares non dépolarisants → néostigmine).
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2 · Les classes &amp; couples médicament-spécialité du cours</h2>
+    <table>
+      <tr><th>Urgence</th><th>Médicaments</th></tr>
+      <tr><td>État de choc</td><td>Adrénaline, noradrénaline, dobutamine (<b>Dobutrex®</b>), dopamine, isoprénaline (<b>Isuprel®</b>)</td></tr>
+      <tr><td>Bradycardie</td><td>Atropine (+ isoprénaline si inefficace)</td></tr>
+      <tr><td>Hypotension (anesthésie/rachi/péridurale)</td><td>Éphédrine</td></tr>
+      <tr><td>Angor / OAP / EP</td><td>Dérivés nitrés (trinitrine Natispray®, isosorbide dinitrate Risordan®)</td></tr>
+      <tr><td>Troubles du rythme</td><td>Amiodarone (Cordarone®), diltiazem (Tildiem®), adénosine (Striadyne®), lidocaïne (Xylocard®)</td></tr>
+      <tr><td>Intubation (sédation)</td><td>Propofol (Diprivan®), étomidate (Hypnomidate®), midazolam (Hypnovel®), suxaméthonium (Célocurine®)</td></tr>
+      <tr><td>Asthme aigu grave / poussée de BPCO</td><td>Salbutamol (Ventoline®), méthylprednisolone (Solumédrol®) ; détresse respiratoire : hydrocortisone (HSHC)</td></tr>
+      <tr><td>État de mal épileptique / convulsions / delirium tremens</td><td>Clonazépam (Rivotril®), diazépam (Valium®), phénobarbital, fosphénytoïne, thiopental</td></tr>
+      <tr><td>Urgences métaboliques</td><td>Hypoglycémie : glucose ; hyperkaliémie : chlorure de calcium</td></tr>
+      <tr><td>Antidotes</td><td>Naloxone (<b>Narcan®</b>), flumazénil (<b>Anexate®</b>), néostigmine (<b>Prostigmine®</b>)</td></tr>
+      <tr><td>Divers</td><td>Sulfate de magnésium (TV, éclampsie) ; aspirine (SCA)</td></tr>
+    </table>
+    <p><b>Trois couples antidotes à réciter (piège de relier mauvais médicament-antidote) :</b> diazépam/Valium® → <b>flumazénil</b> ;
+    sufentanil (morphinique) → <b>naloxone</b> ; cisatracurium (curare) → <b>néostigmine</b> (sauf suxaméthonium = dépolarisant).</p>
+  </div>
+
+  <div class="card">
+    <h2>3 · Zoom — Les amines : le tableau à maîtriser</h2>
+    <ul>
+      <li><b>Adrénaline</b> : détresse circulatoire aiguë (choc cardiogénique, anaphylactique, septique), bronchospasme sévère réfractaire.
+      Ampoules 5 mg/5 mL et 1 mg/1 mL ; <b>1 mg pur IV à renouveler toutes les 3 minutes</b> selon prescription. Inotrope + chronotrope +
+      dromotrope + bathmotrope positifs (arythmogène) ; hypotension à faible dose, ↑ PA quand la dose augmente ; bronchodilatation β₂ ;
+      mydriase ; hyperglycémie (inhibition de l'insulinosécrétion).</li>
+      <li><b>Noradrénaline</b> : choc cardiovasculaire et septique. Ampoules <b>8 mg/4 mL</b>, dilution 1 mg/1 mL (G5% ou eau PPI), PSE.
+      Vasoconstriction intense dose-dépendante ; bradycardie réflexe à l'HTA ; <b>risque de nécrose distale</b> (extrémités) ;
+      préserve le débit de filtration glomérulaire en choc septique.</li>
+      <li><b>Dobutamine</b> : choc cardiogénique (bas débit). Ampoules 250 mg/20 mL, 1 ampoule dans 50 mL, PSE. Inotrope puissant
+      <b>sans effet chronotrope majeur</b> (avantage sur l'isoprénaline) ; vasodilatation β₂ dès 15 gamma/kg/min ; épuisement de l'effet
+      par désensibilisation des récepteurs bêta.</li>
+      <li><b>Dopamine</b> : choc septique après restauration de la masse sanguine, choc cardiogénique (bas débit) en association avec la
+      dobutamine. Faible dose = dopaminergique/vasodilatateur rénal ; moyenne = ↑ débit cardiaque et PA ; forte = ↑ PA, ↓ diurèse.</li>
+      <li><b>Isoprénaline</b> : BAV, bradycardie extrême, torsades de pointe, bas débit, <b>si atropine inefficace</b>. Ampoules
+      <b>0,2 mg/1 mL conservées au froid 2-8 °C</b>, 1 mg dans 50 mL G5%, <b>stable 24 h, à l'abri de la lumière</b> (seringue/tubulure opaques).</li>
+    </ul>
+    <table>
+      <tr><th>Amine</th><th>Vasoconstricteur</th><th>Vasodilatateur</th><th>Tonicardiaque</th><th>Diurétique</th></tr>
+      <tr><td>Adrénaline</td><td>+</td><td>+++</td><td>+++</td><td></td></tr>
+      <tr><td>Noradrénaline</td><td>+++</td><td></td><td>+</td><td></td></tr>
+      <tr><td>Dobutamine</td><td></td><td>+++</td><td>+++</td><td></td></tr>
+      <tr><td>Dopamine</td><td>++</td><td>++</td><td>++</td><td>++</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>4 · Zoom — Rythmologie, antidotes et métabolique</h2>
+    <ul>
+      <li><b>Bradycardie = FC &lt; 60/min</b> ; TV = succession d'au moins 3 extrasystoles ventriculaires ; BAV = défaut de transmission
+      oreillettes-ventricules (causes : IDM, bêta-bloquants, digoxine). FV → choc électrique externe (± coup de poing sternal) ;
+      TV bien tolérée → réduction par amiodarone ; mal tolérée → coup de poing sternal puis cardioversion.</li>
+      <li><b>Atropine</b> : bradycardie et malaise d'origine vagale, antispasmodique/antisécrétoire. Ampoules 0,25/0,5/1 mg, pur,
+      <b>IVL très lente</b>. Tachycardisante, facilite la conduction AV, réduit le tonus vagal des intoxications digitaliques.
+      Doses fortes : délire atropinique (excitation, agitation, désorientation). <b>Rétention aiguë d'urine si HBP</b> (contre-indication).
+      Suxe­méthonium : <b>précéder d'atropine</b> possible.</li>
+      <li><b>Éphédrine</b> : hypotensions induites par anesthésie/rachianesthésie/péridurale ; 3-6 mg toutes les 3-5 min (maxi 30 mg), IVL.
+      Vasopresseur puissant ; action <b>modérée si stocks de noradrénaline épuisés</b> (chocs prolongés, IC évoluée).</li>
+      <li><b>Amiodarone</b> : troubles du rythme supraventriculaires ; classe III, bradycardisant ; ampoules 150 mg/3 mL ;
+      <b>charge : 1-2 ampoules dans 20 mL G5% en 20 min ; entretien 3-6 ampoules/24 h</b>.</li>
+      <li><b>Adénosine (Striadyne®)</b> : test diagnostique des TSV et tachycardies jonctionnelles ; 10 mg bolus puis 20 mg à 2-3 min
+      si échec. <b>Diltiazem (Tildiem®)</b> : inhibiteur calcique, classe IV, 0,25-0,3 mg/kg IV en 2 min.</li>
+      <li><b>Lidocaïne (Xylocard®)</b> : troubles du rythme ventriculaires ; classe Ib, stabilisant de membrane ; bolus puis PSE.
+      <b>Toxicité neurologique</b> : paresthésies faciales, bourdonnements, diplopie, attitude ébrieuse — <b>les secousses musculaires
+      précèdent de peu les convulsions → injection lente +++</b>.</li>
+      <li><b>Flumazénil</b> : intoxications aux benzodiazépines, comas inexpliqués (attention polymédication, antidépresseurs tricycliques
+      abaissant le seuil épileptogène) ; 0,3 mg IVL en 15 s puis 0,1-0,2 mg/60 s. <b>Naloxone</b> : overdose, dépression respiratoire
+      morphinique ; <b>délai IV 30 s, durée 20-45 min</b> ; 1 ampoule dans 10 mL NaCl IVL très lente puis entretien 0,4-1 mg/h.
+      <b>Néostigmine</b> : décurarisation ; anticholinestérasique, <b>antagoniste des curares NON dépolarisants (tous sauf
+      suxaméthonium)</b> ; 1-2,5 mg + atropine 0,5-1,25 mg.</li>
+      <li><b>Hyperkaliémie</b> → chlorure de calcium : <b>arrêt circulatoire sur hyperkaliémie</b> ; antagoniste du potassium ; 1 g/10 mL pur
+      IVL très lent. <b>Hypoglycémie</b> → glucose : ampoules 3 g/10 mL (30 %), 1-2 ampoules IVL ; aussi test diagnostique devant un coma.</li>
+      <li><b>Sédatifs</b> : propofol (anesthésique courte durée, intubation/CEE) ; étomidate (<b>intubation en séquence rapide, patient
+      hémodynamiquement instable/coronarien/estomac plein/allergique</b> ; peu d'action CV, pas d'histaminolibération) ;
+      midazolam (hypnotique rapide ; CI : myasthénie, insuffisance respiratoire grave ; réduire les doses chez le sujet âgé) ;
+      suxaméthonium (curare dépolarisant, <b>30-60 s après injection, dure jusqu'à 10 min</b>, 1 mg/kg, assistance respiratoire à portée de main).</li>
+      <li><b>Divers</b> : sulfate de magnésium (TV, prévention de l'éclampsie ; 1,5 g/10 mL, 1-2 ampoules IVL puis 3/24 h) ;
+      hydrocortisone HSHC 100-200 mg IVD renouvelable une fois (asthme aigu grave, œdème laryngé, choc anaphylactique <b>en complément
+      de l'adrénaline</b>) ; méthylprednisolone Solumédrol (œdème de Quincke sévère, choc anaphylactique en complément, laryngite
+      sous-glottique de l'enfant, œdème cérébral) ; aspirine <b>250-330 mg IVD dans le SCA</b> (1000 mg dans 10 mL) ;
+      salbutamol IV (asthme aigu grave + MAP ; surveillance ECG) ; Ventoline® spray (1-2 bouffées) ; ipratropium Atrovent®
+      (bronchodilatateur anticholinergique, <b>associé au β₂-mimétique</b> dans l'asthme aigu grave et les poussées de BPCO).</li>
+    </ul>
+    <div class="tip">💡 Le chariot d'urgence : dotation minimale uniforme, agencement identique d'un service à l'autre, accessible 24h/24,
+    localisation connue de tous — <b>l'Isuprel® est celui qui va au réfrigérateur</b> (2-8 °C). Cadre légal IDE : décret du 11 février 2002 —
+    protocoles écrits, datés, signés par le médecin responsable ; actes conservatoires + compte rendu écrit obligatoire.</div>
+  </div>
+
+  <div class="card memo">
+    <h2>5 · Impératifs par cœur 🧠</h2>
+    <ol>
+      <li>État de choc : <b>PAM &lt; 70 mmHg</b> + lactates + défaillance d'organes ; 3 types : <b>hypovolémique, cardiogénique, septique</b></li>
+      <li>Résumé des amines : adrénaline = tonicardiaque +++ ; noradrénaline = vasoconstricteur +++ ; dobutamine = tonicardiaque +++ + vasodilatateur +++ ; dopamine = les quatre à ++</li>
+      <li><b>Adrénaline : 1 mg pur IV toutes les 3 min</b> (chocs + bronchospasme réfractaire) ; hyperglycémie par inhibition de l'insulinosécrétion</li>
+      <li><b>Noradrénaline 8 mg/4 mL</b>, dilution 1 mg/mL G5%, PSE ; <b>nécrose distale</b> ; préserve la filtration glomérulaire</li>
+      <li><b>Dobutamine : inotrope puissant sans chronotrope majeur</b> (avantage vs isoprénaline) ; choc cardiogénique bas débit</li>
+      <li><b>Isoprénaline si atropine inefficace</b> (BAV, bradycardie extrême, torsades) ; <b>au froid 2-8 °C</b>, abri de la lumière, stable 24 h</li>
+      <li><b>Antidotes</b> : benzodiazépines → flumazénil ; opiacés → naloxone (IV 30 s, 20-45 min) ; curares non dépolarisants (sauf suxaméthonium) → néostigmine + atropine</li>
+      <li>Éphédrine : hypotension de l'anesthésie ; <b>modérée si stocks de noradrénaline épuisés</b> ; maxi 30 mg</li>
+      <li>Atropine : bradycardie vagale, IVL très lente ; délire atropinique aux fortes doses ; <b>CI si HBP (rétention aiguë d'urine)</b></li>
+      <li>Lidocaïne : <b>secousses musculaires = signe précurseur des convulsions</b> → injection lente +++</li>
+      <li>Amiodarone : charge 1-2 ampoules (150 mg/3 mL) dans 20 mL G5% <b>en 20 minutes</b>, entretien 3-6 ampoules/24 h</li>
+      <li>Adénosine : <b>10 mg bolus puis 20 mg</b> à 2-3 min ; diltiazem : <b>0,25-0,3 mg/kg IV en 2 min</b></li>
+      <li>Hyperkaliémie → <b>chlorure de calcium</b> pur IVL très lent ; hypoglycémie/coma → <b>glucose 30 %</b> 1-2 ampoules IVL</li>
+      <li>Suxaméthonium : dépolarisant, <b>30-60 s, durée ≤ 10 min</b> ; étomidate = choix du patient <b>instable/coronarien/estomac plein</b></li>
+      <li>Salbutamol IV : asthme aigu grave <b>et</b> menace d'accouchement prématuré (utérorelaxant) ; ipratropium <b>en association</b> au β₂-mimétique</li>
+      <li>Corticoïdes de l'urgence : choc anaphylactique <b>en complément de l'adrénaline</b> (HSHC ou Solumédrol), jamais en remplacement</li>
+      <li>Aspirine dans le SCA : <b>250-330 mg IVD</b> ; nitrés : Natispray® 1 pulvérisation (angor/OAP), Risordan® 2 mg bolus/2 min puis PSE 2-15 mg/h</li>
+      <li>Chariot : dotation uniforme, agencement identique, 24h/24 ; <b>Isuprel® au réfrigérateur</b> ; décret du 11/02/2002 : protocoles écrits + compte rendu obligatoire</li>
+    </ol>
+  </div>
+
+  <footer>Fiche générée à partir du cours IFSI (C. Chapuis) — usage personnel de révision · Ctrl+P / ⌘+P pour imprimer en PDF</footer>
+</div>
+</body>
+</html>

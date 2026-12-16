@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Maladies coronariennes — IFSI</title>
+<style>
+  :root { --purple:#6d4aff; --purple-dark:#5233cc; --green:#2e9e5b; --red:#d64545; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:24px 16px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  header { text-align:center; margin-bottom:24px; }
+  header h1 { color:var(--purple); font-size:1.6rem; }
+  header p { color:var(--muted); margin-top:6px; font-size:.95rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:24px; margin-bottom:16px; }
+  .meta { display:flex; justify-content:space-between; color:var(--muted); font-size:.9rem; margin-bottom:14px; }
+  .qnum { background:var(--purple); color:#fff; border-radius:999px; padding:2px 12px; font-weight:700; font-size:.85rem; }
+  h2.q { font-size:1.1rem; line-height:1.45; margin-bottom:18px; }
+  .opt { display:block; width:100%; text-align:left; background:#f3f1ff; border:2px solid transparent; border-radius:12px; padding:13px 16px; margin-bottom:10px; cursor:pointer; font-size:.98rem; color:var(--text); transition:all .15s ease; }
+  .opt:hover:not(:disabled) { border-color:var(--purple); }
+  .opt:disabled { cursor:default; opacity:.85; }
+  .opt.correct { background:#e5f6ec; border-color:var(--green); font-weight:700; }
+  .opt.wrong { background:#fdeaeb; border-color:var(--red); }
+  .expl { display:none; background:#fffbe8; border-left:4px solid #e5b800; padding:12px 14px; border-radius:8px; font-size:.92rem; margin-top:6px; line-height:1.5; }
+  .expl.show { display:block; }
+  .btn { background:var(--purple); color:#fff; border:none; border-radius:12px; padding:12px 22px; font-size:1rem; font-weight:700; cursor:pointer; }
+  .btn:hover { background:var(--purple-dark); }
+  .btn.ghost { background:transparent; color:var(--purple); border:2px solid var(--purple); }
+  .hidden { display:none; }
+  #result .big { font-size:2.4rem; font-weight:800; color:var(--purple); text-align:center; }
+  #result .lbl { text-align:center; color:var(--muted); margin-bottom:16px; }
+  .bars { margin:14px 0; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.9rem; }
+  .bar-label { width:130px; color:var(--muted); }
+  .bar-track { flex:1; background:#eee9ff; border-radius:8px; height:14px; overflow:hidden; }
+  .bar-fill { height:100%; background:var(--purple); border-radius:8px; }
+  .advice { background:#eef6ff; border-left:4px solid #3d84ff; padding:12px 14px; border-radius:8px; font-size:.92rem; line-height:1.5; }
+</style>
+<script>
+(function(){
+  var QZ = "maladies-coronariennes";
+  function save(score, total){
+    try {
+      var p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}');
+      var prev = p[QZ] || {};
+      p[QZ] = {best: Math.max(prev.best||0, score), last: score, total: total,
+               attempts: (prev.attempts||0)+1, done: score/total >= 0.5};
+      localStorage.setItem('ifsi_progress', JSON.stringify(p));
+    } catch(e){}
+  }
+  window.addEventListener('load', function(){
+    var _orig = window.finish;
+    if (typeof _orig !== 'function') return;
+    window.finish = function(){
+      _orig.apply(this, arguments);
+      try { save(window.score||0, (window.QUESTIONS&&window.QUESTIONS.length)||12); } catch(e){}
+    };
+  });
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🫀 Quiz Maladies coronariennes</h1>
+    <p>Du SCC au SCA ST+ — niveau partiel IFSI · 12 questions · pièges classiques inclus</p>
+  </header>
+  <div id="quiz"></div>
+  <div id="result" class="card hidden">
+    <div class="big" id="score">–</div>
+    <div class="lbl" id="scorelbl"></div>
+    <div class="bars" id="bars"></div>
+    <div class="advice" id="advice"></div>
+    <div style="text-align:center; margin-top:16px;">
+      <button class="btn ghost" onclick="location.reload()">↻ Recommencer</button>
+    </div>
+  </div>
+</div>
+<script>
+var QUESTIONS = [
+  { q:"Un patient de 62 ans décrit une douleur constrictive médiothoracique survenant à la montée des escaliers, cédant en 2 minutes au repos et calmée par la trinitrine. ECG de repos : normal. Troponine : normale. Quels diagnostic et raisonnement ?",
+    opts:["SCA non ST+ : douleur sensible à la trinitrine = menace d'infarctus, coronarographie < 24 h","Angor stable probable : le diagnostic est essentiellement d'interrogatoire, ECG normal au repos et troponine normale ne l'écartent pas","Péricardite : la douleur constrictive cédant au repos est typique","Angor stable : on confirme immédiatement par scintigraphie au thallium avant tout interrogatoire"],
+    a:1, ex:"Angor stable = diagnostic ESSENTIELLEMENT d'interrogatoire (siège typique, constrictif, effort/repos/trinitrine). L'ECG est souvent normal au repos en l'absence d'ischémie, et les troponines ne s'élèvent QUE dans l'IDM. La douleur ici cède au repos — un SCA non ST+ se caractérise par une douleur de REPOS, de novo ou crescendo." },
+  { q:"Dans la cascade ischémique, quel est l'ordre chronologique correct ?",
+    opts:["Douleur → anomalie ECG → anomalie de contraction → anomalie métabolique","Anomalie métabolique → anomalie de contraction segmentaire → anomalie ECG → douleur","Anomalie ECG → anomalie métabolique → douleur → anomalie de contraction","Douleur → anomalie métabolique → anomalie ECG → anomalie de contraction"],
+    a:1, ex:"Ordre à réciter par cœur : anomalie MÉTABOLIQUE → anomalie de CONTRACTION segmentaire du VG → anomalie ÉLECTROCARDIOGRAPHIQUE → DOULEUR. La douleur arrive EN DERNIER : un patient peut donc être ischémique (voire diabétique, femme, sujet âgé) sans la sentir — c'est l'ischémie silencieuse." },
+  { q:"Un patient coronarien connu doit faire une épreuve d'effort. Le cardiologue vise une fréquence cible de 158 bpm. Quel âge a probablement le patient, et à quelle condition l'EE est-elle dite négative ?",
+    opts:["42 ans ; négative si FC 158 atteinte sans douleur ni anomalie ECG","62 ans ; négative si FC 158 atteinte sans douleur ni anomalie ECG","82 ans ; négative si FC 158 atteinte et troponine normale à H24","50 ans ; négative si douleur typique apparaît puis cède sous trinitrine"],
+    a:1, ex:"FC max théorique = 220 − âge → 220 − 158 = 62 ans. EE négative = FC maximale atteinte SANS anomalie de l'ECG NI douleur. Attention : l'EE est ininterprétable si anomalie ECG basale ou effort impossible — sensibilité et spécificité moyennes." },
+  { q:"Pourquoi le SCA (ou la mort subite) peut-il survenir chez un patient qui n'a JAMAIS eu d'angor ?",
+    opts:["Parce que la plaque athéromateuse ne provoque jamais de symptôme","Parce que le remodelage artériel compense longtemps le volume de la plaque, qui peut se rompre avant d'avoir jamais sténosé significativement la lumière","Parce que les coronaires sont insensibles à la douleur chez certains patients","Parce que l'angor est toujours précédé d'une ischémie silencieuse détectée à l'ECG"],
+    a:1, ex:"Point capital du cours : longtemps le remodelage de l'artère COMPENSE le volume de la plaque (sans retentir sur la lumière) — un rétrécissement ressenti peut donc n'avoir jamais existé quand la plaque rompt. Le lien plaque sténosante ↔ douleur n'est pas obligatoire. « Jamais de symptôme » et « coronaires insensibles » sont des leurres ; l'ischémie silencieuse existe mais n'explique pas ce mécanisme." },
+  { q:"SCA non ST+ : quel élément clinique/paraclinique est IMPOSSIBLE par définition ?",
+    opts:["Un ECG strictement normal","Un sous-décalage du segment ST","Une élévation des troponines","Un sus-décalage PERSISTANT du segment ST"],
+    a:3, ex:"Par définition, le SCA non ST+ = SCA SANS sus-décalage persistant du ST. L'ECG PEUT être normal (sans écarter le diagnostic), ou montrer sous-décalage ST / inversion des ondes T ; les troponines peuvent s'élever (souffrance myocardique sans nécrose constituée). C'est la définition même qui interdit le sus-décalage persistant — réservé au SCA ST+." },
+  { q:"Concernant le SCA non ST+, quelle affirmation est EXACTE ?",
+    opts:["Le pronostic à distance est mauvais car il existe déjà une nécrose myocardique","Il n'y a aucune place pour un test fonctionnel, et la coronarographie pronostique doit être réalisée < 72 h (voire 24 h)","L'ECG montre un sus-décalage qui régresse en 20 minutes","Le spasme coronaire n'intervient jamais dans le SCA non ST+"],
+    a:1, ex:"Deux phrases clés : « pas d'indication de test fonctionnel dans le SCA » et coronarographie dans les 24-72 h, d'autant plus rapide que le patient est à risque (instabilité, terrain fragile, modifications ECG, troponines). Le pronostic à distance est généralement BON car PAS de dégât myocardique (c'est une MENACE d'infarctus), et le spasme coronaire est un mécanisme+++ (exemple du cours : douleurs intermittentes sous Risordan intra-coronaire)." },
+  { q:"Aux urgences : douleur thoracique intense depuis 40 minutes, sueurs, sensation de mort imminente. L'ECG montre un sus-décalage du ST en DII, DIII, aVF. Que fait-on ?",
+    opts:["Attendre le résultat des troponines avant toute décision thérapeutique","Demander une épreuve d'effort pour confirmer l'ischémie","Reperfusion en urgence : la biologie s'élèvera secondairement, aucun test fonctionnel n'a sa place","Mettre en route le traitement médical du SCA non ST+ et programmer la coronarographie à 72 h"],
+    a:2, ex:"SCA ST+ = urgence absolue, « course contre la montre » : ECG qualifiant (sus-décalage persistant) + douleur prolongée > 20 mn. ON N'ATTEND PAS la biologie (troponines et CPK s'élèvent secondairement, reflétant l'étendue de la nécrose) et les tests fonctionnels sont PROSCRITS. Reperfusion si le SCA date de moins de 12 h — ici tout juste 40 minutes." },
+  { q:"Le choix entre fibrinolyse et angioplastie primaire pour un SCA ST+ dépend d'abord…",
+    opts:["Du taux de troponine à l'admission","De l'éloignement du centre de cardiologie interventionnelle : angioplastie si désobstruction possible en moins de 90 minutes","De l'âge du patient : la fibrinolyse est réservée aux moins de 60 ans","Du territoire de l'infarctus (antérieur = fibrinolyse systématique)"],
+    a:1, ex:"Critère de décision du cours : l'éloignement du centre de cardiologie interventionnelle. Angioplastie si la coronaire peut être désobstruée en MOINS DE 90 MINUTES (succès > 95 %, permet le bilan lésionnel) ; sinon fibrinolyse pré-hospitalière < 30 mn après le premier contact médical (ténéctéplase en bolus adapté au poids ; efficacité 60 %, moindre si le thrombus est ancien). Ni la troponine, ni l'âge, ni le territoire ne sont le critère déterminant." },
+  { q:"Double anti-agrégation plaquettaire après stent : quelles durées le cours donne-t-il ?",
+    opts:["3 mois dans le SCC et 6 mois dans le SCA","6 mois dans le SCC, 12 mois dans le SCA, réduite de moitié si haut risque hémorragique","12 mois dans les deux cas","À vie en double, quel que soit le contexte"],
+    a:1, ex:"DAPT : 6 mois dans le SCC, 12 mois dans le SCA — réduite de MOITIÉ si haut risque hémorragique. Le risque principal de ne pas la respecter : thrombose intrastent (surtout premières heures/jours/semaines) → SCA ou mort subite. À vie = l'ASPIRINE seule à faible dose ensuite (la DAPT à vie n'existe pas)." },
+  { q:"Post-infarctus avec FEVG à 30 % : quel élément de l'ordonnance de sortie est JUSTIFIÉ par le cours ?",
+    opts:["Un défibrillateur implantable, car DAI si FEVG < 35 %","Un test fonctionnel à la sortie pour confirmer la cicatrice","L'arrêt de tout bêta-bloquant","Une éplérénone uniquement si FEVG > 40 %"],
+    a:0, ex:"Ordonnance post-IDM : Aspirine + anti-P2Y12 (12 mois), bêta-bloquant, IEC ou ARA2 (si IC ou FE < 40 %), ÉPLÉRÉNONE (si IC ou FE < 40 % — c'est donc elle qui est indiquée à FE basse, pas contre-indiquée), statine (LDL < 0,55 g/l)… et DAI si FEVG < 35 % : FEVG à 30 % = indication. Pronostic post-IDM lié à la FEVG, à la revascularisation complète, au terrain et au contrôle des FRCV." },
+  { q:"Quel objectif de LDL-cholestérol vise-t-on chez ce patient coronarien en prévention secondaire ?",
+    opts:["< 1 g/l","< 0,80 g/l","< 0,55 g/l","< 1,60 g/l"],
+    a:2, ex:"LDL-C < 0,55 g/l en prévention secondaire (statine puissante à forte dose, ± ezetimibe). Le cours rappelle le lien quasi LINÉAIRE entre taux de LDL et risque d'événement CV — l'objectif est d'autant plus bas que la maladie est sévère ou le sujet jeune." },
+  { q:"Parmi ces « facteurs de risque » coronariens, lequel le cours EXCLUT (avec nuance) ?",
+    opts:["Le cannabis, par thrombose et spasme","La corticothérapie au long cours","L'alcoolisme, comme FRCV coronaire (mais oui pour la cardiomyopathie)","L'insuffisance rénale chronique et la dialyse"],
+    a:2, ex:"Le piège écrit noir sur blanc : « Alcoolisme : NON (pour cardiomyopathie OUI) ». L'alcoolisme n'est PAS un FRCV de la maladie coronaire, mais il provoque une cardiomyopathie. En revanche : cannabis/cocaïne (SCA par thrombose et spasme), corticothérapie au long cours, IRC/dialyse (calcifications), ménopause précoce, maladie inflammatoire chronique et irradiation thoracique sont des FRCV spécifiques cités." }
+];
+var cur=0, score=0, answered=false, catScores={};
+function esc(s){ return s.replace(/</g,"&lt;"); }
+function render(){
+  answered=false;
+  if(cur>=QUESTIONS.length){ finish(); return; }
+  const Q=QUESTIONS[cur];
+  document.getElementById('quiz').innerHTML='<div class="card"><div class="meta"><span class="qnum">Q'+(cur+1)+'/'+QUESTIONS.length+'</span><span>Score: '+score+'</span></div><h2 class="q">'+esc(Q.q)+'</h2>'+Q.opts.map((o,i)=>'<button class="opt" id="opt'+i+'" onclick="pick('+i+')">'+esc(o)+'</button>').join('')+'<div class="expl" id="expl"></div><div style="margin-top:14px;text-align:right;"><button class="btn hidden" id="next" onclick="next()">Suivante →</button></div></div>';
+}
+function pick(i){
+  if(answered) return; answered=true;
+  const Q=QUESTIONS[cur];
+  for(let k=0;k<Q.opts.length;k++){ const b=document.getElementById('opt'+k); b.disabled=true; if(k===Q.a) b.classList.add('correct'); }
+  if(i!==Q.a){ document.getElementById('opt'+i).classList.add('wrong'); } else { score++; catScores[cur]=true; }
+  const ex=document.getElementById('expl');
+  ex.textContent=(i===Q.a?"✅ Correct — ":"❌ Non — ")+Q.ex;
+  ex.classList.add('show');
+  document.getElementById('next').classList.remove('hidden');
+}
+function next(){ cur++; render(); }
+function finish(){
+  document.getElementById('quiz').classList.add('hidden');
+  const r=document.getElementById('result'); r.classList.remove('hidden');
+  document.getElementById('score').textContent=score+'/'+QUESTIONS.length;
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let lbl,adv;
+  if(pct>=90){ lbl="Niveau partiel validé — excellent."; adv="Tu maîtrises le continuum SCC/SCA et les seuils (0,55 g/l, 90 minutes, FEVG 35 %). Avant l'examen, re-refais ce quiz : les pièges d'inversion SCC/SCA sont exactement ceux du partiel."; }
+  else if(pct>=70){ lbl="Solide — quelques pièges à revoir."; adv="Revois les questions ratées, puis relis le §4 de la fiche (SCA non ST+ vs ST+). Attention aux seuils : 90 minutes (angioplastie) vs 30 minutes (fibrinolyse) vs 10 minutes (ECG) vs 72 heures (coro non ST+)."; }
+  else if(pct>=50){ lbl="Fragmentaire — fiche à relire avant de retenter."; adv="Relis le tableau du continuum (§2) : c'est la colonne vertébrale de tout le cours. Ensuite le §3 (tests fonctionnels : qui, quand, pourquoi) — ce sont les deux blocs les plus interrogés."; }
+  else { lbl="Risque d'échec — reprends le cours pas à pas."; adv="Reprends la fiche depuis l'histoire (§1) : athérosclérose → thrombose → ischémie. Sans ce fil rouge, les classifications s'empilent sans se comprendre. Refais le quiz ensuite pour ancrer les chiffres."; }
+  document.getElementById('scorelbl').textContent=lbl;
+  document.getElementById('advice').innerHTML="<strong>Conseil :</strong> "+adv;
+  document.getElementById('bars').innerHTML=QUESTIONS.map((Q,i)=>'<div class="bar-row"><div class="bar-label">Q'+(i+1)+'</div><div class="bar-track"><div class="bar-fill" style="width:'+(catScores[i]?100:0)+'%"></div></div><span>'+(catScores[i]?'✔':'✘')+'</span></div>').join('');
+}
+render();
+</script>
+</body>
+</html>

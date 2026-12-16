@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Quiz — Fonctionnement du corps humain (œil · ORL · naissance)</title>
+<style>
+  :root { --purple:#6d4aff; --purple-dark:#5233cc; --green:#2e9e5b; --red:#d64545; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:24px 16px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  header { text-align:center; margin-bottom:24px; }
+  header h1 { color:var(--purple); font-size:1.6rem; }
+  header p { color:var(--muted); margin-top:6px; font-size:.95rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:24px; margin-bottom:16px; }
+  .meta { display:flex; justify-content:space-between; color:var(--muted); font-size:.9rem; margin-bottom:14px; }
+  .qnum { background:var(--purple); color:#fff; border-radius:999px; padding:2px 12px; font-weight:700; font-size:.85rem; }
+  h2.q { font-size:1.1rem; line-height:1.45; margin-bottom:18px; }
+  .opt { display:block; width:100%; text-align:left; background:#f3f1ff; border:2px solid transparent; border-radius:12px; padding:13px 16px; margin-bottom:10px; cursor:pointer; font-size:.98rem; color:var(--text); transition:all .15s ease; }
+  .opt:hover:not(:disabled) { border-color:var(--purple); }
+  .opt:disabled { cursor:default; opacity:.85; }
+  .opt.correct { background:#e5f6ec; border-color:var(--green); font-weight:700; }
+  .opt.wrong { background:#fdeaeb; border-color:var(--red); }
+  .expl { display:none; background:#fffbe8; border-left:4px solid #e5b800; padding:12px 14px; border-radius:8px; font-size:.92rem; margin-top:6px; line-height:1.5; }
+  .expl.show { display:block; }
+  .btn { background:var(--purple); color:#fff; border:none; border-radius:12px; padding:12px 22px; font-size:1rem; font-weight:700; cursor:pointer; }
+  .btn:hover { background:var(--purple-dark); }
+  .btn.ghost { background:transparent; color:var(--purple); border:2px solid var(--purple); }
+  .hidden { display:none; }
+  #result .big { font-size:2.4rem; font-weight:800; color:var(--purple); text-align:center; }
+  #result .lbl { text-align:center; color:var(--muted); margin-bottom:16px; }
+  .bars { margin:14px 0; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.9rem; }
+  .bar-label { width:130px; color:var(--muted); }
+  .bar-track { flex:1; background:#eee9ff; border-radius:8px; height:14px; overflow:hidden; }
+  .bar-fill { height:100%; background:var(--purple); border-radius:8px; }
+  .advice { background:#eef6ff; border-left:4px solid #3d84ff; padding:12px 14px; border-radius:8px; font-size:.92rem; line-height:1.5; }
+</style>
+<script>
+(function(){
+  var QZ = "fonctionnement-du-corps-humain";
+  function save(score, total){
+    try {
+      var p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}');
+      var prev = p[QZ] || {};
+      p[QZ] = {best: Math.max(prev.best||0, score), last: score, total: total,
+               attempts: (prev.attempts||0)+1, done: score/total >= 0.5};
+      localStorage.setItem('ifsi_progress', JSON.stringify(p));
+    } catch(e){}
+  }
+  window.addEventListener('load', function(){
+    var _orig = window.finish;
+    if (typeof _orig !== 'function') return;
+    window.finish = function(){
+      _orig.apply(this, arguments);
+      try { save(window.score||0, (window.QUESTIONS&&window.QUESTIONS.length)||12); } catch(e){}
+    };
+  });
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>👁️👶 Quiz — Fonctionnement du corps humain</h1>
+    <p>UE B.1 Sciences biomédicales · œil · ORL · naissance · 12 questions · pièges classiques inclus</p>
+  </header>
+  <div id="quiz"></div>
+  <div id="result" class="card hidden">
+    <div class="big" id="score">–</div>
+    <div class="lbl" id="scorelbl"></div>
+    <div class="bars" id="bars"></div>
+    <div class="advice" id="advice"></div>
+    <div style="text-align:center; margin-top:16px;">
+      <button class="btn ghost" onclick="location.reload()">↻ Recommencer</button>
+    </div>
+  </div>
+</div>
+<script>
+var QUESTIONS = [
+  { q:"Pour lire un texte de près, le cristallin :",
+    opts:["S'amincit pour focaliser sur la rétine","S'épaissit pour faire la mise au point","Reste immobile, seul l'iris s'adapte","Se dilate pour laisser passer plus de lumière"],a:1,
+    ex:"Le cristallin S'ÉPAISIT pour les objets proches et s'AMINCIT pour les objets éloignés. L'inversion est le piège récurrent. (L'iris, lui, règle la quantité de lumière via la pupille.)" },
+  { q:"Les bâtonnets rétiniens sont responsables :",
+    opts:["De la netteté de la vision et de la perception des couleurs","De la vision périphérique et de la vision nocturne","De la vision binoculaire uniquement","De la production d'humeur aqueuse"],a:1,
+    ex:"Cônes = netteté + couleurs, concentrés dans la MACULA. Bâtonnets = périphérie de la rétine = vision périphérique + nocturne. Classique renversement cônes/bâtonnets en QCM." },
+  { q:"Pourquoi la cornée dépend-elle des larmes pour sa nutrition ?",
+    opts:["Parce qu'elle est traversée par le nerf optique","Parce qu'elle ne possède pas de vaisseaux sanguins","Parce qu'elle est recouverte par la conjonctive","Parce qu'elle se régénère toutes les 24 heures"],a:1,
+    ex:"Les larmes transfèrent l'oxygène et les nutriments à la cornée, qui n'a PAS de vaisseaux sanguins. Sans lubrification : dessiccation → lésion → infection → opacification." },
+  { q:"Un patient se plaint de « voir double ». Le terme exact du symptôme est :",
+    opts:["Une photopsie","Une anisocorie","Une diplopie","Une exophtalmie"],a:2,
+    ex:"Diplopie = vision double ; photopsie = flashs lumineux (+ corps flottants) ; anisocorie = pupilles de taille différente ; exophtalmie (ou proptose) = protrusion du globe. Quadruplet à réciter sans erreur." },
+  { q:"Ordre des osselets de l'oreille moyenne, du tympan vers la fenêtre ovale :",
+    opts:["Étrier → enclume → marteau","Marteau → enclume → étrier","Enclume → marteau → étrier","Marteau → étrier → enclume"],a:1,
+    ex:"Le marteau est collé au TYMPAN, l'enclume est l'os intermédiaire, l'étrier se situe dans la fenêtre ovale et la clôt. Les vibrations sont AMPLIFIÉES MÉCANIQUEMENT." },
+  { q:"Un rhume banal peut provoquer une otite moyenne douloureuse. Quel mécanisme explique ce phénomène ?",
+    opts:["Le virus remonte le nerf cochléaire jusqu'à la cochlée","L'infection des voies respiratoires supérieures enflamme et obstrue la trompe d'Eustache","Les cellules ciliées de la cochlée sont détruites par l'infection virale","Le pavillon auriculaire devient inflammatoire"],a:1,
+    ex:"Proximité anatomique : la trompe d'Eustache relie l'oreille moyenne au RHINOPHARYNX. Inflammation + obstruction → accumulation de liquide dans l'oreille moyenne → douleur/infection. (La destruction des cellules ciliées, elle, est causée par un son trop fort et est DÉFINITIVE.)" },
+  { q:"Quelle structure assure l'équilibre ?",
+    opts:["La cochlée uniquement","L'oreille moyenne via les osselets","L'oreille interne seule : cochlée et système vestibulaire","Le nerf cochléaire"],a:2,
+    ex:"Phrase-clé du cours : SEULE l'oreille interne contribue au maintien de l'équilibre — système vestibulaire : saccule, utricule et 3 canaux semi-circulaires. Leur mauvais fonctionnement (ex. infection des VRS) → vertige (fausse sensation de pivotement)." },
+  { q:"Un patient hospitalisé en soins chroniques présente une déviation de la cloison nasale. Le site des récepteurs olfactifs est :",
+    opts:["La partie inférieure de la cavité nasale","La partie supérieure de la cavité nasale","Le sinus maxillaire","Le bulbe olfactif lui-même"],a:1,
+    ex:"Les récepteurs olfactifs sont situés dans la partie SUPÉRIEURE de la cavité nasale (cellules ciliées) → bulbe olfactif (dans le crâne, juste au-dessus du nez) → nerfs olfactifs → cortex. Le bulbe est le relais, pas le site des récepteurs — piège fin." },
+  { q:"Suivi d'une grossesse physiologique : combien de consultations et d'échographies systématiques, et à quelles dates ?",
+    opts:["5 consultations et 2 échographies (12 SA, 22 SA)","7 consultations et 3 échographies (12 SA – 22 SA – 32 SA)","9 consultations et 3 échographies (10 SA – 20 SA – 30 SA)","7 consultations et 2 échographies (12 SA, 32 SA)"],a:1,
+    ex:"7 consultations (1ʳᵉ au 3ᵉ mois) + 3 échographies : 12 SA (nombre de fœtus, datation, clarté nucale), 22 SA (morphologique, BIP), 32 SA (croissance, annexes). Chiffre à réciter tel quel." },
+  { q:"Le début du travail se définit par :",
+    opts:["La rupture spontanée de la poche des eaux","Des contractions utérines régulières + des modifications cervicales","Des envies de pousser","Des contractions douloureuses irrégulières + une dilatation complète"],a:1,
+    ex:"Définition exacte : CU RÉGULIÈRES + MODIFICATIONS CERVICALES. La rupture de la poche peut précéder le travail sans le signer (c'est d'ailleurs une indication de déclenchement si le travail ne démarre pas), et l'envie de pousser = phase expulsive, pas le début du travail." },
+  { q:"Concernant la délivrance et le cordon, quel trio est EXACT ?",
+    opts:["Clampage à 1 min ; 3 artères + 1 veine ; délivrance ≤ 1 h","Clampage à 3 min ; 2 artères + 1 veine ; délivrance ≤ 30 min","Clampage immédiat ; 2 veines + 1 artère ; délivrance ≤ 30 min","Clampage à 3 min ; 2 veines + 1 artère ; délivrance dirigée par 10 UI d'ocytocine"],a:1,
+    ex:"Clampage 3 minutes après la naissance si pas de critère d'urgence ; vérification des 3 vaisseaux = 2 artères + 1 VEINE ; délivrance physiologique dans les 30 MINUTES, et délivrance DIRIGÉE = bolus de 5 UI d'ocytocine au dégagement de l'épaule antérieure (réduit significativement le risque d'hémorragie). Inversions typiques : 5↔10 UI, artères↔veines." },
+  { q:"Un accouchement inopiné survient à domicile (0,5 % des naissances en France). Quelle conduite est correcte selon le cours ?",
+    opts:["Clamper immédiatement le cordon puis tirer dessus pour accélérer la délivrance","Installer le nouveau-né plus bas que sa mère pour favoriser le drainage","Respecter la physiologie, ne pas clamper le cordon si ce n'est pas urgent, prévenir l'hypothermie (peau-à-peau, serviettes chaudes, couverture de survie)","Attendre les secours sans toucher au nouveau-né"],a:2,
+    ex:"Conduite : rester calme, sécuriser, préparer le transfert (SAMU), respecter la physiologie (le moins de gestes possibles), prévenir l'hypothermie (peau-à-peau, serviettes chaudes, couverture de survie), NE PAS tirer sur le cordon, garder le placenta et surveiller les saignements. Le NN reste au niveau de sa mère. Le risque majeur du NN à terme : l'hypothermie. Malinas : <5 transport possible, >7 accouchement imminent dans l'heure." }
+];
+var cur=0, score=0, answered=false, catScores={};
+function esc(s){ return s.replace(/</g,"&lt;"); }
+function render(){
+  answered=false;
+  if(cur>=QUESTIONS.length){ finish(); return; }
+  const Q=QUESTIONS[cur];
+  document.getElementById('quiz').innerHTML='<div class="card"><div class="meta"><span class="qnum">Q'+(cur+1)+'/'+QUESTIONS.length+'</span><span>Score: '+score+'</span></div><h2 class="q">'+esc(Q.q)+'</h2>'+Q.opts.map((o,i)=>'<button class="opt" id="opt'+i+'" onclick="pick('+i+')">'+esc(o)+'</button>').join('')+'<div class="expl" id="expl"></div><div style="margin-top:14px;text-align:right;"><button class="btn hidden" id="next" onclick="next()">Suivante →</button></div></div>';
+}
+function pick(i){
+  if(answered) return; answered=true;
+  const Q=QUESTIONS[cur];
+  for(let k=0;k<Q.opts.length;k++){ const b=document.getElementById('opt'+k); b.disabled=true; if(k===Q.a) b.classList.add('correct'); }
+  if(i!==Q.a){ document.getElementById('opt'+i).classList.add('wrong'); } else { score++; catScores[cur]=true; }
+  const ex=document.getElementById('expl');
+  ex.textContent=(i===Q.a?"✅ Correct — ":"❌ Non — ")+Q.ex;
+  ex.classList.add('show');
+  document.getElementById('next').classList.remove('hidden');
+}
+function next(){ cur++; render(); }
+function finish(){
+  document.getElementById('quiz').classList.add('hidden');
+  const r=document.getElementById('result'); r.classList.remove('hidden');
+  document.getElementById('score').textContent=score+'/'+QUESTIONS.length;
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let lbl,adv;
+  if(pct>=90){ lbl="Niveau partiel validé — excellent."; adv="Bravo : les inversions (cônes/bâtonnets, près/loin, artères/veines, 5 UI/10 UI) ne t'ont pas piégé. La veille de l'examen, récite les tableaux chiffrés de la fiche (7+3 échos, 37-41 SA, 3 min, 30 min, Apgar 1-3-5-10)."; }
+  else if(pct>=70){ lbl="Solide — quelques pièges à revoir."; adv="Revois les questions ratées : la plupart sont des inversions de couples (cristallin près/loin, trompe d'Eustache/cellules ciliées, cordon 2A+1V). Relis les zooms §3-4 de la fiche puis retente le quiz."; }
+  else if(pct>=50){ lbl="Fragmentaire — fiche à relire avant de retenter."; adv="Relis la fiche §1 (l'histoire des trois systèmes) : comprendre le trajet lumière-nerf optique et onde sonore-cerveau élimine la moitié des confusions, puis le tableau « naissance » de §2. Ensuite retente."; }
+  else { lbl="Risque d'échec — reprends le cours pas à pas."; adv="Reprends la fiche section par section (œil, puis ORL, puis naissance) et reconstruis chaque chaîne : protection → trajet → transformation en signal. Les chiffres de la grossesse (12/22/32 SA, 37-41 SA, 3 min, 30 min) se récitent ensuite comme une comptine."; }
+  document.getElementById('scorelbl').textContent=lbl;
+  document.getElementById('advice').innerHTML="<strong>Conseil :</strong> "+adv;
+  document.getElementById('bars').innerHTML=QUESTIONS.map((Q,i)=>'<div class="bar-row"><div class="bar-label">Q'+(i+1)+'</div><div class="bar-track"><div class="bar-fill" style="width:'+(catScores[i]?100:0)+'%"></div></div><span>'+(catScores[i]?'✔':'✘')+'</span></div>').join('');
+}
+render();
+</script>
+</body>
+</html>

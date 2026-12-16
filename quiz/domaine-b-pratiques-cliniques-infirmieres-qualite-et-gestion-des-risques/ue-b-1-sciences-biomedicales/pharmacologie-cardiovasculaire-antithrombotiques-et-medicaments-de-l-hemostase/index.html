@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Antithrombotiques et hémostase — IFSI</title>
+<style>
+  :root { --purple:#6d4aff; --purple-dark:#5233cc; --green:#2e9e5b; --red:#d64545; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:24px 16px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  header { text-align:center; margin-bottom:24px; }
+  header h1 { color:var(--purple); font-size:1.6rem; }
+  header p { color:var(--muted); margin-top:6px; font-size:.95rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:24px; margin-bottom:16px; }
+  .meta { display:flex; justify-content:space-between; color:var(--muted); font-size:.9rem; margin-bottom:14px; }
+  .qnum { background:var(--purple); color:#fff; border-radius:999px; padding:2px 12px; font-weight:700; font-size:.85rem; }
+  h2.q { font-size:1.1rem; line-height:1.45; margin-bottom:18px; }
+  .opt { display:block; width:100%; text-align:left; background:#f3f1ff; border:2px solid transparent; border-radius:12px; padding:13px 16px; margin-bottom:10px; cursor:pointer; font-size:.98rem; color:var(--text); transition:all .15s ease; }
+  .opt:hover:not(:disabled) { border-color:var(--purple); }
+  .opt:disabled { cursor:default; opacity:.85; }
+  .opt.correct { background:#e5f6ec; border-color:var(--green); font-weight:700; }
+  .opt.wrong { background:#fdeaeb; border-color:var(--red); }
+  .expl { display:none; background:#fffbe8; border-left:4px solid #e5b800; padding:12px 14px; border-radius:8px; font-size:.92rem; margin-top:6px; line-height:1.5; }
+  .expl.show { display:block; }
+  .btn { background:var(--purple); color:#fff; border:none; border-radius:12px; padding:12px 22px; font-size:1rem; font-weight:700; cursor:pointer; }
+  .btn:hover { background:var(--purple-dark); }
+  .btn.ghost { background:transparent; color:var(--purple); border:2px solid var(--purple); }
+  .hidden { display:none; }
+  #result .big { font-size:2.4rem; font-weight:800; color:var(--purple); text-align:center; }
+  #result .lbl { text-align:center; color:var(--muted); margin-bottom:16px; }
+  .bars { margin:14px 0; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.9rem; }
+  .bar-label { width:130px; color:var(--muted); }
+  .bar-track { flex:1; background:#eee9ff; border-radius:8px; height:14px; overflow:hidden; }
+  .bar-fill { height:100%; background:var(--purple); border-radius:8px; }
+  .advice { background:#eef6ff; border-left:4px solid #3d84ff; padding:12px 14px; border-radius:8px; font-size:.92rem; line-height:1.5; }
+</style>
+<script>
+(function(){
+  var QZ = "pharmacologie-cardiovasculaire-antithrombotiques-et-medicaments-de-l-hemostase";
+  function save(score, total){
+    try {
+      var p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}');
+      var prev = p[QZ] || {};
+      p[QZ] = {best: Math.max(prev.best||0, score), last: score, total: total,
+               attempts: (prev.attempts||0)+1, done: score/total >= 0.5};
+      localStorage.setItem('ifsi_progress', JSON.stringify(p));
+    } catch(e){}
+  }
+  window.addEventListener('load', function(){
+    var _orig = window.finish;
+    if (typeof _orig !== 'function') return;
+    window.finish = function(){
+      _orig.apply(this, arguments);
+      try { save(window.score||0, (window.QUESTIONS&&window.QUESTIONS.length)||12); } catch(e){}
+    };
+  });
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🩸 Quiz Antithrombotiques &amp; hémostase</h1>
+    <p>Pharmacologie cardiovasculaire — niveau partiel IFSI · 12 questions · pièges classiques inclus</p>
+  </header>
+  <div id="quiz"></div>
+  <div id="result" class="card hidden">
+    <div class="big" id="score">–</div>
+    <div class="lbl" id="scorelbl"></div>
+    <div class="bars" id="bars"></div>
+    <div class="advice" id="advice"></div>
+    <div style="text-align:center; margin-top:16px;">
+      <button class="btn ghost" onclick="location.reload()">↻ Recommencer</button>
+    </div>
+  </div>
+</div>
+<script>
+var QUESTIONS = [
+  { q:"Un patient pris en charge pour un syndrome coronarien aigu reçoit un traitement antithrombotique. Pourquoi ce traitement relève-t-il plutôt des antiagrégants plaquettaires que des anticoagulants ?",
+    opts:["Parce que le SCA entraîne toujours une coagulopathie de consommation","Parce que dans la circulation artérielle, débit et contraintes pariétales élevés donnent un rôle prédominant à l'adhésion et l'agrégation plaquettaire","Parce que les anticoagulants sont inefficaces sur les artères","Parce que les antiagrégants n'entraînent pas de risque hémorragique"],
+    a:1, ex:"Logique du cours : artère = débit et contraintes élevés → rôle prédominant des plaquettes → antiagrégants (SCA, angor, AVC, AOMI) ; veine = débit faible → thrombus riche en fibrine → anticoagulants (MTEV, FA, valves)." },
+  { q:"Dans la cascade de la coagulation décrite en cours, le complexe prothrombinase qui convertit la prothrombine en thrombine est composé de…",
+    opts:["Xa, Va, phospholipides plaquettaires et calcium (Ca²⁺)","XIIa, kallicréine et kininogène","VIIa et facteur tissulaire seuls","XIIIa et fibrinogène soluble"],
+    a:0, ex:"Le complexe prothrombinase = Xa + Va + phospholipides + Ca²⁺. Piège : VIIa + facteur tissulaire = le déclencheur initial de la voie extrinsèque, pas la prothrombinase ; XIIa/kallicréine/kininogène = contact de la voie intrinsèque." },
+  { q:"Lequel de ces anticoagulants est choisi POUR SA capacité à être métabolisé indépendamment de la fonction rénale ?",
+    opts:["L'énoxaparine","Le fondaparinux","L'héparine non fractionnée (HNF)","Le dabigatran"],
+    a:2, ex:"L'HNF est éliminée par les cellules endothéliales et macrophages (non rénale) → traitement de choix si insuffisance rénale sévère (clairance < 30 mL/min). HBPM, fondaparinux et AOD s'accumulent si clairance diminuée." },
+  { q:"Une patiente sous héparine depuis 8 jours présente une chute de 40 % de ses plaquettes et une thrombose paradoxalement croissante. De quoi s'agit-il ?",
+    opts:["Une TIH de type 1, bénigne, à simplement surveiller","Une TIH de type 2 : anticorps anti-PF4 entre J5 et J14, avec activation plaquettaire paradoxale","Une agranulocytose à la ticlopidine","Une thrombopénie induite par un anti-GPIIb/IIIa"],
+    a:1, ex:"TIH type 2 = immuno-allergique, J5-J14, chute ≥ 30 %, anticorps anti-PF4 → activation plaquettaire paradoxale et risque accru de THROMBOSE. Pièges : la TIH 1 est précoce et bénigne ; la ticlopidine donne une neutropénie sans calendrier J5-J14." },
+  { q:"Sous HNF à dose curative, quelle est la cible du TCA et quand réaliser le premier dosage ?",
+    opts:["1,5 à 2,5 fois la valeur témoin ; premier dosage 4-6 h entre les deux premières injections","0,3 à 0,7 fois la valeur témoin ; premier dosage à J3","2 à 3 fois la valeur témoin ; premier dosage avant la première injection","Pas de surveillance du TCA, l'anti-Xa est seul utilisable"],
+    a:0, ex:"TCA cible 1,5-2,5 × témoin (ou anti-Xa 0,3-0,7 UI/mL, à privilégier), premier dosage 4-6 h entre les 2 premières injections puis quotidien. Piège : INR 2-3 concerne les AVK, pas l'HNF." },
+  { q:"Pourquoi le traitement par AVK nécessite-t-il un chevauchement avec une héparine en début de traitement ?",
+    opts:["Parce que les AVK sont contre-indiqués par voie veineuse la première semaine","Parce que leur effet n'apparaît qu'en 36 à 72 h, le temps que les facteurs circulants (demi-vie du facteur II jusqu'à 120 h) disparaissent","Parce que l'héparine potentialise l'effet des AVK sur la vitamine K","Parce que les AVK n'agissent qu'après saturation des protéines plasmatiques à 97 %"],
+    a:1, ex:"L'AVK bloque la synthèse HÉPATIQUE, mais les facteurs déjà en circulation restent actifs : effet biologique significatif en 36-72 h, clinique au 3e jour → relais héparinique indispensable. L'INR se dose à J3, l'héparine s'arrête après 2 INR successifs dans la cible." },
+  { q:"Patient sous PREVISCAN® : INR à 7, aucun saignement. Quelle conduite le cours décrit-il ?",
+    opts:["PPSB seul en urgence, sans vitamine K","Vitamine K seule, car il n'y a pas de saignement","Vitamine K + PPSB systématiquement à dose fixe","Arrêt simple de l'AVK sans antidote, contrôle à 48 h"],
+    a:1, ex:"Surdosage sans saignement = vitamine K seule. Hémorragie grave = PPSB dosé selon l'INR + vitamine K pour une correction durable. Piège : donner le PPSB « systématiquement » dès que l'INR monte est faux, il est réservé à l'hémorragie grave." },
+  { q:"Quelle association inhibiteur enzymatique (↑ concentration des AVK) est citée dans le cours ?",
+    opts:["Rifampicine, amoxicilline, paracétamol","Amiodarone, fluconazole, fluoxétine","Ibuprofène, spironolactone, ésoméprazole","Miconazole oral gel seul"],
+    a:1, ex:"Inhibiteurs (↑ AVK) : amiodarone, fluconazole, fluoxétine. Inducteur (↓ AVK) : rifampicine. Piège : rifampicine est bien une interaction AVK mais elle DIMINUE la concentration — l'inverser coûte la question." },
+  { q:"Quelle proposition sur les anticoagulants oraux directs (AOD) est EXACTE selon le cours ?",
+    opts:["Ils nécessitent un dosage de l'INR deux fois par semaine","Leur surveillance repose sur le TP, dosé à J3","Les tests d'hémostase de routine (TP, TCA, INR) ne permettent pas d'évaluer leur activité","Ils sont indiqués dans la fibrillation atriale valvulaire ET non valvulaire"],
+    a:2, ex:"L'effet des AOD est dose-dépendant et les tests standards sont inadaptés : pas de surveillance biologique systématique ; en cas d'hémorragie, dosages spécifiques (Hemoclot pour le dabigatran, anti-Xa pour les anti-Xa). Piège : la FA VALVULAIRE n'est PAS une indication des AOD." },
+  { q:"Un patient sous XARELTO® présente une hémorragie grave. Quel antidote spécifique le cours mentionne-t-il ?",
+    opts:["L'idarucizumab","L'andexanet alfa (AMM conditionnelle, usage hospitalier)","Le protamine sulfate","L'acide tranexamique seul"],
+    a:1, ex:"Rivaroxaban = anti-Xa → andexanet alfa (AMM conditionnelle, usage hospitalier). Pièges : l'idarucizumab neutralise le DABIGATRAN (anti-IIa) ; l'acide tranexamique (EXACYL®) est l'antidote des thrombolytiques ; le PPSB peut être envisagé en complément." },
+  { q:"Avant une chirurgie programmée, quel délai d'arrêt minimal le cours exige-t-il pour les thiénopyridines et le ticagrelor vs l'aspirine ?",
+    opts:["Thiénopyridines/ticagrelor ≥ 7 jours ; aspirine ≥ 4 jours","Tous ≥ 4 jours","Thiénopyridines/ticagrelor ≥ 4 jours ; aspirine ≥ 7 jours","Thiénopyridines ≥ 15 jours ; aspirine ≥ 7 jours"],
+    a:0, ex:"Délais du cours : thiénopyridines & ticagrelor ≥ 7 jours, aspirine ≥ 4 jours. Retenir l'ordre : les bloquants du récepteur P2Y12 irréversibles durent plus longtemps que l'aspirine à faible dose." },
+  { q:"Question transversale : trois affirmations, laquelle est correcte ?",
+    opts:["La streptokinase (STREPTASE®) est encore utilisée pour sa faible immunogénicité","Les facteurs de coagulation d'origine humaine exigent une traçabilité ++ car ce sont des médicaments dérivés du sang","L'injection intramusculaire d'héparine est la voie recommandée pour les doses curatives","La surveillance biologique des thrombolytiques repose sur la numération plaquettaire seule"],
+    a:1, ex:"Origine humaine = médicaments dérivés du sang (MDS) → traçabilité ++. Les pièges : STREPTASE® est SUPPRIMÉE (et la streptokinase était hypersensibilité ++) ; l'IM d'héparine est FORMELLEMENT PROSCRITE (hématomes profonds) ; la surveillance des thrombolytiques = fibrinogène + TCA." }
+];
+var cur=0, score=0, answered=false, catScores={};
+function esc(s){ return s.replace(/</g,"&lt;"); }
+function render(){
+  answered=false;
+  if(cur>=QUESTIONS.length){ finish(); return; }
+  const Q=QUESTIONS[cur];
+  document.getElementById('quiz').innerHTML='<div class="card"><div class="meta"><span class="qnum">Q'+(cur+1)+'/'+QUESTIONS.length+'</span><span>Score: '+score+'</span></div><h2 class="q">'+esc(Q.q)+'</h2>'+Q.opts.map((o,i)=>'<button class="opt" id="opt'+i+'" onclick="pick('+i+')">'+esc(o)+'</button>').join('')+'<div class="expl" id="expl"></div><div style="margin-top:14px;text-align:right;"><button class="btn hidden" id="next" onclick="next()">Suivante →</button></div></div>';
+}
+function pick(i){
+  if(answered) return; answered=true;
+  const Q=QUESTIONS[cur];
+  for(let k=0;k<Q.opts.length;k++){ const b=document.getElementById('opt'+k); b.disabled=true; if(k===Q.a) b.classList.add('correct'); }
+  if(i!==Q.a){ document.getElementById('opt'+i).classList.add('wrong'); } else { score++; catScores[cur]=true; }
+  const ex=document.getElementById('expl');
+  ex.textContent=(i===Q.a?"✅ Correct — ":"❌ Non — ")+Q.ex;
+  ex.classList.add('show');
+  document.getElementById('next').classList.remove('hidden');
+}
+function next(){ cur++; render(); }
+function finish(){
+  document.getElementById('quiz').classList.add('hidden');
+  const r=document.getElementById('result'); r.classList.remove('hidden');
+  document.getElementById('score').textContent=score+'/'+QUESTIONS.length;
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let lbl,adv;
+  if(pct>=90){ lbl="Niveau partiel validé — excellent."; adv="Tu maîtrises les zones à pièges (TIH, antidotes, chevauchement). Revérifie une dernière fois les couples DCI/spécialité le soir de l'examen, ce sont les points faciles à ne pas perdre."; }
+  else if(pct>=70){ lbl="Solide — quelques pièges à revoir."; adv="Revois surtout : le calendrier (J5-J14 de la TIH, J3 du premier INR, délais chirurgie 7 j / 4 j) et la répartition antidote-molécule (vitamine K/PPSB, idarucizumab/andexanet, EXACYL®). Puis refais le quiz."; }
+  else if(pct>=50){ lbl="Fragmentaire — fiche à relire avant de retenter."; adv="Relis la §3 (héparines/TIH) et la §4 (AVK vs AOD) de la fiche : la logique « artère=antiagrégant / veine=anticoagulant » et le tableau des antidotes couvrent l'essentiel des questions de partiel."; }
+  else { lbl="Risque d'échec — reprends le cours pas à pas."; adv="Reprends la fiche depuis la §1 : comprends d'abord l'histoire de l'hémostase (3 actes, 3 familles de saboteurs). Tant que la cascade II→IIa→fibrine et le rôle de l'antithrombine ne sont pas clairs, le par-cœur ne tiendra pas."; }
+  document.getElementById('scorelbl').textContent=lbl;
+  document.getElementById('advice').innerHTML="<strong>Conseil :</strong> "+adv;
+  document.getElementById('bars').innerHTML=QUESTIONS.map((Q,i)=>'<div class="bar-row"><div class="bar-label">Q'+(i+1)+'</div><div class="bar-track"><div class="bar-fill" style="width:'+(catScores[i]?100:0)+'%"></div></div><span>'+(catScores[i]?'✔':'✘')+'</span></div>').join('');
+}
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Obstruction veineuse (TVP & EP) — IFSI</title>
+<style>
+  :root { --purple:#6d4aff; --purple-dark:#5233cc; --green:#2e9e5b; --red:#d64545; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:24px 16px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  header { text-align:center; margin-bottom:24px; }
+  header h1 { color:var(--purple); font-size:1.6rem; }
+  header p { color:var(--muted); margin-top:6px; font-size:.95rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:24px; margin-bottom:16px; }
+  .meta { display:flex; justify-content:space-between; color:var(--muted); font-size:.9rem; margin-bottom:14px; }
+  .qnum { background:var(--purple); color:#fff; border-radius:999px; padding:2px 12px; font-weight:700; font-size:.85rem; }
+  h2.q { font-size:1.1rem; line-height:1.45; margin-bottom:18px; }
+  .opt { display:block; width:100%; text-align:left; background:#f3f1ff; border:2px solid transparent; border-radius:12px; padding:13px 16px; margin-bottom:10px; cursor:pointer; font-size:.98rem; color:var(--text); transition:all .15s ease; }
+  .opt:hover:not(:disabled) { border-color:var(--purple); }
+  .opt:disabled { cursor:default; opacity:.85; }
+  .opt.correct { background:#e5f6ec; border-color:var(--green); font-weight:700; }
+  .opt.wrong { background:#fdeaeb; border-color:var(--red); }
+  .expl { display:none; background:#fffbe8; border-left:4px solid #e5b800; padding:12px 14px; border-radius:8px; font-size:.92rem; margin-top:6px; line-height:1.5; }
+  .expl.show { display:block; }
+  .btn { background:var(--purple); color:#fff; border:none; border-radius:12px; padding:12px 22px; font-size:1rem; font-weight:700; cursor:pointer; }
+  .btn:hover { background:var(--purple-dark); }
+  .btn.ghost { background:transparent; color:var(--purple); border:2px solid var(--purple); }
+  .hidden { display:none; }
+  #result .big { font-size:2.4rem; font-weight:800; color:var(--purple); text-align:center; }
+  #result .lbl { text-align:center; color:var(--muted); margin-bottom:16px; }
+  .bars { margin:14px 0; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.9rem; }
+  .bar-label { width:130px; color:var(--muted); }
+  .bar-track { flex:1; background:#eee9ff; border-radius:8px; height:14px; overflow:hidden; }
+  .bar-fill { height:100%; background:var(--purple); border-radius:8px; }
+  .advice { background:#eef6ff; border-left:4px solid #3d84ff; padding:12px 14px; border-radius:8px; font-size:.92rem; line-height:1.5; }
+</style>
+<script>
+(function(){
+  var QZ = "processus-pathologique-de-lobstruction-veineuse";
+  function save(score, total){
+    try {
+      var p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}');
+      var prev = p[QZ] || {};
+      p[QZ] = {best: Math.max(prev.best||0, score), last: score, total: total,
+               attempts: (prev.attempts||0)+1, done: score/total >= 0.5};
+      localStorage.setItem('ifsi_progress', JSON.stringify(p));
+    } catch(e){}
+  }
+  window.addEventListener('load', function(){
+    var _orig = window.finish;
+    if (typeof _orig !== 'function') return;
+    window.finish = function(){
+      _orig.apply(this, arguments);
+      try { save(window.score||0, (window.QUESTIONS&&window.QUESTIONS.length)||12); } catch(e){}
+    };
+  });
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🩸 Quiz Obstruction veineuse (TVP &amp; EP)</h1>
+    <p>Pr Marc Ruivard — niveau partiel IFSI · 12 questions · pièges classiques inclus</p>
+  </header>
+  <div id="quiz"></div>
+  <div id="result" class="card hidden">
+    <div class="big" id="score">–</div>
+    <div class="lbl" id="scorelbl"></div>
+    <div class="bars" id="bars"></div>
+    <div class="advice" id="advice"></div>
+    <div style="text-align:center; margin-top:16px;">
+      <button class="btn ghost" onclick="location.reload()">↻ Recommencer</button>
+    </div>
+  </div>
+</div>
+<script>
+var QUESTIONS = [
+  { q:"Un patient présente une thrombose veineuse SUPERFICIELLE (TVS) du mollet. Quelle affirmation du cours est exacte ?",
+    opts:["Elle expose au même risque d'EP qu'une TVP","Elle n'expose à aucun risque d'EP, sauf si elle atteint la crosse de la saphène","Elle impose une anticoagulation par HBPM pendant 3 mois","Elle survient le plus souvent sur une veine profonde"],
+    a:1, ex:"La TVS survient souvent sur une veine variqueuse (cordon induré douloureux inflammatoire) et ne donne pas d'EP — SAUF si elle atteint la crosse de la saphène. Traitement : fondaparinux 2,5 mg × 30 à 45 jours (pas des HBPM 3 mois)." },
+  { q:"Chez un patient de 68 ans, un dosage de D-dimères à 480 µg/L est revenu. Quelle est la norme à utiliser d'après le cours ?",
+    opts:["< 500 µg/L pour tous","Âge × 10 µg/L, soit ici < 680 µg/L","Âge × 5 µg/L, soit ici < 340 µg/L","Il n'y a pas de norme : seuls les D-dimères négatifs ont une valeur"],
+    a:1, ex:"Norme < 500 µg/l OU âge × 10 si > 50 ans. Piège : ici 480 est 'sous 500' mais la vraie borne chez ce patient de 68 ans est 680. Dans tous les cas, les D-dimères n'ont de valeur que NÉGATIFS (VPN 95 % TVP, 98 % EP) et s'utilisent si probabilité faible." },
+  { q:"Une patiente sous énoxaparine (LOVÉNOX®) pour TVP doit recevoir ses injections :",
+    opts:["1 fois par jour, comme toutes les HBPM","2 fois par jour","1 fois tous les 2 jours","En intraveineux lent"],
+    a:1, ex:"C'est LE piège du cours : Fraxodi ×1 ou Innohep ×1, mais Lovénox ×2. Toutes les HBPM se font par voie SOUS-CUTANÉE." },
+  { q:"Patient de 82 ans, EP confirmée : cancer traité, TA systolique 95 mmHg, SaO2 88 %, FC 115/min. Score PESI simplifié : que conclure ?",
+    opts:["0 critère, mortalité ~1 %","2 critères, mortalité ~9 %","4 critères, mortalité ~9 %","La mortalité ne peut pas être estimée sans angio-TDM"],
+    a:2, ex:"PESI simplifié : cancer ✔, âge > 80 ✔, TAS < 100 ✔, SaO2 < 90 % ✔, FC > 110 ✔ = 5 critères en réalité — mais dès ≥ 1 critère, la mortalité est de 9 %. Avec ≥ 1 critère (ici 5), la réponse est donc ≥ 9 %. Attention à ne compter que les critères présents sans inventer de palier intermédiaire : le cours ne donne que 0 critère = 1 % et ≥ 1 critère = 9 %." },
+  { q:"Quel examen affirme le diagnostic d'une TVP avec certitude ?",
+    opts:["Les D-dimères","L'écho-Doppler veineux","La phlébographie au produit de contraste, systématique","Le score de Wells s'il est ≥ 2"],
+    a:1, ex:"Écho-Doppler veineux ++++ = diagnostic de certitude. Les D-dimères n'ont de valeur que négatifs, le score de Wells ne fait qu'estimer une probabilité." },
+  { q:"Une EP sans signe de gravité se traite :",
+    opts:["Uniquement par thrombolyse en réanimation","Comme une TVP","Par un traitement distinct, plus léger","Surveillance simple sans anticoagulant pendant 48 h"],
+    a:1, ex:"Phrase-clé du cours : 'EP sans signe de gravité = traitement de la TVP' : HBPM SC, fondaparinux, ou AOD per os d'emblée (rivaroxaban 15 mg×2 × 3 sem ou apixaban 10 mg×2 × 7 j)." },
+  { q:"Patiente de 78 ans, 48 kg, clairance de la créatinine à 25 ml/min, TVP proximale confirmée. Quel traitement de phase aiguë ?",
+    opts:["ARIXTRA® 7,5 mg/jour","ARIXTRA® 5 mg/jour","Héparine non fractionnée (Calciparine®) avec surveillance plaquettaire","Rivaroxaban 15 mg×2"],
+    a:2, ex:"Double piège : si clairance < 30 ml/min → HNF (Calciparine® ou PSE) avec plaquettes J0, J5 puis 2×/sem × 4 sem et adaptation TCA/héparinémie. Et même sans ce problème rénal, Arixtra chez < 50 kg serait 5 mg ; ici c'est la clairance qui tranche." },
+  { q:"Un interne veut débuter un AVK (fluindione, PRÉVISCAN®) chez un patient déjà sous HBPM depuis 24 h pour TVP. Le cours dit :",
+    opts:["Attitude correcte : le Préviscan® est l'AVK de première intention","Incorrect : depuis la HAS 2018 on ne débute QUE la warfarine (COUMADINE®)","Incorrect : l'AVK doit être débuté à J5 exactement","Incorrect : jamais de chevauchement HBPM-AVK"],
+    a:1, ex:"AVK : début à J1 mais avec ≥ 5 jours de chevauchement avec le traitement initial. HAS 2018 : débuter uniquement la WARFARINE (Coumadine® 2 et 5 mg). Le Préviscan® (fluindione, citée 'Pindione' dans le cours) ne doit pas être débuté mais peut être poursuivi si traitement ancien. Cible INR 2 à 3." },
+  { q:"Quelle est la durée minimale du traitement anticoagulant d'une TVP ?",
+    opts:["21 jours","6 semaines","3 mois","1 an systématiquement"],
+    a:2, ex:"Jamais moins de 3 mois ; 6 mois ou au long cours si risque de récidive. Le '21 jours' est le piège du rivaroxaban 15 mg×2 (phase d'attaque), pas la durée totale." },
+  { q:"Quelle affirmation sur les facteurs de risque de MTEV est EXACTE selon le cours ?",
+    opts:["La contraception progestative pure augmente le risque d'EP","Un antécédent familial au 1er degré de MTEV contre-indique la pilule œstro-progestative","Le voyage long-courrier devient un FDR au-delà de 3000 km","L'obésité multiplie le risque par 5 dès que l'IMC dépasse 25"],
+    a:1, ex:"Pièges inversés : PAS de risque avec les progestatifs purs (per os ou sur DIU) ; voyages > 5000 km ; obésité ×5 si IMC > 30. Vrai : antécédent familial au 1er degré = CI à la pilule œstro-progestative (facteur V Leiden, mutation F.II G20210A, déficits en antithrombine/protéine C/protéine S)." },
+  { q:"Trois mois après l'arrêt de son anticoagulant pour TVP, un patient consulte pour œdème persistant du mollet, douleur et dermite ocre. De quoi s'agit-il ?",
+    opts:["Une récidive de TVP, la complication la plus fréquente","Un syndrome post-thrombotique (~25 % des patients)","Une insuffisance veineuse congénitale","Un effet indésirable de l'HBPM"],
+    a:1, ex:"Syndrome post-thrombotique (post-phlébitique) ++++ : ~25 % des patients — œdème persistant, douleur, dermite ocre, ulcère veineux. La récidive (10 % dans l'année) prend le plus souvent la forme d'une TVP (20 % sous forme d'EP), mais le tableau décrit est le SPT." },
+  { q:"Aux urgences, patiente de 74 ans : dyspnée, syncope initiale, TAS 82 mmHg, SaO2 86 %. Quelle conduite ?",
+    opts:["D-dimères en urgence avant tout","Retour à domicile avec HBPM après angio-TDM","Suspicion d'EP GRAVE : transfert en soins intensifs/réanimation","Dosage de la troponine pour écarter un SCA, rien d'autre"],
+    a:2, ex:"Signes de gravité : intolérance hémodynamique/hypotension +++, syncope initiale, cyanose/hypoxie majeure. L'EP grave = soins intensifs (risque vital majeur à court terme). Les D-dimères n'ont aucune place ici, et la troponine/NT-proBNP élevés sont un marqueur de GRAVITÉ de l'EP, pas un test pour écarter l'EP." }
+];
+var cur=0, score=0, answered=false, catScores={};
+function esc(s){ return s.replace(/</g,"&lt;"); }
+function render(){
+  answered=false;
+  if(cur>=QUESTIONS.length){ finish(); return; }
+  const Q=QUESTIONS[cur];
+  document.getElementById('quiz').innerHTML='<div class="card"><div class="meta"><span class="qnum">Q'+(cur+1)+'/'+QUESTIONS.length+'</span><span>Score: '+score+'</span></div><h2 class="q">'+esc(Q.q)+'</h2>'+Q.opts.map((o,i)=>'<button class="opt" id="opt'+i+'" onclick="pick('+i+')">'+esc(o)+'</button>').join('')+'<div class="expl" id="expl"></div><div style="margin-top:14px;text-align:right;"><button class="btn hidden" id="next" onclick="next()">Suivante →</button></div></div>';
+}
+function pick(i){
+  if(answered) return; answered=true;
+  const Q=QUESTIONS[cur];
+  for(let k=0;k<Q.opts.length;k++){ const b=document.getElementById('opt'+k); b.disabled=true; if(k===Q.a) b.classList.add('correct'); }
+  if(i!==Q.a){ document.getElementById('opt'+i).classList.add('wrong'); } else { score++; catScores[cur]=true; }
+  const ex=document.getElementById('expl');
+  ex.textContent=(i===Q.a?"✅ Correct — ":"❌ Non — ")+Q.ex;
+  ex.classList.add('show');
+  document.getElementById('next').classList.remove('hidden');
+}
+function next(){ cur++; render(); }
+function finish(){
+  document.getElementById('quiz').classList.add('hidden');
+  const r=document.getElementById('result'); r.classList.remove('hidden');
+  document.getElementById('score').textContent=score+'/'+QUESTIONS.length;
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let lbl,adv;
+  if(pct>=90){ lbl="Niveau partiel validé — excellent."; adv="Tu maîtrises les pièges (Lovénox×2, PESI, clairance < 30 ml/min). Vérifie une dernière fois les couples DCI/spécialité et les chiffres (2/1000, 1/1000, 25 %, 10 %) la veille de l'examen."; }
+  else if(pct>=70){ lbl="Solide — quelques pièges à revoir."; adv="Revois les questions ratées : ce sont presque toujours des inversions (dose selon poids, HAS 2018 warfarine/Préviscan, VPN 95 vs 98 %). Relis §4 de la fiche puis retente."; }
+  else if(pct>=50){ lbl="Fragmentaire — fiche à relire avant de retenter."; adv="Relis la fiche §3 (stratégie diagnostique) et §4 (traitement) en entier. Apprends les chiffres du §2 : ils tombent quasi à chaque question."; }
+  else { lbl="Risque d'échec — reprends le cours pas à pas."; adv="Reprends la fiche depuis l'histoire (§1) : comprendre que TVP et EP sont UNE maladie (MTEV) tient tout le raisonnement. Ensuite apprends le §5 point par point avant de refaire le quiz."; }
+  document.getElementById('scorelbl').textContent=lbl;
+  document.getElementById('advice').innerHTML="<strong>Conseil :</strong> "+adv;
+  document.getElementById('bars').innerHTML=QUESTIONS.map((Q,i)=>'<div class="bar-row"><div class="bar-label">Q'+(i+1)+'</div><div class="bar-track"><div class="bar-fill" style="width:'+(catScores[i]?100:0)+'%"></div></div><span>'+(catScores[i]?'✔':'✘')+'</span></div>').join('');
+}
+render();
+</script>
+</body>
+</html>

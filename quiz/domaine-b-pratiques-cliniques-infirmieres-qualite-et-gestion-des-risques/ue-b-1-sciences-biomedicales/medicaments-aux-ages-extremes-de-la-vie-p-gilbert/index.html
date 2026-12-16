@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Médicaments aux âges extrêmes de la vie — IFSI</title>
+<style>
+  :root { --purple:#6d4aff; --purple-dark:#5233cc; --green:#2e9e5b; --red:#d64545; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:24px 16px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  header { text-align:center; margin-bottom:24px; }
+  header h1 { color:var(--purple); font-size:1.6rem; }
+  header p { color:var(--muted); margin-top:6px; font-size:.95rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:24px; margin-bottom:16px; }
+  .meta { display:flex; justify-content:space-between; color:var(--muted); font-size:.9rem; margin-bottom:14px; }
+  .qnum { background:var(--purple); color:#fff; border-radius:999px; padding:2px 12px; font-weight:700; font-size:.85rem; }
+  h2.q { font-size:1.05rem; line-height:1.45; margin-bottom:18px; }
+  .opt { display:block; width:100%; text-align:left; background:#f3f1ff; border:2px solid transparent; border-radius:12px; padding:13px 16px; margin-bottom:10px; cursor:pointer; font-size:.98rem; color:var(--text); transition:all .15s ease; }
+  .opt:hover:not(:disabled) { border-color:var(--purple); }
+  .opt:disabled { cursor:default; opacity:.85; }
+  .opt.correct { background:#e5f6ec; border-color:var(--green); font-weight:700; }
+  .opt.wrong { background:#fdeaeb; border-color:var(--red); }
+  .expl { display:none; background:#fffbe8; border-left:4px solid #e5b800; padding:12px 14px; border-radius:8px; font-size:.92rem; margin-top:6px; line-height:1.5; }
+  .expl.show { display:block; }
+  .btn { background:var(--purple); color:#fff; border:none; border-radius:12px; padding:12px 22px; font-size:1rem; font-weight:700; cursor:pointer; }
+  .btn:hover { background:var(--purple-dark); }
+  .btn.ghost { background:transparent; color:var(--purple); border:2px solid var(--purple); }
+  .hidden { display:none; }
+  #result .big { font-size:2.4rem; font-weight:800; color:var(--purple); text-align:center; }
+  #result .lbl { text-align:center; color:var(--muted); margin-bottom:16px; }
+  .bars { margin:14px 0; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.9rem; }
+  .bar-label { width:130px; color:var(--muted); }
+  .bar-track { flex:1; background:#eee9ff; border-radius:8px; height:14px; overflow:hidden; }
+  .bar-fill { height:100%; background:var(--purple); border-radius:8px; }
+  .advice { background:#eef6ff; border-left:4px solid #3d84ff; padding:12px 14px; border-radius:8px; font-size:.92rem; line-height:1.5; }
+</style>
+<script>
+(function(){
+  var QZ = "medicaments-aux-ages-extremes-de-la-vie-p-gilbert";
+  function save(score, total){
+    try {
+      var p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}');
+      var prev = p[QZ] || {};
+      p[QZ] = {best: Math.max(prev.best||0, score), last: score, total: total,
+               attempts: (prev.attempts||0)+1, done: score/total >= 0.5};
+      localStorage.setItem('ifsi_progress', JSON.stringify(p));
+    } catch(e){}
+  }
+  window.addEventListener('load', function(){
+    var _orig = window.finish;
+    if (typeof _orig !== 'function') return;
+    window.finish = function(){
+      _orig.apply(this, arguments);
+      try { save(window.score||0, (window.QUESTIONS&&window.QUESTIONS.length)||12); } catch(e){}
+    };
+  });
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>💊 Quiz Médicaments aux âges extrêmes de la vie</h1>
+    <p>Pédiatrie &amp; gériatrie — niveau partiel IFSI · 12 questions · pièges classiques inclus</p>
+  </header>
+  <div id="quiz"></div>
+  <div id="result" class="card hidden">
+    <div class="big" id="score">–</div>
+    <div class="lbl" id="scorelbl"></div>
+    <div class="bars" id="bars"></div>
+    <div class="advice" id="advice"></div>
+    <div style="text-align:center; margin-top:16px;">
+      <button class="btn ghost" onclick="location.reload()">↻ Recommencer</button>
+    </div>
+  </div>
+</div>
+<script>
+var QUESTIONS = [
+  { q:"Selon le cours, un « sujet âgé » est défini à partir de…",
+    opts:["65 ans, sans condition","70 ans, ou 60 ans si polypathologique","75 ans, ou 65 ans si polypathologique","80 ans, quel que soit le terrain"],
+    a:2, ex:"Sujet âgé = à partir de 75 ANS, ou 65 ans SI POLYPATHOLOGIQUE. Et le nourrisson va de 1 mois à 2 ans, l'enfant de 2 à 12 ans, l'adolescent de 12 à 15 ans, l'adulte dès 18 ans. Ces bornes tombent souvent en QCM." },
+  { q:"Pourquoi les médicaments administrés au nouveau-né exposent-ils à un surdosage ?",
+    opts:["Parce que la fraction LIBRE des médicaments est augmentée (liaison aux protéines réduite) et que la filtration glomérulaire diminuée allonge la demi-vie","Parce que les nouveau-nés éliminent plus vite que l'adulte et nécessitent des doses répétées","Parce que leur vidange gastrique est accélérée","Parce que leur barrière hémato-encéphalique bloque la redistribution"],
+    a:0, ex:"Nouveau-né : foie immature (↓ réactions de phase I oxydation et de phase II conjugaison), transporteurs rénaux et filtration glomérulaire déficients → demi-vie d'élimination ↑, ET liaison protéique réduite → fraction libre ↑. Logique : moins de protéines porteuses = plus de médicament ACTIF ; moins d'élimination = il reste plus longtemps. Attention au piège inverse : après 6 mois, l'enfant élimine rapporté au poids PLUS efficacement que l'adulte." },
+  { q:"Chez l'enfant de plus de 6 mois, que dit le cours de l'élimination médicamenteuse ?",
+    opts:["Elle reste inférieure à celle de l'adulte jusqu'à la puberté","Les processus d'élimination rapportés au poids sont plus efficaces que ceux de l'adulte","Elle est identique à celle du nouveau-né","Elle ne dépend que de la maturation hépatique"],
+    a:1, ex:"Subtilité du cours : après 6 mois, l'élimination rapportée au poids est PLUS efficace que chez l'adulte (maturation rénale rapide : environ 2 mois pour les transports, vidange gastrique aux valeurs adultes vers 8 mois). Conséquence pratique : c'est le SOUS-dosage qui devient le risque si on administre « comme un petit adulte ». L'inversion nouveau-né/enfant est LE piège de ce chapitre." },
+  { q:"Seringue graduée fournie avec une forme buvable pédiatrique : quelle précaution souligne le cours ?",
+    opts:["Les seringues graduées sont universelles et interchangeables entre spécialités","L'unité affichée varie selon la spécialité (kg de poids corporel, mg ou ml) : l'instrument de mesure n'est PAS interchangeable d'une spécialité à l'autre","Toutes les seringues orales sont graduées uniquement en ml","La seringue graduée ne sert qu'aux nouveau-nés prématurés"],
+    a:1, ex:"Point de vigilance du cours : certaines seringues sont graduées en kg de POIDS CORPOREL, d'autres en mg ou en ml — PAS interchangeables d'une spécialité à l'autre. Utiliser la seringue d'une autre boîte peut conduire à une erreur de dose massive. Règle : toujours l'instrument fourni AVEC la spécialité." },
+  { q:"Un enfant de 3 ans doit prendre un comprimé. Quelle attitude est conforme au cours ?",
+    opts:["Lui faire avaler le comprimé entier : c'est l'âge où il apprend","Rechercher une alternative (risque de fausse route avant 6 ans) : forme buvable, fraction de comprimé si écrasable, préparation magistrale/hospitalière","Écraser systématiquement le comprimé dans la compote","Ouvrir le sachet et saupoudrer sur la nourriture"],
+    a:1, ex:"Avant 6 ANS : risque de FAUSSE ROUTE → on cherche une alternative. Mais attention, l'écrasement n'est pas « systématique » : il faut vérifier que le comprimé est écrasable (gélules : ouverture possible ?), sinon préparation magistrale ou hospitalière. Si dissolution dans un aliment : S'ASSURER DE LA PRISE COMPLÈTE. Et rappel du cours : les injectables ne sont pas tous buvables (solvants, conservateurs, pH extrêmes → lésions des muqueuses)." },
+  { q:"La voie rectale en pédiatrie est réservée aux médicaments…",
+    opts:["à marge thérapeutique large, car la muqueuse rectale est très perméable chez le plus jeune (risque de surdosage)","à marge thérapeutique étroite, car l'absorption y est très faible","ayant un goût mauvais, quelle que soit leur marge thérapeutique","inscrits sur la liste des médicaments potentiellement inappropriés"],
+    a:0, ex:"Voie rectale : facile, évite les sucs gastriques, MAIS variation d'absorption importante — la muqueuse rectale est particulièrement PERMÉABLE chez les plus jeunes (risque de SURDOSAGE) et elle est sensible/irritable. D'où : à réserver aux produits à MARGE THÉRAPEUTIQUE LARGE. Le lien avec la liste de Laroche est un leurre (elle concerne la gériatrie)." },
+  { q:"Le médicament pédiatrique « idéal » du cours comporte, pour la forme ORALE :",
+    opts:["Un comprimé sécable de forte dose, à fractionner selon le poids","Une forme buvable pour les enfants de moins de 5 ans, efficace, bien tolérée, au goût et à l'aspect acceptables","Une gélule à ouvrir et diluer dans 10 mL d'eau","Un injectable administré par voie orale après dilution 1:1"],
+    a:1, ex:"Forme orale idéale : efficace, bien tolérée, goût acceptable, bonne odeur, aspect agréable — et forme BUVABLE pour les moins de 5 ANS. À l'injectable : éviter les dilutions et les prélèvements de faible volume. Priorité aux médicaments avec AMM pédiatrique (formes et dosages adaptés). Le dilué 1:1 existe (administration par sonde) mais ce n'est pas l'idéal oral ; les injectables par voie orale exigent des études préalables — jamais un réflexe." },
+  { q:"Personne âgée : laquelle de ces évolutions pharmacocinétiques est FAUSSE ?",
+    opts:["Augmentation de la masse graisseuse","Diminution de l'albuminémie et des protéines plasmatiques","Diminution de la fonction rénale allongeant la demi-vie","Augmentation de la fonction hépatique compensant le rein"],
+    a:3, ex:"Toutes les fonctions DIMINUENT chez le sujet âgé : absorption ralentie (acidité, motilité, sécrétion gastrique ↓), masse grasse ↑, albuminémie ↓, fonction hépatique ↓, fonction rénale ↓ → demi-vie ↑. Il n'existe aucune « compensation hépatique ». La pharmacodynamie se fragilise aussi : BHE plus perméable (sensibilité aux psychotropes), hypotension orthostatique (barorécepteurs ↓ densité/sensibilité), fragilité osseuse + chutes." },
+  { q:"Progrès de l'hospitalisation pour effet indésirable médicamenteux selon l'âge : quelle série est exacte ?",
+    opts:["< 65 ans : 5 % · 65-80 ans : 10 % · > 80 ans : 24 %","< 65 ans : 10 % · 65-80 ans : 24 % · > 80 ans : 5 %","5 % à tous les âges : seul le nombre de médicaments compte","< 65 ans : 24 % · 65-80 ans : 10 % · > 80 ans : 5 %"],
+    a:0, ex:"Fréquence des hospitalisations liées à un EI : 5 % avant 65 ans, 10 % entre 65 et 80 ans, 24 % au-delà de 80 ans. Complément : 67 % des > 65 ans ont consommé ≥ 1 médicament dans le mois ; en moyenne 3,3 médicaments/jour (65-74 ans) et 4,6 (> 85 ans). La croissance exponentielle (×5) avec l'âge est LE message." },
+  { q:"Cas clinique du cours : patient de 87 ans sous Haldol® gouttes (2 mg/mL, soit 0,1 mg/goutte ; 5 gouttes midi et soir). Reçu en comprimés à 5 mg matin et soir pendant 4 jours. Quel est le facteur multiplicateur de l'erreur ?",
+    opts:["× 2 : la dose a simplement été doublée","× 10 : 40 mg reçus au lieu de 4 mg prescrits, la forme galénique n'ayant pas été précisée sur l'ordonnance","× 100 : confusion gouttes/microgrammes","Aucune erreur : 5 mg en comprimé équivaut à 5 gouttes"],
+    a:1, ex:"Calcul du cas : 5 gouttes = 0,5 mg × 2 prises = 1 mg/j prescrit ; reçu 5 mg × 2 = 10 mg/j pendant 4 jours = 40 mg au total au lieu de 4 mg → × 10. Cause racine : la FORME GALÉNIQUE (gouttes vs comprimé) n'était pas précisée sur l'ordonnance manuelle. Morale : toujours vérifier forme + unité + dose, et ne pas hésiter à contacter le pharmacien." },
+  { q:"Chez ce patient de 87 ans (HBP, démence, dépression), la rétention aiguë d'urines et la constipation s'expliquent par…",
+    opts:["Une hypertrophie bénigne de la prostate isolée, sans composante médicamenteuse","Les effets ANTICHOLINERGIQUES cumulés de l'association halopéridol (Haldol®) + paroxétine (Déroxat®) sur un terrain avec HBP","Un effet adrénnergique bêta-2 du formotérol (Symbicort®)","La déshydratation liée au paracétamol à 1 g × 4/jour"],
+    a:1, ex:"Conclusion du cas : RAU + constipation par effets ANTICHOLINERGIQUES CUMULÉS de l'association Haldol® + Déroxat® chez un patient à risque (HBP), aggravés par l'erreur de posologie × 10 → hospitalisation d'origine IATROGÈNE. Constipation médicamenteuse : opioïdes et anticholinergiques (neuroleptiques, imipraminiques, autres antidépresseurs dont la paroxétine). Le formotérol est un bêta-2 AGONISTE (bronchodilatateur) — leurre homophonique ; le paracétamol n'est pas incriminé." },
+  { q:"Quelle liste française de médicaments potentiellement inappropriés chez le sujet âgé le cours cite-t-il, et avec quel contenu ?",
+    opts:["Critères de Laroche (2009) : 29 médicaments ou classes + 5 situations cliniques particulières (HBP, constipation chronique…)","Critères de Beers (2009) : liste française adaptée de 29 situations cliniques","Critères de Laroche (1995) : 5 médicaments + 29 situations cliniques","Liste HAS 2019 : 29 classes anticholinergiques seules"],
+    a:0, ex:"Historique du cours : 1re liste aux États-Unis = critères de BEERS ; introduction des interactions maladie/médicament et médicament/médicament (Canada) ; ADAPTATION FRANÇAISE par LAROCHE (2009) : 29 médicaments ou classes thérapeutiques potentiellement inappropriés et 5 situations cliniques particulières (HBP, constipation chronique…), avec proposition d'alternatives. L'attribution croisée Beers/Laroche est le piège classique." }
+];
+var cur=0, score=0, answered=false, catScores={};
+function esc(s){ return s.replace(/</g,"&lt;"); }
+function render(){
+  answered=false;
+  if(cur>=QUESTIONS.length){ finish(); return; }
+  const Q=QUESTIONS[cur];
+  document.getElementById('quiz').innerHTML='<div class="card"><div class="meta"><span class="qnum">Q'+(cur+1)+'/'+QUESTIONS.length+'</span><span>Score: '+score+'</span></div><h2 class="q">'+esc(Q.q)+'</h2>'+Q.opts.map((o,i)=>'<button class="opt" id="opt'+i+'" onclick="pick('+i+')">'+esc(o)+'</button>').join('')+'<div class="expl" id="expl"></div><div style="margin-top:14px;text-align:right;"><button class="btn hidden" id="next" onclick="next()">Suivante →</button></div></div>';
+}
+function pick(i){
+  if(answered) return; answered=true;
+  const Q=QUESTIONS[cur];
+  for(let k=0;k<Q.opts.length;k++){ const b=document.getElementById('opt'+k); b.disabled=true; if(k===Q.a) b.classList.add('correct'); }
+  if(i!==Q.a){ document.getElementById('opt'+i).classList.add('wrong'); } else { score++; catScores[cur]=true; }
+  const ex=document.getElementById('expl');
+  ex.textContent=(i===Q.a?"✅ Correct — ":"❌ Non — ")+Q.ex;
+  ex.classList.add('show');
+  document.getElementById('next').classList.remove('hidden');
+}
+function next(){ cur++; render(); }
+function finish(){
+  document.getElementById('quiz').classList.add('hidden');
+  const r=document.getElementById('result'); r.classList.remove('hidden');
+  document.getElementById('score').textContent=score+'/'+QUESTIONS.length;
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let lbl,adv;
+  if(pct>=90){ lbl="Niveau partiel validé — excellent."; adv="Tu maîtrises les inversions nouveau-né/enfant/sujet âgé et le cas clinique iatrogène. Revois juste les bornes d'âge (1 mois, 2 ans, 12 ans, 15 ans, 18 ans, 65/75 ans) la veille de l'examen : c'est du points facile."; }
+  else if(pct>=70){ lbl="Solide — quelques pièges à revoir."; adv="Revois les questions ratées, puis le §3 de la fiche (pédiatrie) : fraction libre, demi-vie, maturation 6 mois/8 mois/2 mois. Le réflexe iatrogénique et le cas clinique ×10 sont aussi des classiques à sécuriser."; }
+  else if(pct>=50){ lbl="Fragmentaire — fiche à relire avant de retenter."; adv="Relis d'abord le tableau PK pédiatrique (§3) et la section gériatrie (§4). Retiens la logique avant les chiffres : nouveau-né = tout est diminué donc effet prolongé ; enfant > 6 mois = élimine mieux que l'adulte ; sujet âgé = tout ralentit + polymédication."; }
+  else { lbl="Risque d'échec — reprends le cours pas à pas."; adv="Reprends la fiche depuis l'histoire (§1) : « bébé ≠ adulte réduit ≠ sujet âgé polypathologique ». Ensuite apprends les chiffres clés (5/10/24 %, 60 mg/kg/j paracétamol, Laroche 29+5). Refais le quiz ensuite."; }
+  document.getElementById('scorelbl').textContent=lbl;
+  document.getElementById('advice').innerHTML="<strong>Conseil :</strong> "+adv;
+  document.getElementById('bars').innerHTML=QUESTIONS.map((Q,i)=>'<div class="bar-row"><div class="bar-label">Q'+(i+1)+'</div><div class="bar-track"><div class="bar-fill" style="width:'+(catScores[i]?100:0)+'%"></div></div><span>'+(catScores[i]?'✔':'✘')+'</span></div>').join('');
+}
+render();
+</script>
+</body>
+</html>

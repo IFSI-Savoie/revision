@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche — Système tégumentaire</title>
+<style>
+  :root { --purple:#6d4aff; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; --accent:#e5b800; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); padding:24px 16px; }
+  .wrap { max-width:760px; margin:0 auto; }
+  header { text-align:center; margin-bottom:20px; }
+  header h1 { color:var(--purple); font-size:1.7rem; }
+  header p { color:var(--muted); margin-top:4px; font-size:.9rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:22px; margin-bottom:16px; }
+  h2 { color:var(--purple); font-size:1.15rem; margin-bottom:12px; }
+  p, li { line-height:1.6; font-size:.97rem; }
+  ul { padding-left:22px; margin:8px 0; }
+  .story { background:#f3f1ff; border-left:4px solid var(--purple); padding:12px 14px; border-radius:8px; line-height:1.6; }
+  table { border-collapse:collapse; width:100%; margin:8px 0; }
+  th, td { border:1px solid #e3e0f5; padding:8px 12px; text-align:left; font-size:.93rem; }
+  th { background:#f3f1ff; color:var(--purple); }
+  .tip { background:#fffbe8; border-left:4px solid var(--accent); padding:10px 14px; border-radius:8px; margin:10px 0; font-size:.93rem; }
+  .memo ol { padding-left:22px; }
+  .memo li { margin-bottom:7px; }
+  .memo b { color:var(--purple); }
+  footer { text-align:center; color:var(--muted); font-size:.8rem; margin-top:18px; }
+  @media print { body { background:#fff; padding:0; } .card { box-shadow:none; border:1px solid #ddd; page-break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🩹 Fiche de révision — Système tégumentaire</h1>
+    <p>Peau, plaies, cicatrisation, pansements et dermatoses · UE B.1 Sciences biomédicales · IFSI (Chambéry, promotion 2029)</p>
+  </header>
+
+  <div class="card">
+    <h2>1 · L'histoire : la peau qui se rompt et qui se répare</h2>
+    <div class="story">
+      La peau est <b>l'organe le plus étendu du corps humain</b> : elle protège des traumatismes, régule la température, maintient les équilibres hydrique et électrolytique, détecte les stimuli et participe à la synthèse de la vitamine D. Trois couches se relaient : <b>l'épiderme</b> (barrière de kératinocytes, mélanocytes, cellules de Langerhans), <b>le derme</b> (résistance, élasticité, terminaisons nerveuses, glandes, vaisseaux) et <b>l'hypoderme</b> (isolant et réserve énergétique).
+      <br><br>
+      Une <b>plaie</b> est une rupture de la continuité des tissus avec effraction de la barrière cutanée — épiderme, derme, voire hypoderme. La plaie naît d'une cause : <b>mécanique</b> (chirurgie, traumatisme, pression des escarres), <b>thermique</b> (brûlure, gelure), <b>vasculaire</b> (ulcères veineux et artériels), <b>neuropathique</b> (mal perforant plantaire du diabétique) ou <b>néoplasique</b> (plaie cancéreuse). Puis elle se répare en quatre phases successives et intriquées : <b>hémostase, inflammation/détersion, prolifération/bourgeonnement, remodelage</b>.
+      <br><br>
+      <b>L'idée centrale du cours :</b> une plaie qui devrait cicatriser « toute seule » se bloque parfois au stade inflammatoire à cause d'une pathologie sous-jacente : elle devient <b>chronique après 4 à 6 semaines</b>. Et le message à retenir de chaque intervenant : <i>le pansement n'est que la partie visible de l'iceberg</i> — la prise en charge est <b>globale</b> (nutrition, douleur, vasculaire, terrain) et la cicatrisation optimale se fait <b>en milieu humide contrôlé : ni trop humide, ni trop sec</b>.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2 · Les tableaux de classification</h2>
+    <p><b>Causes des ruptures cutanées :</b></p>
+    <table>
+      <tr><th>Origine</th><th>Mécanisme</th><th>Type de plaie</th></tr>
+      <tr><td>Chirurgicale</td><td>Incision contrôlée</td><td>Plaie aiguë chirurgicale</td></tr>
+      <tr><td>Traumatique</td><td>Accident, frottement, morsure</td><td>Coupure, lacération, abrasion, déchirure cutanée</td></tr>
+      <tr><td>Pression</td><td>Cisaillement, frottement, hypoxie tissulaire</td><td>Escarre</td></tr>
+      <tr><td>Thermique ou chimique</td><td>Chaleur, caustique, froid extrême</td><td>Brûlure, gelure</td></tr>
+      <tr><td>Vasculaire</td><td>Insuffisance veineuse et/ou artérielle</td><td>Ulcère veineux, artériel ou mixte</td></tr>
+      <tr><td>Neuropathique</td><td>Perte de sensibilité (notamment diabète)</td><td>Mal perforant plantaire</td></tr>
+      <tr><td>Néoplasique</td><td>Cancer cutané extériorisé</td><td>Plaie cancéreuse</td></tr>
+    </table>
+    <p><b>Échelle colorimétrique du lit de la plaie :</b></p>
+    <table>
+      <tr><th>Couleur</th><th>Signification</th><th>Conduite à tenir</th></tr>
+      <tr><td>Noir</td><td>Nécrose (ischémie, tissus morts, bactéries)</td><td>Déterger la plaie</td></tr>
+      <tr><td>Vert</td><td>Bactérie pyocyanique (colonisation critique)</td><td>Déterger la plaie</td></tr>
+      <tr><td>Jaune</td><td>Fibrine (protéine de coagulation, en excès retarde)</td><td>Déterger la plaie</td></tr>
+      <tr><td>Rouge</td><td>Bourgeonnement (néovaisseaux, fragile)</td><td>Protéger la plaie</td></tr>
+      <tr><td>Rose</td><td>Épidermisation (cicatrisation de l'épiderme)</td><td>Protéger la plaie</td></tr>
+    </table>
+    <p><b>Stades des lésions de pression (classification du National Pressure Injury Advisory Panel) :</b></p>
+    <table>
+      <tr><th>Stade</th><th>Description</th></tr>
+      <tr><td>Stade 1</td><td>Peau intacte, érythème <b>non blanchissable</b> sur proéminence osseuse</td></tr>
+      <tr><td>Stade 2</td><td>Perte d'épaisseur partielle (épiderme), érosion ou phlyctène, peu profond, <b>sans nécrose</b></td></tr>
+      <tr><td>Stade 3</td><td>Perte d'épaisseur totale, atteinte du tissu sous-cutané, <b>sans atteindre l'aponévrose</b>, cratère sans exposition musculaire ou osseuse</td></tr>
+      <tr><td>Stade 4</td><td>Perte totale avec <b>exposition du muscle, du tendon ou de l'os</b></td></tr>
+      <tr><td>Non classable</td><td>Étendue masquée (nécrose)</td></tr>
+      <tr><td>Tissus profonds</td><td>Nécrose profonde sous une peau encore fermée</td></tr>
+    </table>
+    <div class="tip">💡 Piège : une escarre ne commence pas toujours au stade 1 — le premier signe peut être un ulcère profond, nécrotique, d'emblée de stade 3 ou 4 (nécrose profonde sous une peau intacte).</div>
+  </div>
+
+  <div class="card">
+    <h2>3 · Zoom 1 — Ulcères veineux ou artériels : ne plus confondre</h2>
+    <table>
+      <tr><th>Critère</th><th>Ulcère veineux (57 à 80 % des ulcères)</th><th>Ulcère artériel (10 à 25 %)</th></tr>
+      <tr><td>Siège</td><td><b>Malléolaire</b> (zone de la cheville)</td><td>Face latérale du pied, face antérieure de jambe (« suspendu »)</td></tr>
+      <tr><td>Aspect</td><td>Unique, <b>de grande taille, peu profond, fond bourgeonnant</b></td><td><b>Creusant</b> (met à nu les tendons), fond atone ou nécrotique</td></tr>
+      <tr><td>Douleur</td><td><b>Peu douloureux</b> spontanément</td><td><b>Très douloureux</b></td></tr>
+      <tr><td>Terrain</td><td>Femme, obésité, sédentarité, station debout prolongée, varices, antécédent de phlébite</td><td>Homme, athérosclérose : tabac, diabète, hypertension, antécédents cardiovasculaires</td></tr>
+      <tr><td>Peau péri-lésionnelle</td><td>Œdème, <b>dermite ocre</b> (pigment brun rouille), purpura, dermite de stase (« eczéma variqueux »), atrophie blanche, hypodermite scléreuse</td><td>Peau <b>fine, luisante, dépilée</b>, blanche ou cyanique, onychodystrophies, cyanose déclive, pâleur d'élévation</td></tr>
+    </table>
+    <p>Causes rares à connaître : l'angiodermite nécrotique (femme hypertendue de plus de 60 ans, ulcère superficiel <b>hyperalgique</b> à bordure nécrotique violacée — <b>pas de détersion agressive</b>), le pyoderma gangrenosum (dermatose neutrophilique, ulcérations creusantes à bordure violacée, corticothérapie orale à 1 milligramme par kilogramme et par jour), et les <b>ulcères induits par des médicaments</b> : nicorandil, hydroxyurée (Hydréa®).</p>
+    <div class="tip">💡 Astuce de tri : « le grand bourgeonnant indolore de la cheville est veineux ; le petit creusant douloureux du pied est artériel ». Et 5 à 12 % des ulcères sont de cause inflammatoire ; les causes mixtes sont fréquentes — les étiologies ne s'excluent pas.</div>
+  </div>
+
+  <div class="card">
+    <h2>4 · Zoom 2 — Quel pansement pour quelle plaie ?</h2>
+    <p>Deux questions simples avant tout choix : <b>quelle est la couleur de la plaie ?</b> et <b>est-ce que la plaie coule ?</b> Plaie sèche → maintenir l'humidité ; plaie exsudative → absorber.</p>
+    <table>
+      <tr><th>Pansement</th><th>Indication</th><th>Contre-indication / piège</th></tr>
+      <tr><td>Film adhésif transparent</td><td>Pansement secondaire (maintien d'un hydrogel ou d'un cathéter), protection mécanique</td><td>Aucun pouvoir absorbant : proscrire sur plaie exsudative ; plaie infectée</td></tr>
+      <tr><td>Hydrocolloïde</td><td>Plaie faiblement exsudative ; gélifie les exsudats (7 jours maximum)</td><td>Plaies très exsudatives, surinfectées, brûlures ; odeur nauséabonde au retrait (carboxyméthylcellulose) = normale</td></tr>
+      <tr><td>Hydrogel</td><td><b>Détersion</b> des plaies sèches : ramollit nécrose et fibrine</td><td>Ne pas recouvrir d'une compresse sèche (il faut garder l'humidité : film adhésif)</td></tr>
+      <tr><td>Hydrocellulaire</td><td>Plaies propres superficielles peu exsudatives, 3 à 5 jours</td><td>Plaies infectées, plaies sèches ; jamais en pansement secondaire</td></tr>
+      <tr><td>Alginate</td><td>Plaies <b>hémorragiques</b>, exsudatives, fibrineuses (action hémostatique, effet buvard)</td><td>Plaies peu exsudatives à sèches</td></tr>
+      <tr><td>Fibre à haut pouvoir d'absorption</td><td>Plaies très exsudatives, fibrine humide, réfection quotidienne</td><td>Plaies sèches</td></tr>
+      <tr><td>Acide hyaluronique</td><td>Phase d'épidermisation, plaie peu exsudative</td><td>Plaie infectée, brûlure, hyperbourgeonnement</td></tr>
+      <tr><td>Irrigo-absorbant</td><td>Détersion des plaies sèches (Ringer lactate)</td><td>Plaies très exsudatives ; ne pas découper</td></tr>
+      <tr><td>Tulle et interface</td><td>Plaie <b>bourgeonnante</b> superficielle, dermabrasion, brûlure</td><td>Plaies trop exsudatives (aucune absorption) ; froisser le tulle</td></tr>
+      <tr><td>Pansement au charbon</td><td>Plaies <b>nécrosées malodorantes</b> (capte les odeurs)</td><td>Surtout en pansement secondaire</td></tr>
+      <tr><td>Bactériostatique (Sorbact®)</td><td>Capte bactéries et champignons « comme un aimant », sans principe actif ; forme selon l'humidité</td><td>Pas d'équivalent sur le marché</td></tr>
+      <tr><td>Superabsorbant</td><td>Plaies très exsudatives (absorbe 200 à 300 fois son poids), en pansement secondaire</td><td><b>Ne jamais découper</b> (sinon il relargue les exsudats)</td></tr>
+      <tr><td>Inhibiteur des métalloprotéases</td><td>Plaie chronique en retard de cicatrisation</td><td>Plaie surinfectée, cancéreuse, nécrotique, hyperbourgeonnement</td></tr>
+      <tr><td>Thérapie par pression négative</td><td><b>Plaies cavitaires</b> : comblement par aspiration</td><td>Plaie infectée, hémorragique, cancéreuse</td></tr>
+      <tr><td>Électrostimulation</td><td>Plaies chroniques difficiles à cicatriser, plaies douloureuses</td><td>En deuxième intention</td></tr>
+      <tr><td>Asticothérapie</td><td>Détersion sélective : larves nécrophages (tissus morts uniquement)</td><td>Barrière psychologique ; utile si débridement chirurgical contre-indiqué</td></tr>
+    </table>
+    <p><b>Plaie sèche (hydrater) :</b> hydrocolloïdes, tulles/interfaces, acide hyaluronique, hydrogels (détersion). <b>Plaie exsudative (absorber) :</b> hydrocellulaires (petits exsudats), fibres et polymères (très exsudatifs), alginates (hémorragiques). Le pansement « sandwich » (association de pansements superposés) est <b>interdit</b>.</p>
+    <div class="tip">💡 Nettoyage : sérum physiologique ou eau et savon doux — les antiseptiques détruisent le tissu de granulation sain et les kératinocytes. Commencer par la plaie la plus propre, nettoyer du plus propre vers le plus sale.</div>
+  </div>
+
+  <div class="card">
+    <h4>Dermatoses inflammatoires et cancers — l'essentiel</h4>
+    <ul>
+      <li><b>Dermatoses inflammatoires</b> : dérèglement immunitaire — <b>pas une infection, pas contagieux, pas cancéreux</b>. Principales : dermatite atopique (eczéma), psoriasis, urticaire, dermite séborrhéique, maladie de Verneuil.</li>
+      <li><b>Dermatite atopique</b> : chronique, par poussées, terrain atopique (asthme, rhinite). Hors poussée : <b>émollients tous les jours</b> ; en poussée : <b>corticoïdes topiques</b> (jusqu'à disparition). Pas de savon de Marseille ; tamponner sans frotter ; éducation thérapeutique contre la corticophobie.</li>
+      <li><b>Psoriasis</b> : 2 à 3 % de la population, plaques érythémato-squameuses non contagieuses.</li>
+      <li><b>Urticaire chronique spontanée</b> : plaques <b>fugaces</b> (disparaissent en moins de 24 heures sans trace) depuis plus de 6 semaines.</li>
+      <li><b>Dermatite séborrhéique</b> : rôle du champignon <i>Malassezia</i>, zones séborrhéiques, hommes adultes, croûtes de lait du nourrisson ; forme profuse et résistante = penser au <b>dépistage du virus de l'immunodéficience humaine</b>. Traitement local antifongique ; but = <b>rémission, pas guérison</b>.</li>
+      <li><b>Cancers cutanés</b> : carcinome basocellulaire (70 à 80 % des cancers cutanés, phototype clair, exposition solaire intermittente dans l'enfance — traitement chirurgical), carcinome épidermoïde (4 fois moins fréquent, peut métastaser ; sur ulcère de jambe ou cicatrice de brûlure), <b>mélanome</b> (règle ABCDE : Asymétrie, Bords irréguliers, Couleur inhomogène, Diamètre supérieur à 6 millimètres, <b>Évolution = critère le plus important</b>). Ultraviolets = facteur de risque majeur (70 à 90 % des cancers cutanés) ; éviter le soleil entre 12 heures et 16 heures ; les cabines de bronzage sont cancérigènes. Rôle infirmier : prévenir, observer, orienter — <b>sans poser de diagnostic</b>.</li>
+    </ul>
+  </div>
+
+  <div class="card memo">
+    <h2>5 · Impératifs par cœur 🧠</h2>
+    <ol>
+      <li>Plaie aiguë : moins de <b>4 à 6 semaines</b>, soins stériles ; plaie chronique : au-delà de <b>4 à 6 semaines</b>, soins non stériles, bloquée en phase inflammatoire.</li>
+      <li>Les 4 phases de la cicatrisation : <b>hémostase → inflammation/détersion → prolifération/bourgeonnement → remodelage</b> ; durées repères : hémostase minutes ; inflammation 1 à 5 jours ; prolifération jusqu'à 21 jours ; remodelage 21 jours à 2 ans.</li>
+      <li>Échelle colorimétrique : <b>noir = nécrose, vert = pyocyanique, jaune = fibrine, rouge = bourgeonnement, rose = épidermisation</b> (le rose reprend la couleur de la peau en environ 12 mois).</li>
+      <li>Cicatrisation en <b>milieu humide contrôlé : ni trop humide, ni trop sec</b> (Winter et Hinman, années 1960).</li>
+      <li>Ulcères : <b>57 à 80 % veineux, 10 à 25 % artériels, 5 à 12 % inflammatoires</b> ; veineux = malléolaire, grand, bourgeonnant, peu douloureux ; artériel = creusant, nécrotique, très douloureux.</li>
+      <li>Angles morts : alginate = plaie <b>hémorragique</b> ; hydrogel = détersion plaie <b>sèche</b> ; charbon = plaie <b>malodorante</b> ; pression négative = plaie <b>cavitaire</b> ; tulle/interface = plaie <b>bourgeonnante</b> ; acide hyaluronique = <b>épidermisation</b>.</li>
+      <li><b>Ne jamais découper un superabsorbant</b> (il relargue) ni un irrido-absorbant ; jamais de pansement « sandwich » ; hydrocellulaire jamais en secondaire.</li>
+      <li>Escarres : <b>4 stades</b> — stade 1 érythème non blanchissable peau intacte ; stade 2 épiderme ; stade 3 tissu sous-cutané sans aponévrose ; stade 4 muscle/tendon/os exposé. Repositionnement : <b>aucune pression de plus de 2 heures</b> ; échelles de risque <b>Braden (6 critères) et Norton (5 critères)</b>.</li>
+      <li>Facteurs de retard de cicatrisation : <b>dénutrition (protéines, vitamines A et C, zinc), hypoxie, infection, tabac, corticoïdes, douleur, âge, médicaments (nicorandil, hydroxyurée)</b>.</li>
+      <li>Cancers : <b>70 à 80 % basocellulaires</b> ; épidermoïde 4 fois moins fréquent et peut métastaser ; mélanome : règle <b>ABCDE</b>, critère le plus important <b>É</b>volution ; lésion qui persiste 3 semaines ou plus → consulter.</li>
+      <li>Dermatite séborrhéique profuse et résistante → penser au dépistage du <b>virus de l'immunodéficience humaine</b>.</li>
+      <li>Antiseptiques sur plaie chronique = danger (détruisent granulation et kératinocytes) ; le sérum physiologique est le meilleur agent nettoyant.</li>
+    </ol>
+  </div>
+
+  <footer>Fiche générée à partir des neuf cours du dossier « Système tégumentaire » — usage personnel de révision · Ctrl+P / ⌘+P pour imprimer en PDF</footer>
+</div>
+</body>
+</html>

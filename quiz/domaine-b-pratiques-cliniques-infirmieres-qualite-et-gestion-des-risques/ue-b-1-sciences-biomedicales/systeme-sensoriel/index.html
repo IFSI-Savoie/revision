@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Système sensoriel — IFSI</title>
+<style>
+  :root { --purple:#6d4aff; --purple-dark:#5233cc; --green:#2e9e5b; --red:#d64545; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:24px 16px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  header { text-align:center; margin-bottom:24px; }
+  header h1 { color:var(--purple); font-size:1.6rem; }
+  header p { color:var(--muted); margin-top:6px; font-size:.95rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:24px; margin-bottom:16px; }
+  .meta { display:flex; justify-content:space-between; color:var(--muted); font-size:.9rem; margin-bottom:14px; }
+  .qnum { background:var(--purple); color:#fff; border-radius:999px; padding:2px 12px; font-weight:700; font-size:.85rem; }
+  h2.q { font-size:1.1rem; line-height:1.45; margin-bottom:18px; }
+  .opt { display:block; width:100%; text-align:left; background:#f3f1ff; border:2px solid transparent; border-radius:12px; padding:13px 16px; margin-bottom:10px; cursor:pointer; font-size:.98rem; color:var(--text); transition:all .15s ease; }
+  .opt:hover:not(:disabled) { border-color:var(--purple); }
+  .opt:disabled { cursor:default; opacity:.85; }
+  .opt.correct { background:#e5f6ec; border-color:var(--green); font-weight:700; }
+  .opt.wrong { background:#fdeaeb; border-color:var(--red); }
+  .expl { display:none; background:#fffbe8; border-left:4px solid #e5b800; padding:12px 14px; border-radius:8px; font-size:.92rem; margin-top:6px; line-height:1.5; }
+  .expl.show { display:block; }
+  .btn { background:var(--purple); color:#fff; border:none; border-radius:12px; padding:12px 22px; font-size:1rem; font-weight:700; cursor:pointer; }
+  .btn:hover { background:var(--purple-dark); }
+  .btn.ghost { background:transparent; color:var(--purple); border:2px solid var(--purple); }
+  .hidden { display:none; }
+  #result .big { font-size:2.4rem; font-weight:800; color:var(--purple); text-align:center; }
+  #result .lbl { text-align:center; color:var(--muted); margin-bottom:16px; }
+  .bars { margin:14px 0; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.9rem; }
+  .bar-label { width:130px; color:var(--muted); }
+  .bar-track { flex:1; background:#eee9ff; border-radius:8px; height:14px; overflow:hidden; }
+  .bar-fill { height:100%; background:var(--purple); border-radius:8px; }
+  .advice { background:#eef6ff; border-left:4px solid #3d84ff; padding:12px 14px; border-radius:8px; font-size:.92rem; line-height:1.5; }
+</style>
+<script>
+(function(){
+  var QZ = "systeme-sensoriel";
+  function save(score, total){
+    try {
+      var p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}');
+      var prev = p[QZ] || {};
+      p[QZ] = {best: Math.max(prev.best||0, score), last: score, total: total,
+               attempts: (prev.attempts||0)+1, done: score/total >= 0.5};
+      localStorage.setItem('ifsi_progress', JSON.stringify(p));
+    } catch(e){}
+  }
+  window.addEventListener('load', function(){
+    var _orig = window.finish;
+    if (typeof _orig !== 'function') return;
+    window.finish = function(){
+      _orig.apply(this, arguments);
+      try { save(window.score||0, (window.QUESTIONS&&window.QUESTIONS.length)||12); } catch(e){}
+    };
+  });
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>👁️👂 Quiz Système sensoriel</h1>
+    <p>Les organes des sens — niveau partiel IFSI · 12 questions · pièges classiques inclus</p>
+  </header>
+  <div id="quiz"></div>
+  <div id="result" class="card hidden">
+    <div class="big" id="score">–</div>
+    <div class="lbl" id="scorelbl"></div>
+    <div class="bars" id="bars"></div>
+    <div class="advice" id="advice"></div>
+    <div style="text-align:center; margin-top:16px;">
+      <button class="btn ghost" onclick="location.reload()">↻ Recommencer</button>
+    </div>
+  </div>
+</div>
+<script>
+var QUESTIONS = [
+  { q:"L'olfaction se caractérise par une voie centrale très particulière. Laquelle ?",
+    opts:["Un passage obligatoire par le thalamus, comme tous les autres sens","Un trajet direct vers le système limbique et le cortex, sans relais thalamique","Un croisement complet : la narine gauche informe le cerveau droit","Une interruption systématique dans le bulbe rachidien"],
+    a:1, ex:"L'olfaction est LA grande exception : les informations vont du bulbe olfactif directement vers le système limbique et le cortex, SANS relais thalamique. Et la voie est non croisée : la narine gauche informe le cerveau gauche — l'inversion gauche/droite est un piège classique." },
+  { q:"Vrai ou faux : « les récepteurs gustatifs sensibles à chaque saveur fondamentale sont situés dans des régions différentes de la langue ».",
+    opts:["Vrai : l'amer est perçu uniquement à l'arrière, le sucré uniquement au bout","Faux : il existe des zones préférentielles mais la répartition est loin d'être exclusive","Vrai : chaque saveur possède son territoire exclusif cartographié","Faux : les récepteurs sont répartis de façon strictement identique sur toute la langue"],
+    a:1, ex:"C'est le MYTHE des zones de la langue, explicitement démenti par le cours : des zones préférentielles existent (l'amer plutôt au fond), mais jamais exclusives. L'option « répartition strictement identique » est le contre-piège symétrique : ce n'est pas uniforme non plus." },
+  { q:"Parmi ces propositions sur l'audition, laquelle est FAUSSE ?",
+    opts:["L'audition repose sur la perception d'ondes","Les mécanorécepteurs de l'audition se trouvent dans l'oreille moyenne","La cochlée est l'organe de l'audition","L'audition varie avec l'âge et les habitudes de vie"],
+    a:1, ex:"Piège repris mot pour mot du vrai/faux du cours : les mécanorécepteurs (cellules ciliées) sont dans l'oreille INTERNE, pas moyenne. L'oreille moyenne ne contient que les osselets et la trompe d'Eustache." },
+  { q:"Dans l'oreille moyenne, quel osselet est au contact de la fenêtre ovale ?",
+    opts:["Le marteau","L'enclume","L'étrier","Le stapédien vélum"],
+    a:2, ex:"Ordre à réciter : marteau (contre le tympan) → enclume → étrier (fenêtre ovale), derrière laquelle se trouve la cochlée. Les osselets sont les plus petits os du corps." },
+  { q:"Un ouvrier expose à son poste une perte auditive aux sons trop forts, la quinine et certains antibiotiques. Quel type de surdité ?",
+    opts:["Une surdité de transmission, facilement corrigée par chirurgie","Une surdité de perception (neurosensorielle), difficile à appareiller","Une surdité mixte du conduit auditif externe","Une surdité corticale par lésion du cortex auditif"],
+    a:1, ex:"Sons trop forts, quinine, antibiotiques et méningite altèrent les cellules ciliées ou le nerf auditif : surdité de PERCEPTION. Le cours précise : ce sont les surdités les plus répandues ET les plus difficiles à appareiller, rarement dues à des lésions du cortex auditif. La surdité de transmission (cérumen, otite, tympan percé) est celle que l'on corrige le plus souvent." },
+  { q:"Quelle prothèse auditive est contre-indiquée si la perte dépasse 80 décibels ?",
+    opts:["Le contour d'oreille","L'implant cochléaire","L'intra-auriculaire","Toutes les prothèses sans exception"],
+    a:2, ex:"L'intra-auriculaire, discret mais fragile, ne convient pas si la perte dépasse 80 décibels. Le contour d'oreille s'adapte à toutes les sévérités ; l'implant cochléaire est réservé aux surdités de perception sévères." },
+  { q:"Les canaux semi-circulaires et les organes à otolithes se partagent l'équilibre. Quelle est la bonne répartition ?",
+    opts:["Canaux semi-circulaires : équilibre statique ; otolithes : équilibre dynamique","Canaux semi-circulaires : rotations (dynamique) ; otolithes : gravité et accélérations linéaires (statique)","Les deux détectent uniquement les rotations de la tête","Les deux détectent uniquement la force de gravité"],
+    a:1, ex:"Inversion piège classique : canaux semi-circulaires = ROTATIONS de la tête = équilibre DYNAMIQUE ; saccule et utricule (organes à otolithes, cristaux de carbonate de calcium de 1 à 5 micromètres) = gravité et accélération linéaire = équilibre STATIQUE." },
+  { q:"Un patient se plaint de vertiges, nausées et d'une impossibilité de garder le regard fixe. De quoi souffre-t-il selon le cours ?",
+    opts:["D'un mal des transports, toujours lié aux seuls yeux","D'un dysfonctionnement du système vestibulaire","D'une lésion de la cochlée affectant l'équilibre","D'un trouble du réflexe pupillaire"],
+    a:1, ex:"Le tableau vertiges + nausées + pertes d'équilibre + mouvements des yeux incontrôlables = dysfonctionnement VESTIBULAIRE (système dont le fonctionnement est normalement inconscient). Attention : la cochlée est l'organe de l'AUDITION, pas de l'équilibre — et le mal des transports naît d'une contradiction entre les yeux, l'oreille interne ET les propriocepteurs musculaires, pas seulement les yeux." },
+  { q:"Dans le toucher, quels récepteurs ont un champ récepteur LARGE ?",
+    opts:["Meissner et Merkel","Pacini et Ruffini","Meissner et Pacini","Merkel et Ruffini"],
+    a:1, ex:"Champ large : Pacini (pression profonde, vibrations, derme-hypoderme) et Ruffini (pression et étirement). Champ étroit : Meissner (pressions légères, zones glabres comme les doigts) et Merkel (toucher léger, épiderme). Paires croisées en option C et D = pièges d'inversion." },
+  { q:"Le cortex somatosensoriel GAUCHE reçoit les informations…",
+    opts:["… du côté gauche du corps","… du côté droit du corps, car les voies somatiques décussent","… des deux côtés du corps sans prédominance","… uniquement du côté droit de la face"],
+    a:1, ex:"Il y a décussation : le cortex somatosensoriel gauche traite les informations venant du côté DROIT du corps (et inversement). La discrimination de deux points est minimale au bout des doigts, où l'homunculus est le plus développé." },
+  { q:"Dans la phototransduction des bâtonnels, que se passe-t-il À LA LUMIÈRE ?",
+    opts:["La rhodopsine est activée, la guanosine monophosphate cyclique augmente et la cellule se dépolarise","La rhodopsine est décolorée, les canaux sodium se ferment et la cellule s'hyperpolarise","La rhodopsine est détruite, le sodium sort et le potentiel reste à −30 millivolts","Rien : seuls les cônes répondent à la lumière"],
+    a:1, ex:"Logique INVERSE des autres récepteurs : à la lumière, chute de la guanosine monophosphate cyclique, fermeture des canaux sodium, HYPERPOLARISATION, diminution de la libération de neurotransmetteur. À l'obscurité, le potentiel de membrane est d'environ −30 millivolts avec entrée de sodium. La dépolarisation à la lumière est le piège du réflexe habituel." },
+  { q:"Une personne âgée de 55 ans perd progressivement l'odorat après un traumatisme crânien. À propos de l'anosmie, quelle affirmation est correcte ?",
+    opts:["Elle touche uniquement des sujets jeunes","C'est une pathologie bénigne sans conséquence réelle","Elle peut traduire un cisaillement du nerf olfactif au niveau de l'os ethmoïde et avoir des conséquences sévères","Elle provient toujours d'une atteinte congénitale fréquente"],
+    a:2, ex:"Le cours insiste : l'anosmie post-traumatique résulte d'un cisaillement du nerf olfactif au niveau de l'os ethmoïde (ou d'atteintes cérébrales centrales), l'origine congénitale est RARE, elle s'observe aussi chez les personnes âgées puisque l'olfaction décline vers 50-60 ans, et ses conséquences sont graves : dépression, perte de la libido, perte de l'appétit — parfois annonce de maladie neurodégénérative (Alzheimer, Parkinson)." }
+];
+var cur=0, score=0, answered=false, catScores={};
+function esc(s){ return s.replace(/</g,"<"); }
+function render(){
+  answered=false;
+  if(cur>=QUESTIONS.length){ finish(); return; }
+  const Q=QUESTIONS[cur];
+  document.getElementById('quiz').innerHTML='<div class="card"><div class="meta"><span class="qnum">Q'+(cur+1)+'/'+QUESTIONS.length+'</span><span>Score: '+score+'</span></div><h2 class="q">'+esc(Q.q)+'</h2>'+Q.opts.map((o,i)=>'<button class="opt" id="opt'+i+'" onclick="pick('+i+')">'+esc(o)+'</button>').join('')+'<div class="expl" id="expl"></div><div style="margin-top:14px;text-align:right;"><button class="btn hidden" id="next" onclick="next()">Suivante →</button></div></div>';
+}
+function pick(i){
+  if(answered) return; answered=true;
+  const Q=QUESTIONS[cur];
+  for(let k=0;k<Q.opts.length;k++){ const b=document.getElementById('opt'+k); b.disabled=true; if(k===Q.a) b.classList.add('correct'); }
+  if(i!==Q.a){ document.getElementById('opt'+i).classList.add('wrong'); } else { score++; catScores[cur]=true; }
+  const ex=document.getElementById('expl');
+  ex.textContent=(i===Q.a?"✅ Correct — ":"❌ Non — ")+Q.ex;
+  ex.classList.add('show');
+  document.getElementById('next').classList.remove('hidden');
+}
+function next(){ cur++; render(); }
+function finish(){
+  document.getElementById('quiz').classList.add('hidden');
+  const r=document.getElementById('result'); r.classList.remove('hidden');
+  document.getElementById('score').textContent=score+'/'+QUESTIONS.length;
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let lbl,adv;
+  if(pct>=90){ lbl="Niveau partiel validé — excellent."; adv="Tu maîtrises les pièges du cours (thalamus absent de l'olfaction, inversion dynamique/statique, hyperpolarisation à la lumière). Revois juste les chiffres clés la veille : 15-20000 Hertz, 90 et 120 décibels, 42 et 12 dioptries, 70 % et 40 %."; }
+  else if(pct>=70){ lbl="Solide — quelques pièges à revoir."; adv="Revois les questions marquées faux : la plupart sont des inversions entre notions proches (transmission/perception, canaux/otolithes, dépolarisation/hyperpolarisation). Relis les zooms 1 et 2 de la fiche, puis retente le quiz."; }
+  else if(pct>=50){ lbl="Fragmentaire — fiche à relire avant de retenter."; adv="Relis d'abord le tableau de classification (§2) : c'est lui qui structure tout le reste, et il élimine déjà la moitié des pièges. Puis les zooms audition/équilibre et vision, et enfin les impératifs par cœur."; }
+  else { lbl="Risque d'échec — reprends le cours pas à pas."; adv="Commence par l'histoire (§1) : un stimulus, un récepteur, une voie vers le cortex. Une fois cette logique claire (et l'exception olfactive), les tableaux et les zooms se retiennent beaucoup mieux. Retente le quiz ensuite."; }
+  document.getElementById('scorelbl').textContent=lbl;
+  document.getElementById('advice').innerHTML="<strong>Conseil :</strong> "+adv;
+  document.getElementById('bars').innerHTML=QUESTIONS.map((Q,i)=>'<div class="bar-row"><div class="bar-label">Q'+(i+1)+'</div><div class="bar-track"><div class="bar-fill" style="width:'+(catScores[i]?100:0)+'%"></div></div><span>'+(catScores[i]?'✔':'✘')+'</span></div>').join('');
+}
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche — Système cardio-vasculaire</title>
+<style>
+  :root { --purple:#6d4aff; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; --accent:#e5b800; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); padding:24px 16px; }
+  .wrap { max-width:760px; margin:0 auto; }
+  header { text-align:center; margin-bottom:20px; }
+  header h1 { color:var(--purple); font-size:1.7rem; }
+  header p { color:var(--muted); margin-top:4px; font-size:.9rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:22px; margin-bottom:16px; }
+  h2 { color:var(--purple); font-size:1.15rem; margin-bottom:12px; }
+  p, li { line-height:1.6; font-size:.97rem; }
+  ul { padding-left:22px; margin:8px 0; }
+  .story { background:#f3f1ff; border-left:4px solid var(--purple); padding:12px 14px; border-radius:8px; line-height:1.6; }
+  table { border-collapse:collapse; width:100%; margin:8px 0; }
+  th, td { border:1px solid #e3e0f5; padding:8px 12px; text-align:left; font-size:.93rem; }
+  th { background:#f3f1ff; color:var(--purple); }
+  .tip { background:#fffbe8; border-left:4px solid var(--accent); padding:10px 14px; border-radius:8px; margin:10px 0; font-size:.93rem; }
+  .memo ol { padding-left:22px; }
+  .memo li { margin-bottom:7px; }
+  .memo b { color:var(--purple); }
+  footer { text-align:center; color:var(--muted); font-size:.8rem; margin-top:18px; }
+  @media print { body { background:#fff; padding:0; } .card { box-shadow:none; border:1px solid #ddd; page-break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🫀 Fiche de révision — Système cardio-vasculaire</h1>
+    <p>Anatomie &amp; physiologie · UE B.1 Sciences biomédicales · IFSI Auvergne-Rhône-Alpes (Pr C. Ribuot, Pr J.-G. Passagia)</p>
+  </header>
+
+  <div class="card">
+    <h2>1 · L'histoire : une pompe, un circuit, une régulation</h2>
+    <div class="story">
+      Imagine le corps comme une ville : il faut livrer l'oxygène et les nutriments à chaque quartier, récupérer le dioxyde de carbone et les déchets, et maintenir la température. C'est le rôle du système circulatoire. Le sang est poussé par le <b>cœur, pompe permanente</b>, dans un <b>réseau fermé de vaisseaux</b>. Le cœur est en réalité <b>deux pompes juxtaposées</b> : le <b>cœur droit</b> reçoit le sang désaturé en oxygène des veines caves et l'envoie aux poumons par l'artère pulmonaire (<b>petite circulation</b>) ; le <b>cœur gauche</b> reçoit le sang oxygéné des veines pulmonaires et l'envoie aux organes par l'aorte (<b>grande circulation</b>).
+      <br><br>
+      Pour battre sans qu'on le lui demande, le cœur possède un <b>tissu électrogénique</b> : il génère automatiquement des impulsions et les transmet à toutes les structures cardiaques. C'est cette activity électrique qu'on lit sur l'<b>électrocardiogramme</b>. Chaque battement suit un <b>cycle cardiaque</b> (contraction, éjection, relaxation, remplissage) qui produit le <b>débit cardiaque</b> — la quantité de sang éjectée par le ventricule en une minute.
+      <br><br>
+      <b>L'idée centrale :</b> pression artérielle moyenne = <b>débit cardiaque × résistances périphériques totales</b>. Tout l'organisme veille à garder cette pression voisine de 100 millimètres de mercure : mécanismes immédiats (barorécepteurs, volorécepteurs, réponse ischémique centrale), à moyen terme (catécholamines, système rénine-angiotensine) et à long terme (le réglage rénal du débit urinaire ajuste le volume sanguin).
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2 · Les tableaux de classification</h2>
+    <p><b>Tissu électrogénique (voie de conduction) :</b></p>
+    <table>
+      <tr><th>Structure</th><th>Autre nom</th><th>Rôle</th></tr>
+      <tr><td>Nœud sinusal</td><td>Nœud de Keith et Flack</td><td>Déclenche l'impulsion (pacemaker)</td></tr>
+      <tr><td>Tissu internodal</td><td>—</td><td>Relie le nœud sinusal au nœud auriculo-ventriculaire</td></tr>
+      <tr><td>Nœud auriculo-ventriculaire</td><td>Nœud d'Aschoff-Tawara</td><td>Ralentit la conduction entre oreillettes et ventricules</td></tr>
+      <tr><td>Faisceau de His (faisceau auriculo-ventriculaire)</td><td>—</td><td>Conduit aux ventricules</td></tr>
+      <tr><td>Réseau de Purkinje</td><td>—</td><td>Diffuse l'impulsion aux ventricules</td></tr>
+    </table>
+    <p><b>Ondes de l'électrocardiogramme :</b></p>
+    <table>
+      <tr><th>Élément</th><th>Signification</th></tr>
+      <tr><td>Onde P</td><td>Dépolarisation des oreillettes</td></tr>
+      <tr><td>Segment PR</td><td>Conduction auriculo-ventriculaire</td></tr>
+      <tr><td>Complexe QRS</td><td>Dépolarisation des ventricules</td></tr>
+      <tr><td>Onde T</td><td>Repolarisation des ventricules</td></tr>
+    </table>
+    <p><b>Les trois types de contrôle du débit sanguin :</b></p>
+    <table>
+      <tr><th>Contrôle</th><th>Caractéristique</th></tr>
+      <tr><td>Local</td><td>Dans chaque tissu, en fonction des besoins (métabolites vasodilatateurs, sphincters précapillaires)</td></tr>
+      <tr><td>Nerveux</td><td>Affecte de gros segments en même temps (système nerveux sympathique, surtout la peau)</td></tr>
+      <tr><td>Humoral</td><td>Hormones et substances libérées globalement ou localement (catécholamines, angiotensine, vasopressine)</td></tr>
+    </table>
+    <p><b>Débits sanguins de base par organe (au repos) :</b></p>
+    <table>
+      <tr><th>Organe</th><th>Pourcentage du débit</th><th>Débit (millilitres par minute)</th></tr>
+      <tr><td>Reins</td><td>22 %</td><td>1100</td></tr>
+      <tr><td>Foie</td><td>27 %</td><td>1350</td></tr>
+      <tr><td>Muscles (au repos)</td><td>15 %</td><td>750</td></tr>
+      <tr><td>Cerveau</td><td>14 %</td><td>700</td></tr>
+      <tr><td>Peau (temps frais)</td><td>6 %</td><td>300</td></tr>
+      <tr><td>Cœur</td><td>4 %</td><td>200</td></tr>
+    </table>
+    <div class="tip">💡 Piège d'inversion : le <b>foie</b> a le plus fort pourcentage (27 %), mais les <b>reins</b> ont le plus fort débit pour 100 grammes de tissu (360 millilitres par minute pour 100 grammes). Ne mélange pas les colonnes !</div>
+  </div>
+
+  <div class="card">
+    <h2>3 · Zoom 1 — L'activation rythmique et l'électrocardiogramme</h2>
+    <p>Le cœur est <b>autonome</b> mais sous <b>régulation multifactorielle</b> :</p>
+    <ul>
+      <li><b>Stimulation parasympathique (nerf vague) :</b> diminue l'automaticité → <b>bradycardie sinusale</b>. Le <b>nerf vague droit</b> contrôle le <b>nœud sinusal</b>, le <b>nerf vague gauche</b> contrôle le <b>nœud auriculo-ventriculaire</b> (inversion piége classique).</li>
+      <li><b>Stimulation sympathique (noradrénaline) :</b> augmente l'automaticité → <b>tachycardie sinusale</b>.</li>
+      <li>La fréquence cardiaque <b>augmente</b> avec l'hyperthermie, l'exercice, l'anxiété, l'hypotension, l'hypoxémie, l'anémie, la douleur, les stimulants et les chronotropes positifs ; elle <b>diminue</b> avec les manœuvres vagales et les chronotropes négatifs.</li>
+    </ul>
+    <p><b>Dérivations de l'électrocardiogramme :</b> 12 dérivations au total. Les dérivations standards ou bipolaires : <b>dérivation I</b> = bras gauche (positif) et bras droit (négatif) ; <b>dérivation II</b> = jambe gauche (positif) et bras droit (négatif) ; <b>dérivation III</b> = jambe gauche (positif) et bras gauche (négatif). Willem Einthoven (1860-1927) est considéré comme le découvreur de l'électrocardiogramme.</p>
+    <div class="tip">💡 Astuce de la dérivation II : « deux jambes » — c'est la seule dérivation bipolaire où l'électrode positive est à la <b>jambe gauche</b>. La dérivation I a le bras gauche positif, la dérivation III a la jambe gauche ET le bras gauche (négatif).</div>
+  </div>
+
+  <div class="card">
+    <h2>4 · Zoom 2 — Le débit cardiaque et ses déterminants</h2>
+    <ul>
+      <li><b>Débit cardiaque</b> = quantité de sang éjectée par le ventricule en une minute. Ventricule droit et gauche ont le <b>même débit</b>. Au repos : <b>4 à 5 litres par minute</b>.</li>
+      <li><b>Index cardiaque</b> = débit cardiaque divisé par la surface corporelle. Au repos : <b>2,5 à 4 litres par minute et par mètre carré</b>.</li>
+      <li><b>Réserve cardiaque</b> = différence entre débit maximum et débit de repos : peut atteindre <b>25 litres par minute</b>.</li>
+      <li><b>Formule :</b> débit cardiaque = fréquence cardiaque × volume d'éjection. Le volume d'éjection dépend de la <b>précharge</b> (degré d'étirement du muscle cardiaque), de la <b>postcharge</b> (pression qui s'oppose à l'ouverture des valves aortique et pulmonaire) et de la <b>contractilité</b>.</li>
+      <li>Sur la courbe pression-volume du ventricule gauche : la <b>pente d'élastance</b> est un index de fonction systolique, la <b>courbe de compliance</b> un index de fonction diastolique. La pression télédiastolique du ventricule gauche est <b>normale en dessous de 10 millimètres de mercure</b> ; au-delà de <b>18 millimètres de mercure</b>, on parle de <b>choc cardiogénique</b>.</li>
+      <li><b>Cycle cardiaque</b> : contraction isovolumétrique → éjection ventriculaire → relaxation isovolumétrique → remplissage ventriculaire. La soupape laisse entrer : volume télédiastolique ; la sortie donne le volume télésystolique.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h4 style="color:var(--purple); margin-bottom:10px;">Zoom 3 — Pression artérielle et vaisseaux</h4>
+    <ul>
+      <li><b>Pression systolique</b> = pression maximale lors de l'éjection ; <b>pression diastolique</b> = pression minimale pendant la diastole, juste avant l'éjection ; <b>pression différentielle</b> = pression systolique moins pression diastolique.</li>
+      <li><b>Pression artérielle moyenne</b> = pression diastolique + un tiers de la pression différentielle. Elle vaut environ <b>100 millimètres de mercure</b> au repos.</li>
+      <li>Le système à haute pression a une pression <b>6 à 7 fois</b> celle du système pulmonaire, contient <b>un dixième du volume sanguin total</b>, et la pression chute de <b>100 à 35 millimètres de mercure</b> dans les artérioles.</li>
+      <li><b>Seuils de l'Organisation Mondiale de la Santé :</b> normotension si pression systolique inférieure à 140 et pression diastolique inférieure à 90 millimètres de mercure ; hypertension artérielle si supérieure à 160 et 95 ; entre ces valeurs, hypertension limite. Hypertension diastolique légère : 90-105 ; modérée : 105-115 ; sévère : au-delà de 115.</li>
+      <li><b>Artères élastiques</b> = artères de conduction (aorte, diamètre 2,5 centimètres, paroi 2 millimètres) ; <b>artères musculaires</b> = artères de distribution (diamètre 0,4 centimètre, paroi 1 millimètre). Les <b>artérioles</b> (diamètre 30 micromètres) règnent sur le contrôle du flux sanguin. <b>Capillaires</b> : diamètre inférieur à 10 micromètres, paroi de 1 micromètre, distance aux cellules inférieure à 50 micromètres. Les <b>veines</b> : plus grand diamètre, paroi plus fine, peu de muscle, et des <b>valves</b> (surtout dans les membres inférieurs) qui empêchent le reflux.</li>
+      <li><b>Barorécepteurs</b> : sensibles à la tension de la paroi, situés aux niveaux aortique et carotidien. <b>Chémorécepteurs</b> : sensibles à l'oxygène, au dioxyde de carbone et au pH, s'activent entre 40 et 80 millimètres de mercure. <b>Vasopressine</b> : vasoconstricteur le plus puissant mais peu sécrétée normalement (hémorragie) ; formée dans l'hypothalamus, libérée par l'hypophyse.</li>
+    </ul>
+    <div class="tip">💡 Anatomie utile : les artères coronaires naissent de l'<b>ostium dans les sinus de Valsalva, au-dessus de la valve aortique</b>. Le réseau veineux plantaire est appelé « la seconde pompe cardiaque ». Le système lymphatique draine le liquide filtré non réabsorbé au niveau capillaire (filtre ganglionnaire = défense).</div>
+  </div>
+
+  <div class="card memo">
+    <h2>5 · Impératifs par cœur 🧠</h2>
+    <ol>
+      <li>Débit cardiaque au repos : <b>4 à 5 litres par minute</b> ; index cardiaque : <b>2,5 à 4 litres par minute et par mètre carré</b> ; réserve cardiaque jusqu'à <b>25 litres par minute</b></li>
+      <li>Débit cardiaque = <b>fréquence cardiaque × volume d'éjection</b> ; volume d'éjection dépend de la triade <b>précharge + postcharge + contractilité</b></li>
+      <li>Pression artérielle moyenne = <b>pression diastolique + un tiers de la pression différentielle</b> ≈ <b>100 millimètres de mercure</b></li>
+      <li>Pression artérielle moyenne = <b>débit cardiaque × résistances périphériques totales</b></li>
+      <li>Seuils de l'Organisation Mondiale de la Santé : normotension <b>inférieure à 140 sur 90</b> ; hypertension artérielle <b>supérieure à 160 sur 95</b> ; entre les deux : hypertension limite</li>
+      <li>Système à haute pression : pression <b>6 à 7 fois</b> celle du système pulmonaire ; artérioles font chuter la pression de <b>100 à 35 millimètres de mercure</b> ; contient <b>un dixième</b> du volume sanguin total</li>
+      <li>Triade de l'onde tracé : onde P = dépolarisation des oreillettes, complexe QRS = dépolarisation des ventricules, onde T = repolarisation des ventricules</li>
+      <li>Nerf vague <b>droit pour le nœud sinusal</b>, nerf vague <b>gauche pour le nœud auriculo-ventriculaire</b> ; parasympathique = bradycardie, sympathique = tachycardie</li>
+      <li>Chémorécepteurs : s'activent entre <b>40 et 80 millimètres de mercure</b> (oxygène, dioxyde de carbone, pH)</li>
+      <li>Capillaires : diamètre inférieur à <b>10 micromètres</b>, paroi de <b>1 micromètre</b>, distance aux cellules inférieure à <b>50 micromètres</b></li>
+      <li>Pression télédiastolique du ventricule gauche : normale <b>inférieure à 10</b>, choc cardiogénique <b>au-delà de 18 millimètres de mercure</b></li>
+      <li>Débits : foie en tête en pourcentage (<b>27 %</b>), reins en tête pour 100 grammes de tissu (<b>360 millilitres par minute et par 100 grammes</b>)</li>
+      <li>Coronaires : ostiums dans les <b>sinus de Valsalva, au-dessus de la valve aortique</b> ; valves veineuses surtout dans les <b>membres inférieurs</b> ; réseau veineux plantaire = <b>seconde pompe cardiaque</b></li>
+      <li>Cœur droit → <b>artère pulmonaire</b> (sang désaturé) ; cœur gauche → <b>aorte</b> (sang oxygéné) ; valve mitrale à gauche, tricuspide à droite</li>
+    </ol>
+  </div>
+
+  <footer>Fiche générée à partir des cours IFSI Auvergne-Rhône-Alpes (Cœur et Circulation — Pr Ribuot ; Appareil cardio-vasculaire — Pr Passagia) · usage personnel de révision · Ctrl+P / ⌘+P pour imprimer en PDF</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Physiologie du vieillissement — IFSI</title>
+<style>
+  :root { --purple:#6d4aff; --purple-dark:#5233cc; --green:#2e9e5b; --red:#d64545; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:24px 16px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  header { text-align:center; margin-bottom:24px; }
+  header h1 { color:var(--purple); font-size:1.6rem; }
+  header p { color:var(--muted); margin-top:6px; font-size:.95rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:24px; margin-bottom:16px; }
+  .meta { display:flex; justify-content:space-between; color:var(--muted); font-size:.9rem; margin-bottom:14px; }
+  .qnum { background:var(--purple); color:#fff; border-radius:999px; padding:2px 12px; font-weight:700; font-size:.85rem; }
+  h2.q { font-size:1.1rem; line-height:1.45; margin-bottom:18px; }
+  .opt { display:block; width:100%; text-align:left; background:#f3f1ff; border:2px solid transparent; border-radius:12px; padding:13px 16px; margin-bottom:10px; cursor:pointer; font-size:.98rem; color:var(--text); transition:all .15s ease; }
+  .opt:hover:not(:disabled) { border-color:var(--purple); }
+  .opt:disabled { cursor:default; opacity:.85; }
+  .opt.correct { background:#e5f6ec; border-color:var(--green); font-weight:700; }
+  .opt.wrong { background:#fdeaeb; border-color:var(--red); }
+  .expl { display:none; background:#fffbe8; border-left:4px solid #e5b800; padding:12px 14px; border-radius:8px; font-size:.92rem; margin-top:6px; line-height:1.5; }
+  .expl.show { display:block; }
+  .btn { background:var(--purple); color:#fff; border:none; border-radius:12px; padding:12px 22px; font-size:1rem; font-weight:700; cursor:pointer; }
+  .btn:hover { background:var(--purple-dark); }
+  .btn.ghost { background:transparent; color:var(--purple); border:2px solid var(--purple); }
+  .hidden { display:none; }
+  #result .big { font-size:2.4rem; font-weight:800; color:var(--purple); text-align:center; }
+  #result .lbl { text-align:center; color:var(--muted); margin-bottom:16px; }
+  .bars { margin:14px 0; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.9rem; }
+  .bar-label { width:130px; color:var(--muted); }
+  .bar-track { flex:1; background:#eee9ff; border-radius:8px; height:14px; overflow:hidden; }
+  .bar-fill { height:100%; background:var(--purple); border-radius:8px; }
+  .advice { background:#eef6ff; border-left:4px solid #3d84ff; padding:12px 14px; border-radius:8px; font-size:.92rem; line-height:1.5; }
+</style>
+<script>
+(function(){
+  var QZ = "physiologie-du-viellissement";
+  function save(score, total){
+    try {
+      var p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}');
+      var prev = p[QZ] || {};
+      p[QZ] = {best: Math.max(prev.best||0, score), last: score, total: total,
+               attempts: (prev.attempts||0)+1, done: score/total >= 0.5};
+      localStorage.setItem('ifsi_progress', JSON.stringify(p));
+    } catch(e){}
+  }
+  window.addEventListener('load', function(){
+    var _orig = window.finish;
+    if (typeof _orig !== 'function') return;
+    window.finish = function(){
+      _orig.apply(this, arguments);
+      try { save(window.score||0, (window.QUESTIONS&&window.QUESTIONS.length)||12); } catch(e){}
+    };
+  });
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🌱 Quiz Physiologie du vieillissement</h1>
+    <p>UE B.1 Sciences biomédicales — niveau partiel IFSI · 12 questions · pièges classiques inclus</p>
+  </header>
+  <div id="quiz"></div>
+  <div id="result" class="card hidden">
+    <div class="big" id="score">–</div>
+    <div class="lbl" id="scorelbl"></div>
+    <div class="bars" id="bars"></div>
+    <div class="advice" id="advice"></div>
+    <div style="text-align:center; margin-top:16px;">
+      <button class="btn ghost" onclick="location.reload()">↻ Recommencer</button>
+    </div>
+  </div>
+</div>
+<script>
+var QUESTIONS = [
+  { q:"Un homme de 78 ans marche lentement, s'est fatigué récemment, a perdu de la force et du poids, et sort moins. Combien de critères de Fried sont réunis, et quelle conclusion ?",
+    opts:["3 critères sur 5 : en zone limite, simple vieillissement habituel","5 critères sur 5 : profil fragile — diminution des réserves, rupture de l'équilibre, incapacité à s'adapter au stress","1 critère seulement : aucune inquiétude","4 critères : profil polypathologique dépendant"],
+    a:1, ex:"Score de Fried : fatigue, perte de force, perte de poids, ralentissement de la marche, réduction des activités — ICI LES 5 SONT PRÉSENTS (> 3 = fragile). Le piège est de banaliser en « vieillissement habituel » : c'est exactement l'erreur que le cours dénonce (retard de PEC). Le patient polypathologique dépendant, lui, ne peut plus effectuer ses activités quotidiennes sans aide." },
+  { q:"Pourquoi le cours insiste-t-il autant sur la confusion entre vieillissement et maladie ?",
+    opts:["Parce que les pathologies du sujet âgé sont toujours incurables","Parce qu'attribuer à tort les symptômes d'une maladie au vieillissement retarde la prise en charge : précoce = facile, tardive = complexe et de mauvaise issue","Parce que les soignants ont tendance à sur-traiter les personnes âgées","Parce que la gériatrie exige un diagnostic différentiel exhaustif avant tout traitement"],
+    a:1, ex:"Message clé du cours : la confusion vieillissement/maladies conduit au « ne pas conclure à tort à un vieillissement habituel → dépister les maladies », car une PEC précoce est facile alors qu'une PEC tardive est complexe et de mauvaise issue." },
+  { q:"Comment le cours définit-il précisément le vieillissement ?",
+    opts:["Un processus pathologique chronique et inéluctable","Un ensemble de modifications physiologiques durables après la maturité : progressif, universel, inéluctable, irréversible, +/- modulable","Un ensemble de maladies qui s'accumulent avec le temps","La période qui suit l'arrêt de l'activité professionnelle"],
+    a:1, ex:"Le vieillissement est UN ENSEMBLE DE MODIFICATIONS PHYSIOLOGIQUES DURABLES APRÈS LA MATURITÉ — ni pathologique en soi, ni un cumul de maladies. Les 5 qualificatifs à réciter : progressif, universel, inéluctable, irréversible, +/- modulable (le seul qui laisse une place à la prévention)." },
+  { q:"Chez un sujet âgé au repos, le débit cardiaque est…",
+    opts:["Diminué d'environ un tiers par rapport au sujet jeune","Stable — c'est l'adaptation à l'effort qui est dégradée","Diminué uniquement en cas de pathologie cardiovasculaire","Augmenté du fait de la compensation par la contraction auriculaire"],
+    a:1, ex:"Piège central du cours : le débit cardiaque est STABLE AU REPOS. À l'effort, l'adaptation ne se fait PAS par l'augmentation de la FC (réponse parasympathique diminuée) mais PAR LA CONTRACTION. Le remplissage ventriculaire diminué est compensé par la contraction auriculaire au repos, ce qui ne fait pas grimper le débit cardiaque." },
+  { q:"Un patient âgé se lève brusquement et se sent mal : céphalées, vision trouble, faiblesse. Quel mécanisme physiologique du cours explique cette hypotension orthostatique ?",
+    opts:["La baisse de sensibilité des baroréflexes","L'augmentation du collagène dans la média artérielle","La fibrose du détrusor","La baisse de dopamine centrale"],
+    a:0, ex:"Baisse de sensibilité des BARORÉFLEXES → hypotension orthostatique (HTO). Attention aux inversions du tableau vasculaire : rigidité artérielle et HTA, elles, sont dues aux fibres élastiques clivées, au collagène ↑ et à la média ↑. La baisse de dopamine touche motricité/coordination/émotion." },
+  { q:"La diminution de la sensation de soif chez le sujet âgé s'explique par…",
+    opts:["La baisse de sérotonine","La baisse de sensibilité des osmorécepteurs de l'hypothalamus","La baisse de sécrétion d'ADH par le rein","L'émoussement gustatif"],
+    a:1, ex:"Sensibilité des OSMORÉCEPTEURS DE L'HYPOTHALAMUS diminuée → sensation de soif diminuée → risque de CONFUSION (déshydratation insidieuse, non ressentie). C'est un exemple parfait du message clé du cours : ne pas banaliser un syndrome confusionnel chez le sujet âgé." },
+  { q:"Le rein vieillissant : quelle affirmation est EXACTE ?",
+    opts:["La clairance diminue de moitié tous les 10 ans","La clairance diminue de moitié tous les 20 ans, imposant l'adaptation des doses médicamenteuses","Le nombre de néphrons augmente compensatoirement","La capacité de concentration des urines augmente, causant des nycturies"],
+    a:1, ex:"La clairance rénale DIMINUE DE MOITIÉ TOUS LES 20 ANS → diminution de la filtration glomérulaire, accumulation des médicaments et métabolites actifs → ADAPTATION DES DOSES obligatoire. Piège : c'est la CAPACITÉ DE CONCENTRATION qui diminue (d'où les nycturies par volumes urinaires accrus), pas l'inverse." },
+  { q:"Quel changement de composition corporelle modifie la pharmacocinétique des médicaments chez le sujet âgé ?",
+    opts:["La masse maigre augmente, diluant les molécules hydrophiles","La masse grasse augmente : volume de distribution ↓ pour les lipophiles, ↑ pour les hydrophiles avec risque de surdosage","La masse hydrique augmente, exposant au surdosage en lipophiles","La composition corporelle ne change pas de façon significative"],
+    a:1, ex:"Masse maigre et masse hydrique ↓, MASSE GRASSE ↑ → Vd modifié : ↓ pour les lipophiles, ↑ pour les hydrophiles AVEC RISQUE DE SURDOSAGE. Ajouté à la baisse de clairance rénale (÷2/20 ans), cela impose de re-calculer toutes les posologies." },
+  { q:"Pourquoi la presbyacousie altère-t-elle la compréhension de la parole même avec un appareillage ?",
+    opts:["Parce que l'atteinte est asymétrique, un seul oreil étant touché","Parce que la discrimination fréquentielle diminue, surtout pour les hautes fréquences, et pas seulement le seuil d'intensité","Parce que la presbyacousie est une surdité de transmission","Parce que le conduit auditif se collabe progressivement"],
+    a:1, ex:"La presbyacousie (cellules ciliées cochléaires + fibres nerveuses auditives) élève les seuils auditifs ET DIMINUE LA DISCRIMINATION FRÉQUENTIELLE (surtout aiguës) : amplifier le son ne restaure pas la discrimination. C'est une surdité de PERCEPTION, bilatérale, progressive — d'où isolement, déclin cognitif et dépression." },
+  { q:"Un patient âgé se plaint que « tout a le même goût » et resucré ses aliments. Quel facteur n'est PAS cité comme aggravant l'émoussement gustatif ?",
+    opts:["La carence en zinc (enzyme la gustine)","Une dysgueusie iatrogène (médicamenteuse)","Le diabète","L'hypertension artérielle"],
+    a:3, ex:"Le cours cite : denture/salivation/muqueuse buccale, DYSGUEUSIE IATROGÈNE, pathologies SNC et ORL, CARENCE EN ZINC (gustine), DIABÈTE. L'HTA n'apparaît pas dans les aggravants du goût. Retenir aussi : le goût SUCRÉ est le mieux conservé." },
+  { q:"Selon le cours, la vaccination du sujet âgé…",
+    opts:["Est inutile car la réponse immunitaire est épuisée","Produit des taux d'anticorps inférieurs MAIS le bénéfice d'une vaccination systématique reste prouvé (DTP, grippe, pneumocoque)","Doit être limitée à la grippe, tous les 5 ans","Ne concerne pas les professionnels de santé"],
+    a:1, ex:"Piège n°1 : « taux d'anticorps inférieurs → vacciner inutile » est FAUX. Réponse immunitaire retardée et diminuée, mais le BÉNÉFICE D'UNE VACCINATION SYSTÉMATIQUE RESTE PROUVÉ : DTP, grippe, pneumocoque. Piège n°2 : le cours précise bien « vaccination des professionnels de santé +++ »." },
+  { q:"Quelle classification correspond à la typologie de Clegg (2013) avec les prévalences du cours ?",
+    opts:["Robuste 25 %, fragile 65 %, pathologique 10-15 %","Réussi 65 %, fragile 25 %, pathologique 10-15 %","Réussi 50 %, fragile 50 %, pathologique 10 %","Robuste 75 %, fragile 15 %, pathologique 10 %"],
+    a:1, ex:"Vieillissement RÉUSSI = 65 % (réserves ++, pas de pathologie) ; FRAGILE = 25 % ; PATHOLOGIQUE = 10-15 %. Le vieillissement est hétérogène : l'importance de « l'âge de l'âgé » varie énormément entre individus, ce qui justifie une évaluation individuelle plutôt qu'un âge civil arbitraire." }
+];
+var cur=0, score=0, answered=false, catScores={};
+function esc(s){ return s.replace(/</g,"&lt;"); }
+function render(){
+  answered=false;
+  if(cur>=QUESTIONS.length){ finish(); return; }
+  const Q=QUESTIONS[cur];
+  document.getElementById('quiz').innerHTML='<div class="card"><div class="meta"><span class="qnum">Q'+(cur+1)+'/'+QUESTIONS.length+'</span><span>Score: '+score+'</span></div><h2 class="q">'+esc(Q.q)+'</h2>'+Q.opts.map((o,i)=>'<button class="opt" id="opt'+i+'" onclick="pick('+i+')">'+esc(o)+'</button>').join('')+'<div class="expl" id="expl"></div><div style="margin-top:14px;text-align:right;"><button class="btn hidden" id="next" onclick="next()">Suivante →</button></div></div>';
+}
+function pick(i){
+  if(answered) return; answered=true;
+  const Q=QUESTIONS[cur];
+  for(let k=0;k<Q.opts.length;k++){ const b=document.getElementById('opt'+k); b.disabled=true; if(k===Q.a) b.classList.add('correct'); }
+  if(i!==Q.a){ document.getElementById('opt'+i).classList.add('wrong'); } else { score++; catScores[cur]=true; }
+  const ex=document.getElementById('expl');
+  ex.textContent=(i===Q.a?"✅ Correct — ":"❌ Non — ")+Q.ex;
+  ex.classList.add('show');
+  document.getElementById('next').classList.remove('hidden');
+}
+function next(){ cur++; render(); }
+function finish(){
+  document.getElementById('quiz').classList.add('hidden');
+  const r=document.getElementById('result'); r.classList.remove('hidden');
+  document.getElementById('score').textContent=score+'/'+QUESTIONS.length;
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let lbl,adv;
+  if(pct>=90){ lbl="Niveau partiel validé — excellent."; adv="Tu maîtrises les mécanismes (HTO/baroréflexes, clairance ÷2/20 ans, Vd hydrophiles/lipophiles) et les pièges. Dernière relecture conseillée : la liste des neurotransmetteurs avec leurs fonctions — c'est une question à points faciles à griller."; }
+  else if(pct>=70){ lbl="Solide — quelques pièges à revoir."; adv="Revois surtout : le débit cardiaque STABLE AU REPOS (adaptation à l'effort par la contraction, pas la FC) et les prévalences 65/25/10-15 % que l'on inverse facilement. Refais ensuite le quiz."; }
+  else if(pct>=50){ lbl="Fragmentaire — fiche à relire avant de retenter."; adv="Relis la §3 (cardio/respiratoire) et la §4 (neuro/rein/pharma) : ce sont les zooms qui portent l'essentiel des questions de partiel. Le tableau §2 (Fried, prévalences, définitions) répond aux questions chiffrées."; }
+  else { lbl="Risque d'échec — reprends le cours pas à pas."; adv="Reprends la fiche depuis la §1 : le cours est construit autour d'UN message (ne pas confondre vieillissement et maladie) et d'UNE logique (perte de réserve → homéostasie fragile → inadaptation au stress). Comprends ce squelette avant d'apprendre les détails par organe."; }
+  document.getElementById('scorelbl').textContent=lbl;
+  document.getElementById('advice').innerHTML="<strong>Conseil :</strong> "+adv;
+  document.getElementById('bars').innerHTML=QUESTIONS.map((Q,i)=>'<div class="bar-row"><div class="bar-label">Q'+(i+1)+'</div><div class="bar-track"><div class="bar-fill" style="width:'+(catScores[i]?100:0)+'%"></div></div><span>'+(catScores[i]?'✔':'✘')+'</span></div>').join('');
+}
+render();
+</script>
+</body>
+</html>

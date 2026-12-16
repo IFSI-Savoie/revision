@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Système respiratoire — IFSI</title>
+<style>
+  :root { --purple:#6d4aff; --purple-dark:#5233cc; --green:#2e9e5b; --red:#d64545; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:24px 16px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  header { text-align:center; margin-bottom:24px; }
+  header h1 { color:var(--purple); font-size:1.6rem; }
+  header p { color:var(--muted); margin-top:6px; font-size:.95rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:24px; margin-bottom:16px; }
+  .meta { display:flex; justify-content:space-between; color:var(--muted); font-size:.9rem; margin-bottom:14px; }
+  .qnum { background:var(--purple); color:#fff; border-radius:999px; padding:2px 12px; font-weight:700; font-size:.85rem; }
+  h2.q { font-size:1.1rem; line-height:1.45; margin-bottom:18px; }
+  .opt { display:block; width:100%; text-align:left; background:#f3f1ff; border:2px solid transparent; border-radius:12px; padding:13px 16px; margin-bottom:10px; cursor:pointer; font-size:.98rem; color:var(--text); transition:all .15s ease; }
+  .opt:hover:not(:disabled) { border-color:var(--purple); }
+  .opt:disabled { cursor:default; opacity:.85; }
+  .opt.correct { background:#e5f6ec; border-color:var(--green); font-weight:700; }
+  .opt.wrong { background:#fdeaeb; border-color:var(--red); }
+  .expl { display:none; background:#fffbe8; border-left:4px solid #e5b800; padding:12px 14px; border-radius:8px; font-size:.92rem; margin-top:6px; line-height:1.5; }
+  .expl.show { display:block; }
+  .btn { background:var(--purple); color:#fff; border:none; border-radius:12px; padding:12px 22px; font-size:1rem; font-weight:700; cursor:pointer; }
+  .btn:hover { background:var(--purple-dark); }
+  .btn.ghost { background:transparent; color:var(--purple); border:2px solid var(--purple); }
+  .hidden { display:none; }
+  #result .big { font-size:2.4rem; font-weight:800; color:var(--purple); text-align:center; }
+  #result .lbl { text-align:center; color:var(--muted); margin-bottom:16px; }
+  .bars { margin:14px 0; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.9rem; }
+  .bar-label { width:130px; color:var(--muted); }
+  .bar-track { flex:1; background:#eee9ff; border-radius:8px; height:14px; overflow:hidden; }
+  .bar-fill { height:100%; background:var(--purple); border-radius:8px; }
+  .advice { background:#eef6ff; border-left:4px solid #3d84ff; padding:12px 14px; border-radius:8px; font-size:.92rem; line-height:1.5; }
+</style>
+<script>
+(function(){
+  var QZ = "systeme-respiratoire";
+  function save(score, total){
+    try {
+      var p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}');
+      var prev = p[QZ] || {};
+      p[QZ] = {best: Math.max(prev.best||0, score), last: score, total: total,
+               attempts: (prev.attempts||0)+1, done: score/total >= 0.5};
+      localStorage.setItem('ifsi_progress', JSON.stringify(p));
+    } catch(e){}
+  }
+  window.addEventListener('load', function(){
+    var _orig = window.finish;
+    if (typeof _orig !== 'function') return;
+    window.finish = function(){
+      _orig.apply(this, arguments);
+      try { save(window.score||0, (window.QUESTIONS&&window.QUESTIONS.length)||12); } catch(e){}
+    };
+  });
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🫁 Quiz Système respiratoire</h1>
+    <p>Anatomie &amp; physiologie respiratoire — niveau partiel IFSI · 12 questions · pièges classiques inclus</p>
+  </header>
+  <div id="quiz"></div>
+  <div id="result" class="card hidden">
+    <div class="big" id="score">–</div>
+    <div class="lbl" id="scorelbl"></div>
+    <div class="bars" id="bars"></div>
+    <div class="advice" id="advice"></div>
+    <div style="text-align:center; margin-top:16px;">
+      <button class="btn ghost" onclick="location.reload()">↻ Recommencer</button>
+    </div>
+  </div>
+</div>
+<script>
+var QUESTIONS = [
+  { q:"L'air entre dans les alvéoles parce que…",
+    opts:["Les alvéoles se contractent activement pour aspirer l'air","La Palv devient inférieure à la Patm lors de l'inspiration","La Patm diminue spontanément à l'inspiration","Les cils bronchiques poussent l'air vers l'alvéole"],
+    a:1, ex:"L'air va toujours de la haute vers la basse pression. Les muscles inspiratoires augmentent le volume thoracique → Palv < Patm → air entrant. Les alvéoles n'ont AUCUNE contractilité : leur variation de volume est passive, assurée par des structures extra-alvéolaires." },
+  { q:"Concernant les muscles respiratoires, quelle affirmation est EXACTE ?",
+    opts:["L'expiration calme est active, orchestrée par les intercostaux internes","Les scalènes et SCM jouent un rôle majeur dans l'inspiration calme","L'expiration calme est entièrement passive","Le diaphragme intervient à l'expiration, les intercostaux à l'inspiration"],
+    a:2, ex:"L'expiration calme est ENTIÈREMENT passive (relâchement des inspiratoires). Les intercostaux internes et la paroi abdominale ne se contractent qu'à l'expiration FORCÉE, et scalènes/SCM sont des accessoires quasi muets au repos." },
+  { q:"VT = 500 ml et FR = 15/min. Quelle est la ventilation MINUTE (V̇E) ?",
+    opts:["3000 ml/min","5250 ml/min","7500 ml/min","1500 ml/min"],
+    a:2, ex:"V̇E = VT × FR = 500 × 15 = 7500 ml/min. Piège : proposer 3000 ml/min (la ventilation alvéolaire donnée par le cours, qui tient compte de l'espace mort) ou tenter un faux produit intermédiaire. Connaître V̇E ET VA : les deux sont dans le cours." },
+  { q:"Quelle liste correspond EXACTEMENT aux zones de l'arbre bronchique ?",
+    opts:["Zone de conduction : jusqu'à la bronchiole TERMINALE ; zone respiratoire : bronchiole respiratoire → canal alvéolaire → acinus","Zone de conduction : jusqu'à la bronchiole RESPIRATOIRE ; zone respiratoire : alvéoles uniquement","Zone de conduction : jusqu'aux bronches segmentaires ; zone respiratoire : bronchioles et alvéoles","Toute la bronchiole appartient à la zone respiratoire"],
+    a:0, ex:"La frontière est la bronchiole terminale : en amont on conduit, en aval (bronchiole respiratoire, canal alvéolaire, sac alvéolaire = acinus) on échange. Confondre bronchiole terminale et respiratoire est LE piège de cette question." },
+  { q:"Poumon droit vs poumon gauche selon le cours :",
+    opts:["3 lobes à droite / 2 lobes à gauche, avec plus de segments à droite","3 lobes à droite / 2 lobes à gauche, mais 10 segments des deux côtés","2 lobes à droite / 3 lobes à gauche, 10 segments des deux côtés","3 lobes des deux côtés, 10 segments à droite seulement"],
+    a:1, ex:"Droit : 3 lobes, 10 segments. Gauche : 2 lobes (le cœur prend la place), mais AUSSI 10 segments. Les deux poumons comptent 10 bronches segmentaires — l'inversion droite/gauche est le piège classique." },
+  { q:"Pourquoi l'O2 dissous seul est-il insuffisant pour oxygéner les tissus ?",
+    opts:["Il n'existe aucun O2 dissous dans le sang","Il ne représente que 0,3 ml/100 ml à PaO2 = 100 mmHg, alors que les besoins sont ≈ 250 ml/min","Il est toxique pour les hématies","Il ne circule que dans le plasma veineux"],
+    a:1, ex:"O2 dissous = 0,003 ml/100 ml/mmHg → 0,3 ml/100 ml à 100 mmHg, soit ~15 ml/min pour un débit cardiaque de 5 l/min, contre des besoins de 250 ml/min. L'Hb est indispensable : 1 g fixe 1,39 ml d'O2, soit 20,8 ml/100 ml à 15 g/dl." },
+  { q:"Toutes ces situations déplacent la courbe de dissociation de l'Hb vers la DROITE (baisse d'affinité, P50 ↑), SAUF UNE. Laquelle ?",
+    opts:["Augmentation des H+ (effet Bohr)","Augmentation de la PCO2","Augmentation de la température","Ferroconcentration normale du 2,3-DPG au repos"],
+    a:3, ex:"Les 4 facteurs de déplacement à droite : ↑H+, ↑PCO2, ↑T°, ↑2,3-DPG. La 4e option ne décrit aucune augmentation : le 2,3-DPG au repos, stable, ne déplace rien. Le muscle à l'effort concentre chaud + acide + hypercapnie = libération optimale de l'O2." },
+  { q:"L'anhydrase carbonique, accélérant la transformation CO2 + H2O → H2CO3 → H+ + HCO3−, agit :",
+    opts:["Dans le plasma, lentement","Uniquement dans le globule rouge","Dans le plasma ET le globule rouge à vitesse identique","Uniquement dans les poumons"],
+    a:1, ex:"La réaction est lente dans le plasma mais RAPIDE dans le GR grâce à l'anhydrase carbonique. Le bicarbonate formé ressort du GR, l'H+ est retenu (en partie fixé par l'Hb réduite = effet Bohr)." },
+  { q:"Une personne hyperventile quelques minutes. Quel désordre attendu ?",
+    opts:["Acidose respiratoire","Alcalose respiratoire","Acidose métabolique","Aucun : la ventilation ne touche pas au pH"],
+    a:1, ex:"Hyperventilation → ↑élimination du CO2 → ↓PCO2 → ↓H+ → ALCALOSE respiratoire. L'inverse (hypoventilation) donne l'acidose respiratoire. Le système bicarbonate/acide carbonique est le tampon le plus important de l'organisme." },
+  { q:"Les chimiorécepteurs CENTRAUX sont sensibles :",
+    opts:["Au pH, à la PO2 et à la PCO2 du sang artériel","Uniquement au pH du LCR","Uniquement à la PO2 du LCR","À la PO2 du sang veineux"],
+    a:1, ex:"Les chimiorécepteurs centraux (paroi du 4e ventricule) ne goûtent QUE le pH du LCR. Ce sont les périphériques (corps carotidiens → IX ; corps aortiques → X) qui mesurent pH + PO2 + PCO2 artériels." },
+  { q:"Un intoxiqué au cyanure présente une hypoxie tissulaire majeure alors que sa PaO2 est quasi normale. Comment nommer ce type d'hypoxie ?",
+    opts:["Hypoxémie par anomalie de diffusion","Hypoxie histotoxique","Hypoxie par ↓Q (choc hémodynamique)","Hypoxie par intoxication au CO"],
+    a:1, ex:"Le cyanure bloque la cytochrome oxydase : la capacité du TISSU à utiliser l'O2 disparaît = hypoxie HISTOTOXIQUE. Le CO, lui, diminue la capacité de TRANSPORT ; le choc diminue le DÉBIT sanguin ; l'anémie diminue la CaO2. Quatre mécanismes distincts à ne pas confondre." },
+  { q:"Sous ventilation artificielle en pression positive, le débit inspiratoire est généré par :",
+    opts:["La contraction du diaphragme du patient","L'augmentation de la pression appliquée au-dessus de la Patm","Une chute de la Palv obtenue par relâchement musculaire","Les intercostaux externes"],
+    a:1, ex:"Logique inversée vs respiration spontanée : la machine AUGMENTE la Patm au-dessus de Palv, l'air entre, et c'est le volume qui déplace ensuite diaphragme et paroi thoracique." },
+  }];
+var cur=0, score=0, answered=false, catScores={};
+function esc(s){ return s.replace(/</g,"&lt;"); }
+function render(){
+  answered=false;
+  if(cur>=QUESTIONS.length){ finish(); return; }
+  const Q=QUESTIONS[cur];
+  document.getElementById('quiz').innerHTML='<div class="card"><div class="meta"><span class="qnum">Q'+(cur+1)+'/'+QUESTIONS.length+'</span><span>Score: '+score+'</span></div><h2 class="q">'+esc(Q.q)+'</h2>'+Q.opts.map((o,i)=>'<button class="opt" id="opt'+i+'" onclick="pick('+i+')">'+esc(o)+'</button>').join('')+'<div class="expl" id="expl"></div><div style="margin-top:14px;text-align:right;"><button class="btn hidden" id="next" onclick="next()">Suivante →</button></div></div>';
+}
+function pick(i){
+  if(answered) return; answered=true;
+  const Q=QUESTIONS[cur];
+  for(let k=0;k<Q.opts.length;k++){ const b=document.getElementById('opt'+k'); b.disabled=true; if(k===Q.a) b.classList.add('correct'); }
+  if(i!==Q.a){ document.getElementById('opt'+i).classList.add('wrong'); } else { score++; catScores[cur]=true; }
+  const ex=document.getElementById('expl');
+  ex.textContent=(i===Q.a?"✅ Correct — ":"❌ Non — ")+Q.ex;
+  ex.classList.add('show');
+  document.getElementById('next').classList.remove('hidden');
+}
+function next(){ cur++; render(); }
+function finish(){
+  document.getElementById('quiz').classList.add('hidden');
+  const r=document.getElementById('result'); r.classList.remove('hidden');
+  document.getElementById('score').textContent=score+'/'+QUESTIONS.length;
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let lbl,adv;
+  if(pct>=90){ lbl="Niveau partiel validé — excellent."; adv="Tu maîtrises la mécanique ET le transport des gaz. Vérifie une dernière fois les valeurs chiffrées (V̇E 7500 / VA 3000, P50 = 27, seuil 60 mmHg) : ce sont des points faciles à l'examen."; }
+  else if(pct>=70){ lbl="Solide — quelques pièges à revoir."; adv="Revois surtout : différence VE/ventilation alvéolaire, chimiorécepteurs centraux (LCR!) vs périphériques (IX/X), et les 4 types d'hypoxie. Refais le quiz après correction."; }
+  else if(pct>=50){ lbl="Fragmentaire — fiche à relire avant de retenter."; adv="Relis la fiche §1 (l'histoire du flux de pressions) puis §4 (courbe de dissociation). Le système respiratoire est très « chiffré » : apprends le tableau §2 par cœur."; }
+  else { lbl="Risque d'échec — reprends le cours pas à pas."; adv="Commence par la mécanique de base (pourquoi l'air entre, ce qui est actif/passif), puis le transport des gaz. Ne passe pas au quiz avant de savoir refaire le raisonnement Palv/Patm."; }
+  document.getElementById('scorelbl').textContent=lbl;
+  document.getElementById('advice').innerHTML="<strong>Conseil :</strong> "+adv;
+  document.getElementById('bars').innerHTML=QUESTIONS.map((Q,i)=>'<div class="bar-row"><div class="bar-label">Q'+(i+1)+'</div><div class="bar-track"><div class="bar-fill" style="width:'+(catScores[i]?100:0)+'%"></div></div><span>'+(catScores[i]?'✔':'✘')+'</span></div>').join('');
+}
+render();
+</script>
+</body>
+</html>

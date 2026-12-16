@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche — Maladies coronariennes</title>
+<style>
+  :root { --purple:#6d4aff; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; --accent:#e5b800; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); padding:24px 16px; }
+  .wrap { max-width:760px; margin:0 auto; }
+  header { text-align:center; margin-bottom:20px; }
+  header h1 { color:var(--purple); font-size:1.7rem; }
+  header p { color:var(--muted); margin-top:4px; font-size:.9rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:22px; margin-bottom:16px; }
+  h2 { color:var(--purple); font-size:1.15rem; margin-bottom:12px; }
+  p, li { line-height:1.6; font-size:.97rem; }
+  ul { padding-left:22px; margin:8px 0; }
+  .story { background:#f3f1ff; border-left:4px solid var(--purple); padding:12px 14px; border-radius:8px; line-height:1.6; }
+  table { border-collapse:collapse; width:100%; margin:8px 0; }
+  th, td { border:1px solid #e3e0f5; padding:8px 12px; text-align:left; font-size:.93rem; }
+  th { background:#f3f1ff; color:var(--purple); }
+  .tip { background:#fffbe8; border-left:4px solid var(--accent); padding:10px 14px; border-radius:8px; margin:10px 0; font-size:.93rem; }
+  .memo ol { padding-left:22px; }
+  .memo li { margin-bottom:7px; }
+  .memo b { color:var(--purple); }
+  footer { text-align:center; color:var(--muted); font-size:.8rem; margin-top:18px; }
+  @media print { body { background:#fff; padding:0; } .card { box-shadow:none; border:1px solid #ddd; page-break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🫀 Fiche de révision — Maladies coronariennes</h1>
+    <p>Épidémiologie, SCC, SCA non ST+, SCA ST+ · UE B.1 Sciences biomédicales · Pascal Motreff, MD, PhD (CHU Clermont-Ferrand)</p>
+  </header>
+
+  <div class="card">
+    <h2>1 · L'histoire : une seule maladie, deux visages</h2>
+    <div class="story">
+      Les maladies cardiovasculaires sont la <b>1re cause de mortalité en France</b> — omniprésentes dans la vie d'un(e) IDE. Au cœur du récit :
+      l'<b>athérosclérose</b>, définie par l'OMS (1958) comme une accumulation focale (intima des artères de gros et moyen calibre) de lipides,
+      glucides complexes, sang et produits sanguins, tissu fibreux, dépôts calcaires, avec modifications de la média. Longtemps, l'artère se
+      <b>remodelle et compense</b> : la plaque grossit sans réduire la lumière — d'où des décennies de silence. Puis la lumière se réduit
+      progressivement (sténose) et l'effort devient insuffisant en apports O₂ : c'est l'<b>angor stable</b>. Le drame arrive quand la plaque se
+      <b>déstabilise (rupture, érosion, spasme)</b> et se complique d'un <b>thrombus</b> : c'est le <b>syndrome coronarien aigu</b>. Clé de voûte
+      du cours : <i>le SCA ou la mort subite peuvent survenir sans que le patient n'ait jamais eu d'angor</i>. Tout tient dans le triptyque
+      <b>athérosclérose → thrombose → ischémie</b>, et la même maladie se lit comme un continuum : ischémie silencieuse → angor stable →
+      SCA non ST+ (subocclusion, menace d'infarctus) → SCA ST+ (occlusion totale et persistante : l'infarctus, urgence absolue).
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2 · Le continuum coronaire d'un coup d'œil (synthèse du cours)</h2>
+    <table>
+      <tr><th></th><th>Ischémie silencieuse</th><th>Angor stable (SCC)</th><th>SCA non ST+</th><th>SCA ST+</th></tr>
+      <tr><td>Clinique</td><td>Asymptomatique</td><td>Douleur d'angor à l'effort, cédant au repos</td><td>Douleur au repos, de novo, crescendo</td><td>Douleur prolongée <b>&gt; 20 mn</b>, intense</td></tr>
+      <tr><td>ECG</td><td>Peut être normal</td><td>Normal ou anomalie de repolarisation</td><td>Normal, sous-décalage ST ou onde T inversée</td><td><b>Sus-décalage persistant du ST</b></td></tr>
+      <tr><td>Biologie</td><td>Normale</td><td>Peut être normale</td><td>Élévation troponine ±</td><td>Élévation troponine et CPK (secondaire)</td></tr>
+      <tr><td>Hémodynamique</td><td>Conservée</td><td>Conservée</td><td>Atteinte contractile segmentaire ±</td><td>Atteinte contractile segmentaire</td></tr>
+    </table>
+    <p><b>Épidémiologie :</b> plus de <b>100 000 SCA hospitalisés/an</b> ; majoritairement des hommes ; forte progression chez la femme
+    (mortalité CV <b>&gt; 8 fois</b> celle du cancer du sein) ; plus de <b>2 millions de Français en ALD</b> pour maladie CV ;
+    <b>120 000 IDM/an (40 000 décès)</b> ; 1,5 million de coronariens (2013, âge moyen 71 ans, 66 % d'hommes, 3e cause d'ALD).
+    IDM : maladie majoritairement masculine (75 %), âge moyen 63 ans (en baisse) ; 1 homme sur 2 et 1 femme sur 4 ont moins de 60 ans au moment du SCA.</p>
+    <p><b>FRCV :</b> non modifiables = âge (H &gt; 50, F &gt; 60), sexe masculin, hérédité (1er degré : H &lt; 55, F &lt; 65). Modifiables = tabac
+    (FRCV majeur du sujet jeune, effet bénéfice rapide du sevrage), hypercholestérolémie (LDL-C : lien quasi linéaire avec le risque),
+    HTA, diabète, obésité (IMC &gt; 30) / surpoids (IMC &gt; 25), facteurs psycho-sociaux. Protecteurs : fruits et légumes, activité physique,
+    faible consommation d'alcool. FRCV spécifiques : ménopause précoce, maladie inflammatoire chronique, corticothérapie au long cours,
+    IRC et dialyse (calcifications), irradiation thoracique, cannabis et cocaïne (thrombose, spasme). <b>Alcoolisme : NON comme FRCV coronaire
+    (pour cardiomyopathie : OUI)</b>. Notion de <b>risque CV global</b> : effet multiplicatif de l'accumulation des FRCV.</p>
+  </div>
+
+  <div class="card">
+    <h2>3 · Zoom — Angor stable : diagnostic et bilan</h2>
+    <ul>
+      <li><b>Diagnostic essentiellement d'interrogatoire</b> ; examen physique pauvre, souvent normal.</li>
+      <li><b>Douleur typique :</b> constrictive (serrement en étau) ou brûlure, <b>médiothoracique</b>, irradiations cervicale, maxillaire inférieure,
+      scapulaire et brachiale gauche ; brève, à l'effort, cédant au repos, <b>sensible à la trinitrine</b>.</li>
+      <li><b>Physiopath :</b> déséquilibre apports/besoins en O₂. Apports = saturation O₂, extraction O₂, débit coronaire. Besoins = fréquence
+      cardiaque (chronotropisme), contraction (inotropisme), tension pariétale. Les anti-angineux augmentent le débit ou diminuent les besoins.</li>
+      <li><b>Cascade ischémique (à réciter dans l'ordre) :</b> anomalie métabolique → anomalie de contraction segmentaire du VG → anomalie ECG → douleur thoracique.</li>
+      <li><b>ECG :</b> souvent normal au repos en l'absence d'ischémie. <b>Troponines et enzymes cardiaques ne s'élèvent qu'en cas d'IDM</b> — aucun
+      marqueur biologique ne diagnostique le SCC.</li>
+      <li><b>4 tests fonctionnels :</b> épreuve d'effort (objectif : FC max théorique <b>220 − âge</b> ; simple, peu coûteux, mais ininterprétable si
+      ECG basal anormal ou effort impossible), scintigraphie myocardique au thallium (défaut de fixation à l'effort ; récupération = myocarde
+      vivant sous-perfusé, absence de récupération = cicatrice), écho/IRM de stress (stress par effort ou <b>dobutamine</b>), coroscanner
+      (résolution 600 μm ; intéressant pour ÉCARTER la maladie si probabilité faible).</li>
+      <li><b>Coronarographie :</b> morphologique invasif, <b>400 000/an</b>, par ponction artérielle (radiale) sous anesthésie locale — examen
+      incontournable pour confirmer et guider ; <b>FFR : revascularisation si &lt; 0,80</b> (si ambiguïté sur sténose 50-70 %). IVUS/OCT si ambiguïté morphologique.</li>
+      <li><b>Traitement — objectifs :</b> freiner l'athérosclérose, traiter les symptômes, éviter événements graves (SCA, mort subite).
+      De la crise : dérivés nitrés d'action rapide (spray, Natispray®) ; fond : bêta-bloquant, inhibiteur calcique… Revascularisation si
+      patient symptomatique et/ou ischémie étendue. Acronyme <b>« BASIC »</b> : Bêta-bloquant, Antiagrégant, Statines, IEC, Correction des facteurs de risque.</li>
+      <li><b>Angioplastie :</b> ~200 000/an ; stent métallique, aujourd'hui <b>tous actifs</b> (drogues cytostatiques anti-resténose) ;
+      <b>DAPT : 6 mois dans le SCC, 12 mois dans le SCA</b>, réduite de moitié si haut risque hémorragique ; thrombose surtout premières
+      heures/jours/semaines ; rota-blator (fraises 1,25-2 mm, 150 000-200 000 tours/min) pour lésions résistantes. <b>Pontage</b> : meilleur
+      résultat à long terme des ponts ATI (+++) ; sous CEC ; choix PCI vs CABG en <b>Heart-Team</b> (pontage préféré si diabète, FEVG &lt; 35 %,
+      pluritronculaire avec SYNTAX ≥ 23, calcifications massives…).</li>
+      <li><b>Suivi annuel :</b> clinique, ECG, échocardiographie ; AAP double après stenting <b>3 à 12 mois</b> puis simple à vie (aspirine faible
+      dose) ; statines (+ ezetimibe) pour <b>LDL &lt; 0,55 g/l</b> ; substituts nicotiniques autorisés ; <b>appel au 15 si récidive douloureuse prolongée</b>.</li>
+    </ul>
+    <div class="tip">💡 Ne pas confondre : épreuve d'effort normale = atteindre la FC max théorique SANS anomalie ECG NI douleur. Et le coroscanner sert à ÉCARTER la maladie (probabilité faible), pas à la confirmer — c'est la coronarographie qui confirme.</div>
+  </div>
+
+  <div class="card">
+    <h2>4 · Zoom — SCA non ST+ vs SCA ST+ : deux urgences différentes</h2>
+    <ul>
+      <li><b>Douleur thoracique impose un ECG en moins de 10 mn</b> (premier contact médical) — importance de l'IAO +++.</li>
+      <li><b>SCA non ST+ = menace d'infarctus</b> : subocclusion athéro-thrombotique, <b>spasme coronaire +++</b>, micro-emboles, occlusion
+      intermittente. Anciennes définitions : angor instable (de novo, crescendo, de repos) + IDM sans sus-décalage. ECG : pas de sus-décalage
+      persistant — peut être NORMAL ou montrer sous-décalage ST / inversion des ondes T. <b>Troponines T et I</b> : spécifiques du cœur, jamais
+      présentes dans le sérum à l'état physiologique, sensibles et spécifiques, témoignent d'une souffrance myocardique des heures/jours
+      précédant le dosage. <b>Pas de test fonctionnel dans le SCA !</b> Hospitalisation USIC, traitement médical optimal (anticoagulant :
+      fondaparinux ou HNF ; aspirine puis 2e AAP après la coro ; statines fortes doses ; antiangineux ± vasodilatateurs IV),
+      <b>coronarographie pronostique précoce &lt; 72 h voire 24 h</b>, d'autant plus urgente que instabilité clinique, terrain fragile,
+      modifications ECG, libération de troponines. Pronostic : sévère en phase aiguë (risque de dégénérer en SCA ST+ ou mort subite) mais
+      généralement bon à distance (<b>pas de dégât myocardique</b>) ; DAPT 6-12 mois. Diagnostic différentiel : embolie pulmonaire, dissection
+      aortique, péricardite, myocardite, douleurs digestives ou pariétales (aucun signe ECG pathognomonique).</li>
+      <li><b>SCA ST+ = infarctus</b> : occlusion <b>totale et persistante</b> (rupture ou érosion de plaque + thrombus). Douleur intense,
+      prolongée, persistante, sensation de mort imminente ; <b>ECG « qualifiant »</b> en urgence : sus-décalage ST sur le territoire
+      (ex. DII, DIII, aVF, V4-V6). <b>Course contre la montre +++</b> : la biologie n'attend pas (troponines et CPK s'élèvent secondairement,
+      à un niveau reflétant l'étendue de la nécrose) ; <b>pas de tests fonctionnels</b>. Pourquoi faire vite : sauver du myocarde ET éviter la
+      mort subite des premières heures — <b>la majorité des décès survient avant d'arriver à l'hôpital</b>. Reperfusion si SCA datant de
+      <b>moins de 12 heures</b> : angioplastie primaire si désobstruction possible <b>en moins de 90 minutes</b> (technique privilégiée :
+      succès &gt; 95 %, bilan lésionnel, abord radial, prémédication dose de charge DAPT + héparine, direct stenting, stent actif) ;
+      sinon fibrinolyse <b>pré-hospitalière &lt; 30 mn après le premier contact médical</b> (bolus de ténéctéplase adapté au poids ; avantages :
+      disponible, rapide, efficacité 60 % non dépendante de l'opérateur ; inconvénients : risque hémorragique, efficacité qui diminue avec
+      l'ancienneté du thrombus, exige certitude diagnostique) puis transfert avec coronarographie <b>&lt; 24 h</b>. Post-IDM : USIC 48-72 h
+      (scope, mobilisation précoce), hospitalisation 5-7 j, arrêt de travail 1 mois, ± réadaptation. <b>Mortalité hospitalière &lt; 3 % ;
+      ≈ 10 % à 1 an.</b></li>
+      <li><b>Ordonnance de sortie post-IDM :</b> Aspirine + anti-P2Y12 (12 mois) ; bêta-bloquant ; IEC ou ARA2 (si IC ou FE &lt; 40 %) ;
+      éplérénone (si IC ou FE &lt; 40 %) ; statine (<b>LDL &lt; 0,55 g/l</b>) ; correction FRCV ; réadaptation ; <b>défibrillateur implantable si
+      FEVG &lt; 35 %</b>.</li>
+    </ul>
+    <div class="tip">💡 Le piège maître du partiel : « SCA non ST+ = ça va, SCA ST+ = urgence ». VRAI pour l'urgence de reperfusion, mais le SCA non ST+ reste SÉVÈRE en phase aiguë (risque de dégénérer en SCA ST+ ou mort subite) — USIC obligatoire, coro &lt; 72 h.</div>
+  </div>
+
+  <div class="card memo">
+    <h2>5 · Impératifs par cœur 🧠</h2>
+    <ol>
+      <li>Maladies CV = <b>1re cause de mortalité en France</b> ; &gt; 100 000 SCA/an ; <b>120 000 IDM/an, 40 000 décès</b></li>
+      <li>Continuum : <b>athérosclérose → thrombose</b> ; SCC et SCA = 2 présentations de LA MÊME maladie</li>
+      <li>Le SCA/la mort subite peuvent survenir <b>sans angor préalable</b> (compensation par remodelage)</li>
+      <li>Douleur thoracique → <b>ECG en moins de 10 mn</b></li>
+      <li>Angor typique : constrictif, médiothoracique, irradiations <b>cervicale/maxillaire/scapulaire/brachiale gauche</b>, à l'effort, cédant au repos, <b>sensible à la trinitrine</b></li>
+      <li><b>Cascade ischémique :</b> métabolique → contraction → ECG → douleur</li>
+      <li>Troponines élevées <b>uniquement dans l'IDM</b> (jamais dans le SCC pur) ; spécifiques du cœur, absentes du sérum physiologique</li>
+      <li>FC max théorique à l'effort = <b>220 − âge</b> ; EE négative = aucun anomalie ECG ni douleur</li>
+      <li><b>FFR &lt; 0,80</b> = seuil de revascularisation (sténose ambiguë 50-70 %)</li>
+      <li><b>SCA non ST+ :</b> ECG sans sus-décalage (normal, sous-décalage ST, onde T inversée) ; <b>jamais de test fonctionnel</b> ; coronarographie &lt; 72 h voire 24 h ; <b>menace d'infarctus</b> ; spasme +++ ; pronostic bon à distance (pas de dégât myocardique)</li>
+      <li><b>SCA ST+ :</b> occlusion totale et persistante ; douleur <b>&gt; 20 mn</b> ; reperfusion si &lt; 12 h ; <b>angioplastie privilégiée si &lt; 90 mn</b>, sinon fibrinolyse pré-hosp. &lt; 30 mn après PCM (ténéctéplase, efficacité 60 %) puis coro &lt; 24 h</li>
+      <li>La majorité des décès de l'IDM survient <b>avant l'arrivée à l'hôpital</b> (mort subite, FV des premières heures)</li>
+      <li><b>DAPT : 6 mois (SCC) / 12 mois (SCA)</b>, réduite de moitié si haut risque hémorragique ; puis aspirine faible dose à vie</li>
+      <li><b>LDL-C &lt; 0,55 g/l</b> en prévention secondaire (statine puissante forte dose ± ezetimibe)</li>
+      <li>Post-IDM : IEC/ARA2 + éplérénone si IC ou FE &lt; 40 % ; <b>DAI si FEVG &lt; 35 %</b> ; mortalité 1 an ≈ 10 %</li>
+      <li>FRCV : alcoolisme <b>NON</b> pour la maladie coronaire (OUI pour la cardiomyopathie) ; cannabis/cocaïne = SCA par thrombose et spasme</li>
+      <li>« BASIC » : Bêta-bloquant, Antiagrégant, Statines, IEC, Correction des FdR ; choix PCI/CABG en <b>Heart-Team</b></li>
+    </ol>
+  </div>
+
+  <footer>Fiche générée à partir des cours IFSI (P. Motreff, 4 PDF) — usage personnel de révision · Ctrl+P / ⌘+P pour imprimer en PDF</footer>
+</div>
+</body>
+</html>

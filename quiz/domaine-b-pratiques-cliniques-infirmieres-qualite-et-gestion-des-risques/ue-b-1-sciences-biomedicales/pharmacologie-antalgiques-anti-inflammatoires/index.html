@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Antalgiques & Anti-inflammatoires — IFSI</title>
+<style>
+  :root { --purple:#6d4aff; --purple-dark:#5233cc; --green:#2e9e5b; --red:#d64545; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:24px 16px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  header { text-align:center; margin-bottom:24px; }
+  header h1 { color:var(--purple); font-size:1.6rem; }
+  header p { color:var(--muted); margin-top:6px; font-size:.95rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:24px; margin-bottom:16px; }
+  .meta { display:flex; justify-content:space-between; color:var(--muted); font-size:.9rem; margin-bottom:14px; }
+  .qnum { background:var(--purple); color:#fff; border-radius:999px; padding:2px 12px; font-weight:700; font-size:.85rem; }
+  h2.q { font-size:1.05rem; line-height:1.45; margin-bottom:18px; }
+  .opt { display:block; width:100%; text-align:left; background:#f3f1ff; border:2px solid transparent; border-radius:12px; padding:13px 16px; margin-bottom:10px; cursor:pointer; font-size:.98rem; color:var(--text); transition:all .15s ease; }
+  .opt:hover:not(:disabled) { border-color:var(--purple); }
+  .opt:disabled { cursor:default; opacity:.85; }
+  .opt.correct { background:#e5f6ec; border-color:var(--green); font-weight:700; }
+  .opt.wrong { background:#fdeaeb; border-color:var(--red); }
+  .expl { display:none; background:#fffbe8; border-left:4px solid #e5b800; padding:12px 14px; border-radius:8px; font-size:.92rem; margin-top:6px; line-height:1.5; }
+  .expl.show { display:block; }
+  .btn { background:var(--purple); color:#fff; border:none; border-radius:12px; padding:12px 22px; font-size:1rem; font-weight:700; cursor:pointer; }
+  .btn:hover { background:var(--purple-dark); }
+  .btn.ghost { background:transparent; color:var(--purple); border:2px solid var(--purple); }
+  .hidden { display:none; }
+  #result .big { font-size:2.4rem; font-weight:800; color:var(--purple); text-align:center; }
+  #result .lbl { text-align:center; color:var(--muted); margin-bottom:16px; }
+  .bars { margin:14px 0; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.9rem; }
+  .bar-label { width:130px; color:var(--muted); }
+  .bar-track { flex:1; background:#eee9ff; border-radius:8px; height:14px; overflow:hidden; }
+  .bar-fill { height:100%; background:var(--purple); border-radius:8px; }
+  .advice { background:#eef6ff; border-left:4px solid #3d84ff; padding:12px 14px; border-radius:8px; font-size:.92rem; line-height:1.5; }
+</style>
+<script>
+(function(){
+  var QZ = "pharmacologie-antalgiques-anti-inflammatoires";
+  function save(score, total){
+    try {
+      var p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}');
+      var prev = p[QZ] || {};
+      p[QZ] = {best: Math.max(prev.best||0, score), last: score, total: total,
+               attempts: (prev.attempts||0)+1, done: score/total >= 0.5};
+      localStorage.setItem('ifsi_progress', JSON.stringify(p));
+    } catch(e){}
+  }
+  window.addEventListener('load', function(){
+    var _orig = window.finish;
+    if (typeof _orig !== 'function') return;
+    window.finish = function(){
+      _orig.apply(this, arguments);
+      try { save(window.score||0, (window.QUESTIONS&&window.QUESTIONS.length)||12); } catch(e){}
+    };
+  });
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>💊 Quiz Antalgiques &amp; Anti-inflammatoires</h1>
+    <p>Paliers OMS, AINS, opioïdes, corticoïdes — niveau partiel IFSI · 12 questions · pièges classiques inclus</p>
+  </header>
+  <div id="quiz"></div>
+  <div id="result" class="card hidden">
+    <div class="big" id="score">–</div>
+    <div class="lbl" id="scorelbl"></div>
+    <div class="bars" id="bars"></div>
+    <div class="advice" id="advice"></div>
+    <div style="text-align:center; margin-top:16px;">
+      <button class="btn ghost" onclick="location.reload()">↻ Recommencer</button>
+    </div>
+  </div>
+</div>
+<script>
+var QUESTIONS = [
+  { q:"Un patient déclare « je ne supporte pas l'aspirine, elle me donne des douleurs d'estomac ». Quelle est la nuance clinique du cours ?",
+    opts:["Toute gastralgie sous aspirine signe une allergie : contre-indication définitive","Il faut distinguer INTOLÉRANCE (ex. gastralgie) et ALLERGIE (éruptions, bronchospasme, choc) — ce ne sont pas les mêmes entités","Les allergies à l'aspirine n'existent pas","Une gastralgie impose un traitement par AVK en relais"],
+    a:1, ex:"Nuance du cours : intolérance (ex. gastralgie — fréquence, prévention par prise pendant le repas + antiacides) ≠ allergie (éruptions cutanées, bronchospasme, choc anaphylactique). Le bronchospasme s'explique par l'inhibition de la COX → ↑ leucotriènes ; attention aux réactions croisées avec les autres AINS." },
+  { q:"Un patient a pris 8 g de paracétamol en 24 h. Quel est le mécanisme de l'hépatotoxicité et l'antidote ?",
+    opts:["Saturation de la sulfoconjugaison → production excessive de NAPQI, détoxifié en partie par le glutathion ; antidote = N-acétyl cystéine","Déplétion en glutathion uniquement, antidote = flumazénil","Le paracétamol bloque la COX-1 de façon irréversible ; antidote = naloxone","Inhibition des récepteurs μ hépatiques ; antidote = néostigmine"],
+    a:0, ex:"Métabolisme du paracétamol : sulfo 60 % + glucuro 35 % + CYP 5 % → NAPQI, normalement détoxifié par le GLUTATHION. En surdosage (> 7,5 g, ou ~150 mg/kg ≈ 10 g), le NAPQI s'accumule → cytolyse hépatique → décès possible. ANTIDOTE : N-ACÉTYL CYSTÉINE. Urgence → hospitalisation. Les distracteurs empruntent les antidotes d'autres cours (flumazénil = BZD, naloxone = opiacés)." },
+  { q:"Quelle posologie d'aspirine correspond à quel effet ? (sélectionnez la ligne EXACTE)",
+    opts:["Antiagrégant plaquettaire : 75-325 mg/j — antalgique : 500 mg/prise (3 g/j max) — anti-inflammatoire : 3-4 g/j","Antiagrégant : 3 g/j — antalgique : 75 mg — anti-inflammatoire : 500 mg","Antiagrégant : 500 mg/prise — antalgique : 3-4 g/j — anti-inflammatoire : 75-325 mg","Les effets ne dépendent pas de la dose"],
+    a:0, ex:"L'aspirine est le médicament TROIS-EN-UN dose-dépendant : antiagrégant < 500 mg/j (75-325, les plaquettes ne peuvent pas resynthétiser la COX → inhibition irréversible de leur thromboxane) ; antalgique 500 mg/prise, 3 g/j max ; antipyrétique/anti-inflammatoire 3-4 g/j. Dose croissante = effet croissant : c'est le piège QCM favori de ce chapitre." },
+  { q:"Pourquoi l'effet antiagrégant de l'aspirine dure-t-il plus longtemps que celui des AINS classiques ?",
+    opts:["Parce que sa demi-vie plasmatique est plus longue","Parce que l'inhibition de la COX est IRRÉVERSIBLE : la durée dépend du turnover de l'enzyme (plaquette anucléée = effet durable)","Parce qu'elle se fixe définitivement aux récepteurs plaquettaires","Parce que les AINS classiques ne touchent pas la COX-1"],
+    a:1, ex:"Aspirine = inhibition COX-1 et COX-2 IRRÉVERSIBLE (acétylation) → la durée d'action dépend du TURNOVER DE L'ENZYME, pas de la demi-vie du médicament — les plaquettes, sans noyau, ne resynthétisent pas la COX → l'effet antiagrégant dure toute la vie de la plaquette. Les AINS « classiques » : inhibition RÉVERSIBLE, durée liée à la T½ du médicament." },
+  { q:"Patiente de 78 ans sous IEC + furosémide, déshydratée, on envisage un AINS pour une lombalgie. Quel risque le cours met-il en tête ?",
+    opts:["Une insuffisance rénale aiguë fonctionnelle par diminution du DFG, interaction majorée par la déshydratation","Un bronchospasme systématique","Une hypoglycémie sévère","Le syndrome de Reye"],
+    a:0, ex:"Interaction pharmacodynamique du cours : AINS + IEC + ARA2 + diurétiques → ↓ du débit de filtration glomérulaire → IRA FONCTIONNELLE, MAJORÉE PAR LA DÉSHYDRATATION. Ajoutez que les AINS font des ulcérations gastriques chez 15-30 % des utilisateurs réguliers et un risque CV (IDM, AVC si l'inhibition COX-2 dépasse COX-1) : ce trio EI = digestive, rénale, cardiovasculaire est au cœur du partiel." },
+  { q:"Femme enceinte au 3e trimestre : que dit le cours des AINS ?",
+    opts:["Autorisés jusqu'au terme sans restriction","Contre-indiqués : risque de fermeture prématurée du canal artériel (PGE2 le maintient ouvert) — règle générale : AINS à bannir pendant la grossesse, y compris formes locales","Autorisés en intraveineux uniquement","Seul le paracétamol est contre-indiqué au 3e trimestre"],
+    a:1, ex:"PGE2 maintient le canal artériel OUVERT ; un AINS au 3e trimestre (CI > 24 SA) → rétrécissement/fermeture → insuffisance cardiaque, HTAP. Avant le 3e trimestre : possible ↑ du risque de fausse couche. Règle générale du cours : bannir les AINS pendant toute la grossesse, MÊME LES FORMES LOCALES (gel, crème). Le paracétamol reste l'antalgique de référence." },
+  { q:"Dans la classification OMS, quelle ligne est EXACTE ?",
+    opts:["Palier I : morphine — palier II : tramadol — palier III : paracétamol","Palier I : paracétamol, aspirine, AINS — palier II : codéine, tramadol — palier III : morphine, fentanyl, oxycodone, nalbuphine","Palier II : buprénorphine — palier III : codéine","Les paliers ne dépendent que de la voie d'administration"],
+    a:1, ex:"Paliers OMS : I = NON opioïdes (paracétamol, néfopam, aspirine, AINS — douleur faible/modérée) ; II = opioïdes FAIBLES (codéine, tramadol, agonistes partiels — douleur modérée/sévère) ; III = opioïdes FORTS (agonistes entiers : morphine, fentanyl, sufentanil, hydromorphone, oxycodone ; partiels : buprénorphine ; agoniste/antagoniste : nalbuphine — douleur très sévère). La codéine et la buprénorphine ne changent pas de palier par magie." },
+  { q:"Selon le tableau des récepteurs, quels effets sont liés au récepteur μ +++ ?",
+    opts:["Analgésie spinale/supraspinale +++, dépression respiratoire +++, tolérance et dépendance +++","Hallucinations et dysphorie uniquement","Myosis absent, sédation nulle","Seuls des effets digestifs"],
+    a:0, ex:"Récepteur μ : analgésie spinale et supraspinale +++, dépression respiratoire +++, MYOSIS +, sédation/euphorie +, tolérance/dépendance +++. C'est sur μ que la morphine et le fentanyl sont des agonistes (+++). Tolérance = ↓ efficacité aux administrations répétées → augmenter les doses ; dépendance = syndrome de sevrage à l'arrêt ou si on donne un antagoniste. La dysphorie est plutôt l'apanage de δ/κ." },
+  { q:"Patient sous morphine orale LP (Skenan®) pour douleur cancéreuse, il présente un accès douloureux paroxystique. Que prévoit le cours ?",
+    opts:["Augmenter immédiatement le LP et attendre 12 h","Une INTERDOSE de morphine à libération IMMÉDIATE (Actiskenan®/Sevredol®) ou de fentanyl buccal/sublingual","Passer au palier I (paracétamol seul)","Arrêter la morphine pour éviter la dépendance"],
+    a:1, ex:"Schéma thérapeutique : TRAITEMENT DE FOND = morphine orale LP ou fentanyl transdermique ; ACCÈS PAROXYSTIQUES = INTERDOSES : morphine LI orale (Actiskenan®, Sevredol®) ou fentanyl LI (cp buccaux ActiQ®, sublinguaux Abstral®). Ne pas confondre fond (LP) et interdoses (LI) : c'est la ligne de conduite inspectée au partiel. Alternative : PCA (pompe, bolus à la demande, posologie max)."},
+  { q:"Surdosage morphinique : somnolence + FR à 8/min. Conduite du cours ?",
+    opts:["Attendre : la somnolence est un effet attendu","Arrêt du traitement, oxygénothérapie, ± naloxone — et surveiller transit, vigilance, FR et myosis quotidiennement","Injecter du flumazénil en IVL","Stimuler le patient par un morphinique antagoniste partiel : buprénorphine"],
+    a:1, ex:"Surdosage = SOMNOLENCE + DÉPRESSION RESPIRATOIRE → interruption du traitement, O₂ ± NALOXONE (antagoniste pur des récepteurs μ ; cf. cours « Médicaments de l'urgence » : IV 30 s, durée 20-45 min → prévoir un entretien). Surveillance IDE à réciter : relevé des interdoses, TRANSIT, VIGILANCE, FRÉQUENCE RESPIRATOIRE, MYOSIS. Le flumazénil = antidote des BENZODIAZÉPINES — inversion classique." },
+  { q:"Équianalgésie : 60 mg de codéine et 50 mg de tramadol équivalent respectivement à…",
+    opts:["10 mg et 10 mg de morphine orale (rapports 1/6 et 1/5)","30 mg et 20 mg de morphine orale (1/2 et 1/2)","60 mg et 50 mg de morphine orale (équivalence 1:1)","3 mg et 10 mg de morphine IV (1/20 et 1/5)"],
+    a:0, ex:"Tableau à réciter (morphine orale = étalon) : codéine 60 mg = 10 mg MO (1/6) ; dextropropoxyphène 60 mg = 10 mg (1/6) ; tramadol 50 mg = 10 mg (1/5) ; morphine IV 3,3 mg = 10 mg (×3) ; SC 5 mg (×2) ; oxycodone 10 mg = 20 mg (×2) ; hydromorphone ×7,5 ; buprénorphine ×30 ; fentanyl transdermique 25 µg/h = 60 mg MO/j (×100-150). La « rotation des opioïdes » s'appuie sur ces rapports en cas d'inefficacité ou d'intolérance." },
+  { q:"Corticothérapie prolongée : quel ensemble d'effets indésirables correspond au cours ?",
+    opts:["Hypoglycémie, prise de masse musculaire, hypertonie artérielle nulle","Rétention hydro-sodée, hyperglycémie, amyotrophie, ostéoporose, cataracte, bosse de bison, hypokaliémie, ↑ risque infectieux","Constipation et myosis","Alcalose respiratoire et bourdonnements d'oreille"],
+    a:1, ex:"EI des corticoïdes au long cours (> 1-4 semaines) : rétention hydro-sodée + HTA, HYPERglycémie (néoglucogenèse), métabolisme protéique CATABOLIQUE (amyotrophie — fonte musculaire ≠ anabolisants, atrophie cutanée), ostéoporose (↓ formation ostéoblastique, apoptose ostéocytaire, ↓ absorption digestive du Ca, ↑ excrétion urinaire), redistribution des graisses (tronc, face, cou : bosse de bison), hypokaliémie, cataracte, retard de croissance, ↑ infections, ulcères, insomnie/agitation, insuffisance surrénalienne au sevrage. Les distracteurs mélangent opiacés et salicylés." }
+];
+var cur=0, score=0, answered=false, catScores={};
+function esc(s){ return s.replace(/</g,"&lt;"); }
+function render(){
+  answered=false;
+  if(cur>=QUESTIONS.length){ finish(); return; }
+  const Q=QUESTIONS[cur];
+  document.getElementById('quiz').innerHTML='<div class="card"><div class="meta"><span class="qnum">Q'+(cur+1)+'/'+QUESTIONS.length+'</span><span>Score: '+score+'</span></div><h2 class="q">'+esc(Q.q)+'</h2>'+Q.opts.map((o,i)=>'<button class="opt" id="opt'+i+'" onclick="pick('+i+')">'+esc(o)+'</button>').join('')+'<div class="expl" id="expl"></div><div style="margin-top:14px;text-align:right;"><button class="btn hidden" id="next" onclick="next()">Suivante →</button></div></div>';
+}
+function pick(i){
+  if(answered) return; answered=true;
+  const Q=QUESTIONS[cur];
+  for(let k=0;k<Q.opts.length;k++){ const b=document.getElementById('opt'+k); b.disabled=true; if(k===Q.a) b.classList.add('correct'); }
+  if(i!==Q.a){ document.getElementById('opt'+i).classList.add('wrong'); } else { score++; catScores[cur]=true; }
+  const ex=document.getElementById('expl');
+  ex.textContent=(i===Q.a?"✅ Correct — ":"❌ Non — ")+Q.ex;
+  ex.classList.add('show');
+  document.getElementById('next').classList.remove('hidden');
+}
+function next(){ cur++; render(); }
+function finish(){
+  document.getElementById('quiz').classList.add('hidden');
+  const r=document.getElementById('result'); r.classList.remove('hidden');
+  document.getElementById('score').textContent=score+'/'+QUESTIONS.length;
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let lbl,adv;
+  if(pct>=90){ lbl="Niveau partiel validé — excellent."; adv="Tu maîtrises paliers, doses-pièges et équianalgésie. La veille de l'examen, re-récite : aspirine 75-325/500/3-4 g, paracétamol 1 g × 4 et 60 mg/kg/j enfant, et le trio EI AINS (digestif, rénal, CV)."; }
+  else if(pct>=70){ lbl="Solide — quelques pièges à revoir."; adv="Revois les questions ratées, puis le §3 de la fiche. Les inversions récurrentes : aspirine vs AINS (irréversible vs réversible), antidotes (N-acétyl cystéine vs flumazénil vs naloxone), paliers des opioïdes partiels."; }
+  else if(pct>=50){ lbl="Fragmentaire — fiche à relire avant de retenter."; adv="Relis d'abord le tableau des paliers OMS (§2) et le zoom AINS (§3) : c'est la colonne vertébrale des questions. Puis le §4 pour fond/interdoses et la surveillance IDE des opioïdes (transit, FR, myosis)."; }
+  else { lbl="Risque d'échec — reprends le cours pas à pas."; adv="Reprends la fiche depuis l'histoire (§1) : les 3 étapes de la douleur dictent où chaque classe agit. Ensuite apprends les chiffres sûrs (paliers, doses aspirine, antidote paracétamol) avant de refaire ce quiz."; }
+  document.getElementById('scorelbl').textContent=lbl;
+  document.getElementById('advice').innerHTML="<strong>Conseil :</strong> "+adv;
+  document.getElementById('bars').innerHTML=QUESTIONS.map((Q,i)=>'<div class="bar-row"><div class="bar-label">Q'+(i+1)+'</div><div class="bar-track"><div class="bar-fill" style="width:'+(catScores[i]?100:0)+'%"></div></div><span>'+(catScores[i]?'✔':'✘')+'</span></div>').join('');
+}
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Antiarythmiques — IFSI</title>
+<style>
+  :root { --purple:#6d4aff; --purple-dark:#5233cc; --green:#2e9e5b; --red:#d64545; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:24px 16px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  header { text-align:center; margin-bottom:24px; }
+  header h1 { color:var(--purple); font-size:1.6rem; }
+  header p { color:var(--muted); margin-top:6px; font-size:.95rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:24px; margin-bottom:16px; }
+  .meta { display:flex; justify-content:space-between; color:var(--muted); font-size:.9rem; margin-bottom:14px; }
+  .qnum { background:var(--purple); color:#fff; border-radius:999px; padding:2px 12px; font-weight:700; font-size:.85rem; }
+  h2.q { font-size:1.1rem; line-height:1.45; margin-bottom:18px; }
+  .opt { display:block; width:100%; text-align:left; background:#f3f1ff; border:2px solid transparent; border-radius:12px; padding:13px 16px; margin-bottom:10px; cursor:pointer; font-size:.98rem; color:var(--text); transition:all .15s ease; }
+  .opt:hover:not(:disabled) { border-color:var(--purple); }
+  .opt:disabled { cursor:default; opacity:.85; }
+  .opt.correct { background:#e5f6ec; border-color:var(--green); font-weight:700; }
+  .opt.wrong { background:#fdeaeb; border-color:var(--red); }
+  .expl { display:none; background:#fffbe8; border-left:4px solid #e5b800; padding:12px 14px; border-radius:8px; font-size:.92rem; margin-top:6px; line-height:1.5; }
+  .expl.show { display:block; }
+  .btn { background:var(--purple); color:#fff; border:none; border-radius:12px; padding:12px 22px; font-size:1rem; font-weight:700; cursor:pointer; }
+  .btn:hover { background:var(--purple-dark); }
+  .btn.ghost { background:transparent; color:var(--purple); border:2px solid var(--purple); }
+  .hidden { display:none; }
+  #result .big { font-size:2.4rem; font-weight:800; color:var(--purple); text-align:center; }
+  #result .lbl { text-align:center; color:var(--muted); margin-bottom:16px; }
+  .bars { margin:14px 0; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.9rem; }
+  .bar-label { width:130px; color:var(--muted); }
+  .bar-track { flex:1; background:#eee9ff; border-radius:8px; height:14px; overflow:hidden; }
+  .bar-fill { height:100%; background:var(--purple); border-radius:8px; }
+  .advice { background:#eef6ff; border-left:4px solid #3d84ff; padding:12px 14px; border-radius:8px; font-size:.92rem; line-height:1.5; }
+</style>
+<script>
+(function(){
+  var QZ = "antiarythmiques";
+  function save(score, total){
+    try {
+      var p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}');
+      var prev = p[QZ] || {};
+      p[QZ] = {best: Math.max(prev.best||0, score), last: score, total: total,
+               attempts: (prev.attempts||0)+1, done: score/total >= 0.5};
+      localStorage.setItem('ifsi_progress', JSON.stringify(p));
+    } catch(e){}
+  }
+  window.addEventListener('load', function(){
+    var _orig = window.finish;
+    if (typeof _orig !== 'function') return;
+    window.finish = function(){
+      _orig.apply(this, arguments);
+      try { save(window.score||0, (window.QUESTIONS&&window.QUESTIONS.length)||12); } catch(e){}
+    };
+  });
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🫀 Quiz Antiarythmiques</h1>
+    <p>Pharmacologie cardiaque — niveau partiel IFSI · 12 questions · pièges classiques inclus</p>
+  </header>
+  <div id="quiz"></div>
+  <div id="result" class="card hidden">
+    <div class="big" id="score">–</div>
+    <div class="lbl" id="scorelbl"></div>
+    <div class="bars" id="bars"></div>
+    <div class="advice" id="advice"></div>
+    <div style="text-align:center; margin-top:16px;">
+      <button class="btn ghost" onclick="location.reload()">↻ Recommencer</button>
+    </div>
+  </div>
+</div>
+<script>
+var QUESTIONS = [
+  { q:"Quel est l'effet indésirable paradoxal commun à TOUS les anti-arythmiques ?",
+    opts:["L'hypotension orthostatique","Les troubles du rythme (effet pro-arythmique)","La bradycardie réflexe","L'insuffisance rénale"],
+    a:1, ex:"Piège n°1 du cours : on soigne une arythmie avec un médicament qui peut lui-même provoquer des troubles du rythme. D'où la surveillance ECG/clinique rapprochée." },
+  { q:"Comment agissent les anti-arythmiques selon le cours ?",
+    opts:["En augmentant la force contractile du myocarde","En modifiant les courants électriques au niveau cardiaque","En dilatant les artères coronaires","En bloquant le système nerveux sympathique"],
+    a:1, ex:"Mode d'action exact cité : modification des courants électriques au niveau cardiaque (canaux ioniques)." },
+  { q:"Le flutter auriculaire est un exemple de…",
+    opts:["Activité automatique anormale","Conduction anormale","Défaut d'automatisme sinusal","Extrasystole"],
+    a:1, ex:"Le cours distingue : activité automatique anormale (défaut d'automatisme sinusal, extrasystole, TV) vs conduction anormale (flutter auriculaire, TV). Le flutter = onde qui tourne en boucle = conduction." },
+  { q:"Une tachycardie ventriculaire (TV) peut relever de quel(s) mécanisme(s) ?",
+    opts:["Uniquement l'activité automatique anormale","Uniquement la conduction anormale","Les deux (automatisme anormal OU conduction anormale)","Ni l'un ni l'autre"],
+    a:2, ex:"Subtilité du cours : la TV apparaît dans LES DEUX colonnes — foyer ectopique (automatisme) ou circuit de réentrée (conduction)." },
+  { q:"Quelle association DCI / spécialité est CORRECTE ?",
+    opts:["Flécaïnide → RYTHMOL®","Propafénone → FLECAINE®","Amiodarone → CORDARONE®","Sotalol → SERECOR®"],
+    a:2, ex:"Bons couples : flécaïnide-FLECAINE®, propafénone-RYTHMOL®, sotalol-SOTALEX®, quinidine-SERECOR®. Les deux premières propositions sont des inversions pièges." },
+  { q:"Dans quelles indications l'amiodarone (CORDARONE®) est-elle utilisée d'après le cours ?",
+    opts:["La fibrillation auriculaire et les troubles du rythme ventriculaires","Uniquement la fibrillation auriculaire","La bradycardie sinusale","Le flutter auriculaire isolé"],
+    a:0, ex:"Amiodarone : FA + troubles du rythme VENTRICULAIRES. « Uniquement FA » est le piège classique." },
+  { q:"Pourquoi l'amiodarone perturbe-t-elle la thyroïde ?",
+    opts:["Parce qu'elle est néphrotoxique","Parce qu'elle apporte une quantité importante d'iode","Parce qu'elle stimule l'hypophyse","Parce qu'elle contient des hormones thyroidiennes"],
+    a:1, ex:"Point signature : apport d'IODE important → dysthyroïdies (hypo OU hyperthyroïdie possibles)." },
+  { q:"Parmi ces effets indésirables, lequel N'EST PAS attribué à l'amiodarone dans le cours ?",
+    opts:["Photosensibilité","Dépôts cornéens","Fibrose pulmonaire","Dyschromatopsies"],
+    a:3, ex:"Les 4 EI amiodarone : dysthyroïdies, photosensibilité, dépôts cornéens, fibrose pulmonaire. Les dyschromatopsies = surdosage DIGOXINE — inversion piège classique." },
+  { q:"Quel est le SEUL digitalique encore utilisé ?",
+    opts:["La digitoxine","La digoxine","L'ouabaïne","Le digitoxinoside"],
+    a:1, ex:"Phrase littérale du cours : « la digoxine est le seul digitalique utilisé »." },
+  { q:"La digoxine a une marge thérapeutique étroite. Que doit-on surveiller en priorité ?",
+    opts:["Seulement la tension artérielle","La concentration plasmatique + la surveillance clinique des signes de surdosage","Uniquement la créatininémie","La glycémie et l'ionogramme complet"],
+    a:1, ex:"Double surveillance attendue : concentration PLASMATIQUE (dosage) + CLINIQUE (vomissements, dyschromatopsies, troubles du rythme)." },
+  { q:"Un patient sous digoxine dit qu'il voit « tout en jaune ». Que faut-il penser ?",
+    opts:["Effet bénin sans conséquence","Signe de surdosage digitalique (dyschromatopsie) à signaler en urgence","Migraine oculaire banale","Précurseur d'un effet indésirable cornéen"],
+    a:1, ex:"Dyschromatopsies = signe cardinal du surdosage digitalique, avec vomissements et troubles du rythme. À signaler immédiatement + dosage plasmatique." },
+  { q:"Quel bilan biologique est impérativement surveillé sous digoxine ?",
+    opts:["La natrémie","La kaliémie","La calcémie","La magnésémie"],
+    a:1, ex:"La KALIÉMIE : l'hypokaliémie potentialise la toxicité de la digoxine (surdosage déclenché par une déplétion potassique, p.ex. diurétique)." }
+];
+var cur=0, score=0, answered=false, catScores={};
+function esc(s){ return s.replace(/</g,"&lt;"); }
+function render(){
+  answered=false;
+  if(cur>=QUESTIONS.length){ finish(); return; }
+  const Q=QUESTIONS[cur];
+  document.getElementById('quiz').innerHTML='<div class="card"><div class="meta"><span class="qnum">Q'+(cur+1)+'/'+QUESTIONS.length+'</span><span>Score: '+score+'</span></div><h2 class="q">'+esc(Q.q)+'</h2>'+Q.opts.map((o,i)=>'<button class="opt" id="opt'+i+'" onclick="pick('+i+')">'+esc(o)+'</button>').join('')+'<div class="expl" id="expl"></div><div style="margin-top:14px;text-align:right;"><button class="btn hidden" id="next" onclick="next()">Suivante →</button></div></div>';
+}
+function pick(i){
+  if(answered) return; answered=true;
+  const Q=QUESTIONS[cur];
+  for(let k=0;k<Q.opts.length;k++){ const b=document.getElementById('opt'+k); b.disabled=true; if(k===Q.a) b.classList.add('correct'); }
+  if(i!==Q.a){ document.getElementById('opt'+i).classList.add('wrong'); } else { score++; catScores[cur]=true; }
+  const ex=document.getElementById('expl');
+  ex.textContent=(i===Q.a?"✅ Correct — ":"❌ Non — ")+Q.ex;
+  ex.classList.add('show');
+  document.getElementById('next').classList.remove('hidden');
+}
+function next(){ cur++; render(); }
+function finish(){
+  document.getElementById('quiz').classList.add('hidden');
+  const r=document.getElementById('result'); r.classList.remove('hidden');
+  document.getElementById('score').textContent=score+'/'+QUESTIONS.length;
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let lbl,adv;
+  if(pct>=90){ lbl="Niveau partiel validé — excellent."; adv="Tu maîtrises les pièges du cours. Pense à réviser les couples DCI/spécialité la veille de l'examen : c'est là que les inversions coûtent des points."; }
+  else if(pct>=70){ lbl="Solide — quelques pièges à revoir."; adv="Revois les questions marquées faux (surtout les paires inversées : dyschromatopsies/digoxine vs EI amiodarone, et les couples DCI-marque), puis refais le quiz."; }
+  else if(pct>=50){ lbl="Fragmentaire — fiche à relire avant de retenter."; adv="Relis la fiche §3 (amiodarone) et §4 (digoxine) en entier, puis retente le quiz. Les deux « zooms » portent la majorité des questions de partiel."; }
+  else { lbl="Risque d'échec — reprends le cours pas à pas."; adv="Reprends la fiche depuis le début (l'histoire en §1 aide à raisonner), puis reviens. Ne force pas le par-cœur avant d'avoir compris le paradoxe pro-arythmique et la logique digoxine/kaliémie."; }
+  document.getElementById('scorelbl').textContent=lbl;
+  document.getElementById('advice').innerHTML="<strong>Conseil :</strong> "+adv;
+  document.getElementById('bars').innerHTML=QUESTIONS.map((Q,i)=>'<div class="bar-row"><div class="bar-label">Q'+(i+1)+'</div><div class="bar-track"><div class="bar-fill" style="width:'+(catScores[i]?100:0)+'%"></div></div><span>'+(catScores[i]?'✔':'✘')+'</span></div>').join('');
+}
+render();
+</script>
+</body>
+</html>

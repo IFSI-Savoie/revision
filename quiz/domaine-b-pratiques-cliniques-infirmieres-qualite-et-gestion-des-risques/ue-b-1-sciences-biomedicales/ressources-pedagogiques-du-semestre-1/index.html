@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Quiz UE B1S1 — Programme du semestre — IFSI</title>
+<style>
+  :root { --purple:#6d4aff; --purple-dark:#5233cc; --green:#2e9e5b; --red:#d64545; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:24px 16px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  header { text-align:center; margin-bottom:24px; }
+  header h1 { color:var(--purple); font-size:1.6rem; }
+  header p { color:var(--muted); margin-top:6px; font-size:.95rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:24px; margin-bottom:16px; }
+  .meta { display:flex; justify-content:space-between; color:var(--muted); font-size:.9rem; margin-bottom:14px; }
+  .qnum { background:var(--purple); color:#fff; border-radius:999px; padding:2px 12px; font-weight:700; font-size:.85rem; }
+  h2.q { font-size:1.1rem; line-height:1.45; margin-bottom:18px; }
+  .opt { display:block; width:100%; text-align:left; background:#f3f1ff; border:2px solid transparent; border-radius:12px; padding:13px 16px; margin-bottom:10px; cursor:pointer; font-size:.98rem; color:var(--text); transition:all .15s ease; }
+  .opt:hover:not(:disabled) { border-color:var(--purple); }
+  .opt:disabled { cursor:default; opacity:.85; }
+  .opt.correct { background:#e5f6ec; border-color:var(--green); font-weight:700; }
+  .opt.wrong { background:#fdeaeb; border-color:var(--red); }
+  .expl { display:none; background:#fffbe8; border-left:4px solid #e5b800; padding:12px 14px; border-radius:8px; font-size:.92rem; margin-top:6px; line-height:1.5; }
+  .expl.show { display:block; }
+  .btn { background:var(--purple); color:#fff; border:none; border-radius:12px; padding:12px 22px; font-size:1rem; font-weight:700; cursor:pointer; }
+  .btn:hover { background:var(--purple-dark); }
+  .btn.ghost { background:transparent; color:var(--purple); border:2px solid var(--purple); }
+  .hidden { display:none; }
+  #result .big { font-size:2.4rem; font-weight:800; color:var(--purple); text-align:center; }
+  #result .lbl { text-align:center; color:var(--muted); margin-bottom:16px; }
+  .bars { margin:14px 0; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.9rem; }
+  .bar-label { width:130px; color:var(--muted); }
+  .bar-track { flex:1; background:#eee9ff; border-radius:8px; height:14px; overflow:hidden; }
+  .bar-fill { height:100%; background:var(--purple); border-radius:8px; }
+  .advice { background:#eef6ff; border-left:4px solid #3d84ff; padding:12px 14px; border-radius:8px; font-size:.92rem; line-height:1.5; }
+</style>
+<script>
+(function(){
+  var QZ = "ressources-pedagogiques-du-semestre-1";
+  function save(score, total){
+    try {
+      var p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}');
+      var prev = p[QZ] || {};
+      p[QZ] = {best: Math.max(prev.best||0, score), last: score, total: total,
+               attempts: (prev.attempts||0)+1, done: score/total >= 0.5};
+      localStorage.setItem('ifsi_progress', JSON.stringify(p));
+    } catch(e){}
+  }
+  window.addEventListener('load', function(){
+    var _orig = window.finish;
+    if (typeof _orig !== 'function') return;
+    window.finish = function(){
+      _orig.apply(this, arguments);
+      try { save(window.score||0, (window.QUESTIONS&&window.QUESTIONS.length)||12); } catch(e){}
+    };
+  });
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>📋 Quiz UE B1S1 — Le programme décodé</h1>
+    <p>PP UE B1S1, IFSI de Savoie (promo 2029) · 12 questions · organisation du semestre, volumes, intervenants, évaluation</p>
+  </header>
+  <div id="quiz"></div>
+  <div id="result" class="card hidden">
+    <div class="big" id="score">–</div>
+    <div class="lbl" id="scorelbl"></div>
+    <div class="bars" id="bars"></div>
+    <div class="advice" id="advice"></div>
+    <div style="text-align:center; margin-top:16px;">
+      <button class="btn ghost" onclick="location.reload()">↻ Recommencer</button>
+    </div>
+  </div>
+</div>
+<script>
+var QUESTIONS = [
+  { q:"L'UE B1S1 représente quel volume horaire et combien d'ECTS ?",
+    opts:["74 h et 4 ECTS","95 h et 5 ECTS","34 h et 3 ECTS","48 h et 4 ECTS"],
+    a:1, ex:"S1 = 95 h pour 5 ECTS (64 h CM — 72 h annoncées — + 31 h TD — 20 h annoncées). Les autres chiffres sont ceux de S2 (74 h/4), S3 (34 h/3) et S5-S6 (48 h/4 dont 3 CC)." },
+  { q:"Qui assure le cours « Troubles du rythme et surveillance d'un patient scopé » ?",
+    opts:["Dr Motreff","V. Bernier","Dr Besseyre des Horts","Dr Ruivard"],
+    a:1, ex:"V. Bernier assure ce CM de 2 h, ainsi que l'athérome/artériopathie, la trachéotomie/trachéostomie et les escarres. Dr Motreff = syndromes coronariens ; Dr Besseyre des Horts = insuffisance cardiaque/OAP ; Dr Ruivard = TVP/EP." },
+  { q:"Dans la programmation du semestre 1, le couple « thrombose veineuse profonde / embolie pulmonaire » est enseigné par :",
+    opts:["Dr Chalmet","Dr Confavreux","Dr Ruivard","Dr Bouvarel"],
+    a:2, ex:"Dr Ruivard (CMD 1 h + TD 2 h « prise en soins d'une personne présentant une embolie pulmonaire »). Dr Chalmet = asthme/BPCO ; Dr Confavreux = arthrose/ostéoporose ; Dr Bouvarel = HTA/pathologies valvulaires." },
+  { q:"Quel objectif SPÉCIFIQUE du référentiel peut tomber à l'examen et concerne les thérapies complémentaires ?",
+    opts:["Prescrire une phytothérapie en remplaçant un traitement conventionnel","Définir la médecine intégrative et garder un esprit critique sur les thérapies complémentaires associées aux soins conventionnels","Interdire toute mention de thérapie complémentaire au patient","Ne concerne que les étudiantes en maïeutique"],
+    a:1, ex:"Objectif spécifique du PP : définir la médecine intégrative, la signification et la place d'une thérapie complémentaire utilisée EN ASSOCIATION aux soins conventionnels, en gardant un esprit critique et en identifiant les risques." },
+  { q:"L'évaluation terminale de l'UE B1S1 est :",
+    opts:["Un oral de 20 min devant un binôme de formateurs","Un écrit de 3 h en lien avec le B3","Un portfolio de soins validé en TD","Un QCM de 1 h sur la plateforme"],
+    a:1, ex:"Contrôle terminal : évaluation écrite en lien avec le B3, 3 heures, critère annoncé = « exactitude des connaissances ». S'y ajoute une évaluation formatrice TAC de 3 h (2 h d'évaluation + 1 h d'échanges)." },
+  { q:"La pharmacologie antithrombotique du S1 comporte combien de chapitres annoncés dans le PP ?",
+    opts:["4 : héparines, AVK, AOD, antiagrégants","7 : intro, antiagrégants, héparines, AVK, AOD, thrombolytiques, facteurs de la coagulation","3 : antiagrégants, anticoagulants, thrombolytiques","Elle est regroupée avec les antalgiques"],
+    a:1, ex:"Les 7 chapitres listés : introduction, antiagrégants plaquettaires, anticoagulants-héparines, anticoagulants-AVK, anticoagulants oraux directs, thrombolytiques, facteurs de la coagulation." },
+  { q:"Quelle paire « thème → intervenant » est FAUSSE d'après le PP ?",
+    opts:["Brûlures → Mme Laniel (IPA)","Anatomie/physiologie de l'appareil locomoteur → Dr Garnier","Lombalgies → Dr Brière","Arthrose et ostéoporose → Dr Vermersch"],
+    a:3, ex:"Arthrose et ostéoporose = Dr Confavreux (2 h CMD). Dr Vermersch assure les TRAUMATISMES : membre inférieur, membre supérieur (et non les pathologies dégénératives)." },
+  { q:"Quels outils d'évaluation de l'autonomie sont cités dans le bloc vieillissement ?",
+    opts:["Échelle de Norton et score de Braden","Mini Mental Score et grille AGGIR","Score de Wells et PESI","EVA et échelle de Glasgow"],
+    a:1, ex:"Le PP cite explicitement Mini Mental Score et grille AGGIR dans « Les outils pour aider les soignants dans l'évaluation de l'autonomie cognitive et fonctionnelle » (Mme Micolau, 3 h). Norton/Braden = escarres, Wells/PESI = MTEV — sortes du cadre du PP." },
+  { q:"Le TD « Situation en lien avec prise en soins d'un patient douloureux » mobilise spécifiquement :",
+    opts:["Des calculs de doses d'antalgiques injectables + perfusion","Un jeu de rôle de communication uniquement","La rédaction d'un dossier de soins","La kinésithérapie respiratoire"],
+    a:0, ex:"TD 2 h : situation de prise en soins d'un patient douloureux + pharmacologie avec CALCUL DE DOSES mobilisant des antalgiques injectables + perfusion. Un classique des partiels IFSI." },
+  { q:"Comment la pharmacologie du système tégumentaire est-elle traitée dans le PP ?",
+    opts:["Dans un CM dédié de 2 h","Elle est traitée dans les cours des dermatologues","Uniquement sur la plateforme, sans CM","Elle est reportée au semestre 2"],
+    a:1, ex:"Mention explicite du PP : « La pharmaco est traitée dans les cours des dermatologues » (Dr Riou Gotta, Dr Brin, Dr Carrotte) — antalgiques, traitements topiques, photothérapie, cryothérapie." },
+  { q:"Selon le PP, quelles modalités pédagogiques sont explicitement RECOMMANDÉES pour cette UE ?",
+    opts:["Cours magistraux exclusifs et prise de notes","Groupes interprofessionnels restreints, pédagogie active, ressources numériques et simulations","Uniquement l'e-learning","Travail individuel avec tutorat par les pairs uniquement"],
+    a:1, ex:"Recommandations : connaissances basées sur les données probantes et le consensus scientifique ; groupes interprofessionnels restreints + pédagogie active ; ressources numériques, simulations procédurales et immersives." },
+  { q:"Le « cadre de consolidation » du référentiel Domaine B se situe :",
+    opts:["Au semestre 2, en parallèle du stage","Au semestre 5, cohérent avec le projet régional de santé et le projet professionnel de l'étudiant","Dès le semestre 1","Après l'obtention du diplôme, pendant la période d'adaptation"],
+    a:1, ex:"Le cadre de consolidation (en semestre 5) permet d'approfondir des disciplines et modes d'exercice selon le projet professionnel, en cohérence avec le projet régional de santé et les priorités de santé publique." }
+];
+var cur=0, score=0, answered=false, catScores={};
+function esc(s){ return s.replace(/</g,"&lt;"); }
+function render(){
+  answered=false;
+  if(cur>=QUESTIONS.length){ finish(); return; }
+  const Q=QUESTIONS[cur];
+  document.getElementById('quiz').innerHTML='<div class="card"><div class="meta"><span class="qnum">Q'+(cur+1)+'/'+QUESTIONS.length+'</span><span>Score: '+score+'</span></div><h2 class="q">'+esc(Q.q)+'</h2>'+Q.opts.map((o,i)=>'<button class="opt" id="opt'+i+'" onclick="pick('+i+')">'+esc(o)+'</button>').join('')+'<div class="expl" id="expl"></div><div style="margin-top:14px;text-align:right;"><button class="btn hidden" id="next" onclick="next()">Suivante →</button></div></div>';
+}
+function pick(i){
+  if(answered) return; answered=true;
+  const Q=QUESTIONS[cur];
+  for(let k=0;k<Q.opts.length;k++){ const b=document.getElementById('opt'+k); b.disabled=true; if(k===Q.a) b.classList.add('correct'); }
+  if(i!==Q.a){ document.getElementById('opt'+i).classList.add('wrong'); } else { score++; catScores[cur]=true; }
+  const ex=document.getElementById('expl');
+  ex.textContent=(i===Q.a?"✅ Correct — ":"❌ Non — ")+Q.ex;
+  ex.classList.add('show');
+  document.getElementById('next').classList.remove('hidden');
+}
+function next(){ cur++; render(); }
+function finish(){
+  document.getElementById('quiz').classList.add('hidden');
+  const r=document.getElementById('result'); r.classList.remove('hidden');
+  document.getElementById('score').textContent=score+'/'+QUESTIONS.length;
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let lbl,adv;
+  if(pct>=90){ lbl="Programme maîtrisé — tu sais où vont tes révisions."; adv="Tu connais la carte du semestre. Utilise-la pour prioriser : les blocs les plus chargés en heures (locomoteur, cardio-pulmonaire) portent le plus de questions."; }
+  else if(pct>=70){ lbl="Bien vu l'essentiel — quelques confusions d'attribution."; adv="Revois qui enseigne quoi (Ruivard=MTEV, Confavreux=arthrose/ostéoporose, Vermersch=traumas) et les volumes horaires (95h/5ECTS). Ces détails se retiennent en une relecture du PP."; }
+  else if(pct>=50){ lbl="Vue d'ensemble floue — relis la fiche."; adv="Relis la fiche §3 (bloc par bloc) et §5. Le PP est un document court : une lecture attentive de 15 min suffit à verrouiller ces points."; }
+  else { lbl="Le programme n'est pas encore ta roadmap."; adv="Lis le PDF original puis la fiche en entier. Ce quiz ne porte que sur le PP : tout y est littéral, aucun calcul — parfait pour des points faciles le jour J."; }
+  document.getElementById('scorelbl').textContent=lbl;
+  document.getElementById('advice').innerHTML="<strong>Conseil :</strong> "+adv;
+  document.getElementById('bars').innerHTML=QUESTIONS.map((Q,i)=>'<div class="bar-row"><div class="bar-label">Q'+(i+1)+'</div><div class="bar-track"><div class="bar-fill" style="width:'+(catScores[i]?100:0)+'%"></div></div><span>'+(catScores[i]?'✔':'✘')+'</span></div>').join('');
+}
+render();
+</script>
+</body>
+</html>

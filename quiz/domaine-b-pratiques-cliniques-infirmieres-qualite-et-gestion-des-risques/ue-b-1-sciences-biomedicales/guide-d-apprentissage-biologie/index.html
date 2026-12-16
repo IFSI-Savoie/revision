@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Guide d'apprentissage biologie — IFSI</title>
+<style>
+  :root { --purple:#6d4aff; --purple-dark:#5233cc; --green:#2e9e5b; --red:#d64545; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:24px 16px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  header { text-align:center; margin-bottom:24px; }
+  header h1 { color:var(--purple); font-size:1.6rem; }
+  header p { color:var(--muted); margin-top:6px; font-size:.95rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:24px; margin-bottom:16px; }
+  .meta { display:flex; justify-content:space-between; color:var(--muted); font-size:.9rem; margin-bottom:14px; }
+  .qnum { background:var(--purple); color:#fff; border-radius:999px; padding:2px 12px; font-weight:700; font-size:.85rem; }
+  h2.q { font-size:1.1rem; line-height:1.45; margin-bottom:18px; }
+  .opt { display:block; width:100%; text-align:left; background:#f3f1ff; border:2px solid transparent; border-radius:12px; padding:13px 16px; margin-bottom:10px; cursor:pointer; font-size:.98rem; color:var(--text); transition:all .15s ease; }
+  .opt:hover:not(:disabled) { border-color:var(--purple); }
+  .opt:disabled { cursor:default; opacity:.85; }
+  .opt.correct { background:#e5f6ec; border-color:var(--green); font-weight:700; }
+  .opt.wrong { background:#fdeaeb; border-color:var(--red); }
+  .expl { display:none; background:#fffbe8; border-left:4px solid #e5b800; padding:12px 14px; border-radius:8px; font-size:.92rem; margin-top:6px; line-height:1.5; }
+  .expl.show { display:block; }
+  .btn { background:var(--purple); color:#fff; border:none; border-radius:12px; padding:12px 22px; font-size:1rem; font-weight:700; cursor:pointer; }
+  .btn:hover { background:var(--purple-dark); }
+  .btn.ghost { background:transparent; color:var(--purple); border:2px solid var(--purple); }
+  .hidden { display:none; }
+  #result .big { font-size:2.4rem; font-weight:800; color:var(--purple); text-align:center; }
+  #result .lbl { text-align:center; color:var(--muted); margin-bottom:16px; }
+  .bars { margin:14px 0; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.9rem; }
+  .bar-label { width:130px; color:var(--muted); }
+  .bar-track { flex:1; background:#eee9ff; border-radius:8px; height:14px; overflow:hidden; }
+  .bar-fill { height:100%; background:var(--purple); border-radius:8px; }
+  .advice { background:#eef6ff; border-left:4px solid #3d84ff; padding:12px 14px; border-radius:8px; font-size:.92rem; line-height:1.5; }
+</style>
+<script>
+(function(){
+  var QZ = "guide-d-apprentissage-biologie";
+  function save(score, total){
+    try {
+      var p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}');
+      var prev = p[QZ] || {};
+      p[QZ] = {best: Math.max(prev.best||0, score), last: score, total: total,
+               attempts: (prev.attempts||0)+1, done: score/total >= 0.5};
+      localStorage.setItem('ifsi_progress', JSON.stringify(p));
+    } catch(e){}
+  }
+  window.addEventListener('load', function(){
+    var _orig = window.finish;
+    if (typeof _orig !== 'function') return;
+    window.finish = function(){
+      _orig.apply(this, arguments);
+      try { save(window.score||0, (window.QUESTIONS&&window.QUESTIONS.length)||12); } catch(e){}
+    };
+  });
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>📚 Quiz Guide d'apprentissage biologie</h1>
+    <p>UE 2.1 / TAC Bernier / pédiatrie — niveau partiel IFSI · 12 questions difficiles · réponses issues exclusivement des cours</p>
+  </header>
+  <div id="quiz"></div>
+  <div id="result" class="card hidden">
+    <div class="big" id="score">–</div>
+    <div class="lbl" id="scorelbl"></div>
+    <div class="bars" id="bars"></div>
+    <div class="advice" id="advice"></div>
+    <div style="text-align:center; margin-top:16px;">
+      <button class="btn ghost" onclick="location.reload()">↻ Recommencer</button>
+    </div>
+  </div>
+</div>
+<script>
+var QUESTIONS = [
+  { q:"Sur l'électrocardiogramme, que représentent respectivement l'onde P, le complexe QRS et l'onde T ?",
+    opts:["P : dépolarisation ventriculaire ; QRS : dépolarisation auriculaire ; T : repolarisation auriculaire","P : dépolarisation des oreillettes ; QRS : dépolarisation des ventricules ; T : repolarisation des ventricules","P : repolarisation auriculaire ; QRS : contraction ventriculaire ; T : dépolarisation ventriculaire","P : conduction AV ; QRS : dépolarisation auriculaire ; T : systole"],
+    a:1, ex:"P = dépolarisation (donc contraction) des oreillettes ; QRS = dépolarisation des ventricules (Q négative, R grande positive, S négative) ; T = repolarisation VENTRICULAIRE (la repolarisation auriculaire est noyée dans le QRS). Le segment ST doit rejoindre la ligne iso-électrique." },
+  { q:"Quel est le rôle précis du nœud auriculo-ventriculaire dans la conduction cardiaque ?",
+    opts:["Il génère 60 à 100 impulsions par minute : c'est le pacemaker naturel","Il RALENTIT l'influx, permettant aux oreillettes de se contracter complètement et de remplir les ventricules ; pacemaker de secours à 40-60/min","Il distribue l'influx dans les deux ventricules via le réseau de Purkinje","Il accélère la conduction pour synchroniser oreillettes et ventricules"],
+    a:1, ex:"Piège classique : le pacemaker NATUREL est le nœud SINUSAL (60-100/min, paroi de l'oreillette droite). Le nœud AV est le pacemaker de SECOURS (40-60/min) et son rôle clé est justement le RALENTISSEMENT de l'influx (remplissage ventriculaire complet) avant transmission au faisceau de His." },
+  { q:"Concernant les artères coronaires, quelle affirmation est exacte selon le TAC cardio-vasculaire ?",
+    opts:["Elles naissent de l'artère pulmonaire et sont perfusées en systole","Elles naissent de l'aorte juste après la valve sigmoïde aortique et sont les seules artères vascularisées en DIASTOLE","Elles naissent du sinus aortique et sont vascularisées uniquement en systole","Elles drainent le sang myocardique vers les veines pulmonaires"],
+    a:1, ex:"Point signature du cours : les coronaires naissent de l'aorte peu après la valve sigmoïde aortique et ce sont « les seules artères vascularisées en diastole » — car en systole la contraction ventriculaire écrase leur ostium et comprime le myocarde. D'où l'importance de la diastole chez le coronarien." },
+  { q:"Un nourrisson de 18 mois présente polypnée, freinage expiratoire, sifflements et thorax distendu dans un contexte viral. Quel agent et quels critères de gravité ?",
+    opts:["VRS (virus respiratoire syncitial) ; gravité si < 2 mois, cyanose, vomissements répétés ou score de Wang > 8","Bordetella pertussis ; gravité si quintes > 50/jour et chant du coq","Streptocoque A ; gravité si TRC > 3 s et purpura","Virus grippal ; gravité si fièvre > 40 °C pendant 48 h"],
+    a:0, ex:"Bronchiolite = VRS, avant 1-2 ans, freinage et sifflement EXPIRATOIRE. Critères de gravité du cours : vomissements répétés/refus alimentaire, cyanose, besoins en O₂, < 2 mois (apnées), ancien prématuré/cardiopathie, score de Wang > 8. Bordetella pertussis = coqueluche (quintes + chant du coq) — autre maladie, autre piège." },
+  { q:"Selon le CM de pédiatrie, à quel âge le poids de l'enfant atteint-il approximativement le triple du poids de naissance, puis le dixième à 10 ans ?",
+    opts:["6 mois pour ×3, puis 8 ans pour ×10","1 an (≈10 kg) pour ×3, puis 10 ans (≈30 kg) pour ×10","2 ans pour ×3, puis 12 ans pour ×10","9 mois pour ×3, puis 10 ans pour ×5 seulement"],
+    a:1, ex:"Repères du cours : PN ≈ 3,5 kg ; ×2 à 3 mois (6-7 kg) ; ×3 à 1 an (10 kg) ; taille ×2 à 4 ans (100 cm) ; ×10 à 10 ans (30 kg). SC = (4×P+7)/(P+90). Ce sont des « pièges à graduation » typiques d'un partiel." },
+  { q:"Un nourrisson a une diarrhée aqueille abondante. Quelle posologie de SRO (solution de réhydratation orale) le cours prescrit-il ?",
+    opts:["1 sachet dans 1 litre d'eau, à boire à volonté","1 sachet pour 200 ml d'eau, 30 ml par 30 ml, toutes les 10 minutes, sans forcer, en poursuivant l'alimentation","2 sachets dans 100 ml d'eau toutes les heures avec arrêt de l'alimentation 24 h","SRO uniquement si la fontanelle est bombée"],
+    a:1, ex:"Conduite exacte du cours : 1 sachet pour 200 ml, petites quantités (30 ml par 30 ml) souvent (toutes les 10 min) SANS FORCER + poursuite de l'alimentation. Signes de déshydratation à dépister : soif, perte de poids, muqueuses sèches, fontanelle DÉPRIMÉE, oligurie, tachycardie." },
+  { q:"L'hématose (échanges gazeux) nécessite trois conditions selon le TAC respiratoire. Lesquelles ?",
+    opts:["Ventilation, filtration rénale, érythropoïèse","Ventilation, diffusion (pression), perfusion via la barrière alvéolo-capillaire","Conduction bronchique, mucociliaire, drainage lymphatique","Diffusion, coagulation, hémostase"],
+    a:1, ex:"Hématose = transformation du sang veineux en sang artériel. 3 conditions : 1) VENTILATION (l'air arrive aux alvéoles), 2) DIFFUSION/PRESSION (O₂ passe alvéole→sang, CO₂ sang→alvéole), 3) PERFUSION (circulation capillaire rapide et régulière + assez de GR et d'hémoglobine). La barrière alvéolo-capillaire = épithélium alvéolaire + membrane basale + endothélium capillaire." },
+  { q:"Quelle affirmation sur les vaisseaux et le sang cardiac est FAUSSE (repère l'erreur) ?",
+    opts:["L'artère pulmonaire transporte du sang non oxygéné","Les veines pulmonaires (au nombre de 4) ramènent le sang oxygéné à l'oreillette gauche","Les veines possèdent des valvules qui empêchent le reflux, notamment dans la grande circulation","L'aorte transporte le sang appauvri en oxygène vers les organes"],
+    a:3, ex:"L'aorte transporte le sang RICHE en oxygène (sortie du ventricule gauche). Toutes les autres propositions sont exactes — attention à l'exception pulmonaire : l'artère pulmonaire est la seule artère « bleue » (sang non oxygéné) et les veines pulmonaires les seules veines « rouges »." },
+  { q:"Selon le TAC digestif, que deviennent les ~9 litres de liquide transitant chaque jour dans le tube digestif ?",
+    opts:["Ils sont intégralement éliminés dans les selles","95 % sont réabsorbés dans la circulation générale, principalement au niveau de l'intestin grêle ; ≈150 ml partent dans les selles","50 % sont réabsorbés dans le côlon, 45 % éliminés par les reins","Ils sont stockés dans la vésicule biliaire jusqu'au prochain repas"],
+    a:1, ex:"2 l ingérés + 7 l de sécrétions (salive, gastrique, bile, pancréas, intestin) = 9 l/jour ; 95 % réabsorbés surtout dans le GRÊLE ; il reste ≈150 ml dans les selles. Détail piège : la salive ≈ 1,5 l/j ; le transit complet dure ≈ 18 h ; les solides séjournent ≈ 4 h dans l'estomac." },
+  { q:"Le rein filtre le sang et régule l'organisme. Quelle série d'affirmations est conforme au TAC urinaire ?",
+    opts:["Le rein filtre 190 l/j, produit 50 à 100 ml d'urine par heure, sécrète l'érythropoïétine et active la vitamine D en calcitriol","Le rein filtre 19 l/j, produit 500 ml d'urine par heure et sécrète la bilirubine","La filtration rénale reste effective même si la pression artérielle tombe sous 8 mmHg","Un seul rein sain ne peut pas assurer les fonctions des deux reins"],
+    a:0, ex:"Toutes ces données sont du cours : 190 l/j filtrés, diurèse normale 50-100 ml/h, érythropoïétine (→ moelle osseuse), vitamine D → calcitriol. Et précision inverse des distracteurs : si PA < 8 mmHg le rein N'ASSURE PLUS son rôle de filtre (IRA), et toutes les fonctions peuvent être exercées par UN SEUL rein sain." },
+  { q:"Devant une puberté qui débute tôt, quel seuil et quel raisonnement le cours de pédiatrie impose-t-il ?",
+    opts:["Fille : signes pubertaires avant 8 ans → 90 % puberté centrale idiopathique (bilan négatif) ; garçon : avant 9-10 ans → 60 % forme lésionnelle, bilan positif à rechercher","Fille : avant 10 ans → toujours lésionnelle ; garçon : avant 12 ans → toujours idiopathique","Fille et garçon : avant 8 ans, jamais de bilan nécessaire","Garçon : avant 8 ans seulement, toujours idiopathique"],
+    a:0, ex:"Asymétrie du cours : chez la FILLE, puberté précoce (Tanner 2) avant 8 ans = 90 % centrale « idiopathique » ; chez le GARÇON avant 9-10 ans = 60 % périphérique ou centrale « lésionnelle » (tumeur testiculaire, surrénalienne ou cérébrale) → bilan obligatoire. Conséquences : petite taille adulte + retentissement psychologique." },
+  { q:"Concernant les troubles d'apprentissage (« dys- »), quelle définition correspond au cours ?",
+    opts:["Un retard scolaire transitoire lié au manque d'outils ou de méthode","Des difficultés DURABLES et sévères malgré de bonnes capacités intellectuelles, touchant 5 à 8 % des enfants d'âge scolaire, après exclusion d'un trouble sensoriel, psychiatrique ou neurologique","Un trouble acquis après un traumatisme crânien, permanent chez tous les enfants","Une conséquence directe de la déficience intellectuelle dans 100 % des cas"],
+    a:1, ex:"Trois critères du cours : DURABLE (≠ retard), SÉVÈRE, et MALGRÉ de bonnes capacités intellectuelles ; fréquence 5-8 % des enfants scolarisés ; diagnostic après exclusion (vision, audition, dépression, épilepsie, déficience socio-éducative) ou en association. Dyphasie = parler/comprendre ; dyslexie-dysorthographie-dyscalculie = lire/écrire/compter ; dyspraxie = gestes." }
+];
+var cur=0, score=0, answered=false, catScores={};
+function esc(s){ return s.replace(/</g,"&lt;"); }
+function render(){
+  answered=false;
+  if(cur>=QUESTIONS.length){ finish(); return; }
+  const Q=QUESTIONS[cur];
+  document.getElementById('quiz').innerHTML='<div class="card"><div class="meta"><span class="qnum">Q'+(cur+1)+'/'+QUESTIONS.length+'</span><span>Score: '+score+'</span></div><h2 class="q">'+esc(Q.q)+'</h2>'+Q.opts.map((o,i)=>'<button class="opt" id="opt'+i+'" onclick="pick('+i+')">'+esc(o)+'</button>').join('')+'<div class="expl" id="expl"></div><div style="margin-top:14px;text-align:right;"><button class="btn hidden" id="next" onclick="next()">Suivante →</button></div></div>';
+}
+function pick(i){
+  if(answered) return; answered=true;
+  const Q=QUESTIONS[cur];
+  for(let k=0;k<Q.opts.length;k++){ const b=document.getElementById('opt'+k); b.disabled=true; if(k===Q.a) b.classList.add('correct'); }
+  if(i!==Q.a){ document.getElementById('opt'+i).classList.add('wrong'); } else { score++; catScores[cur]=true; }
+  const ex=document.getElementById('expl');
+  ex.textContent=(i===Q.a?"✅ Correct — ":"❌ Non — ")+Q.ex;
+  ex.classList.add('show');
+  document.getElementById('next').classList.remove('hidden');
+}
+function next(){ cur++; render(); }
+function finish(){
+  document.getElementById('quiz').classList.add('hidden');
+  const r=document.getElementById('result'); r.classList.remove('hidden');
+  document.getElementById('score').textContent=score+'/'+QUESTIONS.length;
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let lbl,adv;
+  if(pct>=90){ lbl="Niveau partiel validé — excellent."; adv="Très solide sur les TAC et la pédiatrie. Garde les seuils chiffrés (PA, diurèse, SRO, repères de croissance) sous les yeux la veille de l'examen."; }
+  else if(pct>=70){ lbl="Solide — quelques pièges à revoir."; adv="Revois les inversions (coronaires/diastole, nœud sinusal vs AV, artère pulmonaire) et les chiffres pédiatriques : ce sont eux qui départagent les copies."; }
+  else if(pct>=50){ lbl="Fragmentaire — fiche à relire avant de retenter."; adv="Relis la fiche §3 (cœur/ECG) et §4 (respiration/pédiatrie) en entier, puis retente. Refais le quiz après une nuit : les valeurs seuils se consolident avec le sommeil."; }
+  else { lbl="Risque d'échec — reprends le cours pas à pas."; adv="Reprends la fiche depuis §1 : ces documents définissent ce qui est EXIGIBLE aux partiels (guides d'apprentissage). Apprends d'abord les tableaux de chiffres, puis les mécanismes, et reviens."; }
+  document.getElementById('scorelbl').textContent=lbl;
+  document.getElementById('advice').innerHTML="<strong>Conseil :</strong> "+adv;
+  document.getElementById('bars').innerHTML=QUESTIONS.map((Q,i)=>'<div class="bar-row"><div class="bar-label">Q'+(i+1)+'</div><div class="bar-track"><div class="bar-fill" style="width:'+(catScores[i]?100:0)+'%"></div></div><span>'+(catScores[i]?'✔':'✘')+'</span></div>').join('');
+}
+render();
+</script>
+</body>
+</html>

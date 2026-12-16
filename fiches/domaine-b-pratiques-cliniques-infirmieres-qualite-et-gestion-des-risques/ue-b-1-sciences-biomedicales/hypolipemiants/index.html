@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche — Hypolipémiants</title>
+<style>
+  :root { --purple:#6d4aff; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; --accent:#e5b800; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); padding:24px 16px; }
+  .wrap { max-width:760px; margin:0 auto; }
+  header { text-align:center; margin-bottom:20px; }
+  header h1 { color:var(--purple); font-size:1.7rem; }
+  header p { color:var(--muted); margin-top:4px; font-size:.9rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:22px; margin-bottom:16px; }
+  h2 { color:var(--purple); font-size:1.15rem; margin-bottom:12px; }
+  p, li { line-height:1.6; font-size:.97rem; }
+  ul { padding-left:22px; margin:8px 0; }
+  .story { background:#f3f1ff; border-left:4px solid var(--purple); padding:12px 14px; border-radius:8px; line-height:1.6; }
+  table { border-collapse:collapse; width:100%; margin:8px 0; }
+  th, td { border:1px solid #e3e0f5; padding:8px 12px; text-align:left; font-size:.93rem; }
+  th { background:#f3f1ff; color:var(--purple); }
+  .tip { background:#fffbe8; border-left:4px solid var(--accent); padding:10px 14px; border-radius:8px; margin:10px 0; font-size:.93rem; }
+  .memo ol { padding-left:22px; }
+  .memo li { margin-bottom:7px; }
+  .memo b { color:var(--purple); }
+  footer { text-align:center; color:var(--muted); font-size:.8rem; margin-top:18px; }
+  @media print { body { background:#fff; padding:0; } .card { box-shadow:none; border:1px solid #ddd; page-break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🩸 Fiche de révision — Hypolipémiants</h1>
+    <p>Pharmacologie de la sphère cardiaque · UE B.1 Sciences biomédicales · Dr M. Roustit (IFSI AURA)</p>
+  </header>
+
+  <div class="card">
+    <h2>1 · L'histoire : pourquoi baisser le cholestérol et comment</h2>
+    <div class="story">
+      L'<b>athérosclérose</b> est une maladie lente et silencieuse : le <b>LDL-cholestérol</b> s'infiltre dans la paroi des artères, y déclenche une inflammation chronique et forme les plaques. Quand une plaque se rompt → <b>IDM, AVC</b>. Le cours montre une relation continue entre le taux de LDL et le risque d'événement : pas de seuil magique, <i>plus bas = mieux</i>.
+      <br><br>
+      Le cholestérol du sang vient de deux sources : ce que le foie fabrique et ce que l'intestin absorbe. Le traitement attaque donc <b>4 leviers</b> :
+      <ul>
+        <li><b>Statines</b> : freinent la <b>synthèse hépatique</b> du cholestérol (enzyme HMG-CoA réductase).</li>
+        <li><b>Résines chélatrices des acides biliaires</b>.</li>
+        <li><b>Ézétimibe</b> : bloque l'<b>absorption intestinale</b> du cholestérol.</li>
+        <li><b>Inhibiteurs de PCSK9</b>.</li>
+      </ul>
+      <b>L'idée centrale sur la statine :</b> elle a une <i>double action</i> — elle diminue la synthèse hépatique <b>ET</b> augmente l'expression des <b>récepteurs LDL du foie</b>, qui captent alors le LDL circulant. Ses effets : ↓ LDL (dose-dépendant), ↓ triglycérides <b>proportionnellement au taux de base</b> (jusqu'à 40-45 %), ↑ HDL <b>très modeste</b>.
+      <br><br>
+      <b>Le paradoxe à retenir :</b> l'effet est dose-dépendant mais <b>plat</b> — doubler la dose n'ajoute qu'un petit gain (≈ 6 points), il faut ×2 puis ×4 puis ×8 puis ×32 les doses pour passer de −20-25 % à −51-55 % de LDL.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2 · Les molécules du cours (DCI ⇄ spécialité)</h2>
+    <table>
+      <tr><th>Statine (suffixe <b>-vastatine</b>)</th><th>Spécialités</th></tr>
+      <tr><td>Fluvastatine</td><td>Génériques, FRACTAL®, LESCOL®</td></tr>
+      <tr><td>Pravastatine</td><td>Génériques, ELISOR®, VASTEN®</td></tr>
+      <tr><td>Simvastatine</td><td>Génériques, LODALES®, ZOCOR®</td></tr>
+      <tr><td>Atorvastatine</td><td>Génériques, TAHOR®</td></tr>
+      <tr><td>Rosuvastatine</td><td>Génériques, CRESTOR®</td></tr>
+    </table>
+    <table>
+      <tr><th>Association fixe</th><th>Spécialité</th></tr>
+      <tr><td>Atorvastatine + amlodipine</td><td>CADUET®</td></tr>
+      <tr><td>Simvastatine + ézétimibe</td><td>INEGY®</td></tr>
+      <tr><td>Atorvastatine + ézétimibe</td><td>LIPTRUZET®</td></tr>
+      <tr><td>Rosuvastatine + ézétimibe</td><td>LIPOROSA®</td></tr>
+    </table>
+    <p><b>Indications :</b> hypercholestérolémies familiales · prévention <b>primaire</b> (haut risque de premier événement) <b>et secondaire</b> (antécédent de maladie coronaire, d'AVC — <b>même si le cholestérol est normal</b>) · hyperlipidémies post-transplantation (<b>pravastatine</b>).</p>
+  </div>
+
+  <div class="card">
+    <h2>3 · Zoom 1 — Effets indésirables et surveillance</h2>
+    <ul>
+      <li><b>Toxicité hépatique :</b> élévation des <b>transaminases &gt; 3N</b> chez <b>1-3 %</b> des patients ; <b>normalisation à l'arrêt</b> du traitement.</li>
+      <li><b>Toxicité musculaire :</b> <b>myalgies</b> + élévation des <b>CPK</b> (fréquent) → devant une douleur musculaire, <b>doser les CPK</b>. Forme redoutée : la <b>rhabdomyolyse</b>, potentiellement mortelle (<b>1/10⁶</b>) — et <b>&gt; 50 % des cas</b> sont liés à une <b>interaction médicamenteuse</b>.</li>
+      <li><b>Augmentation du risque de diabète.</b></li>
+    </ul>
+    <p><b>Surveillance officielle :</b> transaminases <b>en début de traitement, puis tous les 2 à 4 mois (pendant 1 an)</b> ; <b>arrêt si &gt; 3N</b>. Sur le plan musculaire : informer les patients (douleur → signaler → CPK).</p>
+    <div class="tip">💡 Astuce : « Le foie tolère jusqu'à 3N ; la muscle, jamais au-delà de la douleur » — dépasse 3N → arrêt ; douleur → CPK.</div>
+  </div>
+
+  <div class="card">
+    <h2>4 · Zoom 2 — Interactions et grossesse/allaitement</h2>
+    <ul>
+      <li><b>Atorvastatine et simvastatine : +++</b> (métabolisées par le <b>CYP3A</b>) — <b>contre-indiqués</b> : inhibiteurs <b>puissants</b> du CYP3A = <b>macrolides, inhibiteurs de protéase (IP), azolés</b> ; inhibiteurs <b>modérés</b> → <b>diminuer les doses</b>.</li>
+      <li><b>Fluvastatine et rosuvastatine : +</b> — <b>Pravastatine : peu d'interactions</b> (le choix sûr du polymédiqué).</li>
+      <li><b>Interactions pharmacodynamiques :</b> toxicités musculaires <b>additives</b> (association avec fibrates).</li>
+    </ul>
+    <p><b>Grossesse :</b> programmée → <b>suspendre le traitement</b> ; découverte sous traitement → <b>rassurer</b> (non tératogène chez l'animal, données rassurantes chez les femmes exposées, limitées pour fluvastatine et rosuvastatine).</p>
+    <p><b>Allaitement :</b> données uniquement pour la <b>pravastatine</b> (passage dans le lait &lt; 0,5 % de la dose maternelle) → si indispensable : <b>privilégier la pravastatine</b>.</p>
+  </div>
+
+  <div class="card memo">
+    <h2>5 · Impératifs par cœur 🧠</h2>
+    <ol>
+      <li>Suffixe des statines : <b>-vastatine</b> ; cible : <b>HMG-CoA réductase</b> (synthèse hépatique)</li>
+      <li>Double action statine : ↓ synthèse + <b>↑ récepteurs LDL hépatiques</b> → captation du LDL par le foie</li>
+      <li>Doubler la dose ≠ doubler l'effet : gain ≈ <b>6 points</b> par doublement</li>
+      <li>↓TG <b>proportionnel au taux de base</b>, jusqu'à <b>40-45 %</b> ; ↑HDL <b>très modeste</b></li>
+      <li>Transaminases : début de tt puis <b>tous les 2-4 mois (1 an)</b> ; <b>arrêt si &gt; 3N</b> (1-3 % des patients)</li>
+      <li>Myalgies → <b>doser les CPK</b> ; <b>rhabdomyolyse 1/10⁶, potentiellement mortelle, &gt; 50 % par interaction</b></li>
+      <li>Atorvastatine/simvastatine (+++) : CI <b>macrolides, IP, azolés</b> (inhibiteurs puissants CYP3A)</li>
+      <li><b>Pravastatine = peu d'interactions</b> + seule envisageable en <b>allaitement</b> (&lt; 0,5 % dans le lait)</li>
+      <li>Prévention secondaire : statine <b>même si cholestérol normal</b></li>
+      <li>Couples : atorvastatine-TAHOR, rosuvastatine-CRESTOR, simvastatine-ZOCOR/LODALES, fluvastatine-LESCOL/FRACTAL, pravastatine-ELISOR/VASTEN ; CADUET = atorva+amlodipine, INEGY = simva+ézétimibe, LIPTRUZET = atorva+ézétimibe, LIPOROSA = rosuva+ézétimibe</li>
+    </ol>
+  </div>
+
+  <footer>Fiche générée à partir du cours IFSI AURA — usage personnel de révision · Ctrl+P / ⌘+P pour imprimer en PDF</footer>
+</div>
+</body>
+</html>

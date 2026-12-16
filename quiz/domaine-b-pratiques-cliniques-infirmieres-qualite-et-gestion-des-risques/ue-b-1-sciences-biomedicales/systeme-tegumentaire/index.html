@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Système tégumentaire — IFSI</title>
+<style>
+  :root { --purple:#6d4aff; --purple-dark:#5233cc; --green:#2e9e5b; --red:#d64545; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:24px 16px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  header { text-align:center; margin-bottom:24px; }
+  header h1 { color:var(--purple); font-size:1.6rem; }
+  header p { color:var(--muted); margin-top:6px; font-size:.95rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:24px; margin-bottom:16px; }
+  .meta { display:flex; justify-content:space-between; color:var(--muted); font-size:.9rem; margin-bottom:14px; }
+  .qnum { background:var(--purple); color:#fff; border-radius:999px; padding:2px 12px; font-weight:700; font-size:.85rem; }
+  h2.q { font-size:1.1rem; line-height:1.45; margin-bottom:18px; }
+  .opt { display:block; width:100%; text-align:left; background:#f3f1ff; border:2px solid transparent; border-radius:12px; padding:13px 16px; margin-bottom:10px; cursor:pointer; font-size:.98rem; color:var(--text); transition:all .15s ease; }
+  .opt:hover:not(:disabled) { border-color:var(--purple); }
+  .opt:disabled { cursor:default; opacity:.85; }
+  .opt.correct { background:#e5f6ec; border-color:var(--green); font-weight:700; }
+  .opt.wrong { background:#fdeaeb; border-color:var(--red); }
+  .expl { display:none; background:#fffbe8; border-left:4px solid #e5b800; padding:12px 14px; border-radius:8px; font-size:.92rem; margin-top:6px; line-height:1.5; }
+  .expl.show { display:block; }
+  .btn { background:var(--purple); color:#fff; border:none; border-radius:12px; padding:12px 22px; font-size:1rem; font-weight:700; cursor:pointer; }
+  .btn:hover { background:var(--purple-dark); }
+  .btn.ghost { background:transparent; color:var(--purple); border:2px solid var(--purple); }
+  .hidden { display:none; }
+  #result .big { font-size:2.4rem; font-weight:800; color:var(--purple); text-align:center; }
+  #result .lbl { text-align:center; color:var(--muted); margin-bottom:16px; }
+  .bars { margin:14px 0; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.9rem; }
+  .bar-label { width:130px; color:var(--muted); }
+  .bar-track { flex:1; background:#eee9ff; border-radius:8px; height:14px; overflow:hidden; }
+  .bar-fill { height:100%; background:var(--purple); border-radius:8px; }
+  .advice { background:#eef6ff; border-left:4px solid #3d84ff; padding:12px 14px; border-radius:8px; font-size:.92rem; line-height:1.5; }
+</style>
+<script>
+(function(){
+  var QZ = "systeme-tegumentaire";
+  function save(score, total){
+    try {
+      var p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}');
+      var prev = p[QZ] || {};
+      p[QZ] = {best: Math.max(prev.best||0, score), last: score, total: total,
+               attempts: (prev.attempts||0)+1, done: score/total >= 0.5};
+      localStorage.setItem('ifsi_progress', JSON.stringify(p));
+    } catch(e){}
+  }
+  window.addEventListener('load', function(){
+    var _orig = window.finish;
+    if (typeof _orig !== 'function') return;
+    window.finish = function(){
+      _orig.apply(this, arguments);
+      try { save(window.score||0, (window.QUESTIONS&&window.QUESTIONS.length)||12); } catch(e){}
+    };
+  });
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🩹 Quiz Système tégumentaire</h1>
+    <p>Peau, plaies, cicatrisation, pansements — niveau partiel UE B.1 · 12 questions · pièges classiques inclus</p>
+  </header>
+  <div id="quiz"></div>
+  <div id="result" class="card hidden">
+    <div class="big" id="score">–</div>
+    <div class="lbl" id="scorelbl"></div>
+    <div class="bars" id="bars"></div>
+    <div class="advice" id="advice"></div>
+    <div style="text-align:center; margin-top:16px;">
+      <button class="btn ghost" onclick="location.reload()">↻ Recommencer</button>
+    </div>
+  </div>
+</div>
+<script>
+var QUESTIONS = [
+  { q:"Un homme de 68 ans, fumeur, diabétique, présente une plaie creusante de la face latérale du pied, très douloureuse, avec un fond nécrotique. Quel type d'ulcère suspectez-vous ?",
+    opts:["Un ulcère veineux","Un ulcère artériel","Un mal perforant plantaire","Une angiodermite nécrotique"],
+    a:1, ex:"Ultime confusion à éviter : l'ulcère ARTÉRIEL est creusant, met à nu les tendons, atone ou nécrotique et DOULOUREUX, sur le pied ou la face antérieure de jambe. Le veineux est malléolaire, de grande taille, peu profond, bourgeonnant et peu douloureux. Le terrain athérosclérose (tabac, diabète, hypertension) confirme." },
+  { q:"Selon le cours, quelle est la répartition des causes d'ulcères de jambe ?",
+    opts:["10 à 25 % veineux, 57 à 80 % artériels","57 à 80 % veineux, 10 à 25 % artériels","50 % veineux, 50 % artériels","95 % veineux, 1 % artériel"],
+    a:1, ex:"Chiffres à connaître : 57 à 80 % des ulcères sont de cause VEINEUSE, 10 à 25 % artérielle, 5 à 12 % inflammatoire, 1 % autres. Et piège : les étiologies ne s'excluent pas, les causes mixtes sont fréquentes." },
+  { q:"Quelle est la définition d'une plaie chronique selon le cours ?",
+    opts:["Toute plaie profonde atteignant l'hypoderme","Une plaie non cicatrisée après 4 à 6 semaines, souvent bloquée en phase inflammatoire","Toute plaie infectée","Une plaie qui saigne de façon répétée"],
+    a:1, ex:"Repère clé du cours : la plaie aiguë est récente (moins de 4 semaines, soins stériles) ; la plaie chronique est non cicatrisée après 4 à 6 semaines (soins non stériles), bloquée dans son processus, souvent en phase inflammatoire, en raison d'une pathologie sous-jacente." },
+  { q:"Sur l'échelle colorimétrique, une plaie dont le lit est JAUNE correspond à…",
+    opts:["Du bourgeonnement","Une nécrose","De la fibrine","Une colonisation par le pyocyanique"],
+    a:2, ex:"Code à réciter : NOIR = nécrose, VERT = pyocyanique, JAUNE = fibrine, ROUGE = bourgeonnement, ROSE = épidermisation. Noir, vert et jaune imposent de déterger ; rouge et rose, de protéger." },
+  { q:"Une lésion de pression de stade 3 se définit par…",
+    opts:["Un érythème non blanchissable sur peau intacte","Une perte d'épaisseur partielle avec phlyctène intacte","Une perte d'épaisseur totale atteignant le tissu sous-cutané mais SANS l'aponévrose","Une exposition du muscle, du tendon ou de l'os"],
+    a:2, ex:"Stades : 1 = peau intacte, érythème non blanchissable ; 2 = épiderme (érosion ou phlyctène), sans nécrose ; 3 = épaisseur totale avec tissu sous-cutané atteint mais SANS l'aponévrose, cratère sans exposition osseuse ou musculaire ; 4 = muscle, tendon ou os exposés. L'exposition osseuse est le stade 4, l'érythème le stade 1." },
+  { q:"Cas : patient alité, rougeur sacrée qui NE disparaît PAS quand on appuie. Peau par ailleurs intacte. Comment décrire cette lésion ?",
+    opts:["Simple rougeur de décubitus sans gravité","Escarre de stade 1","Escarre de stade 2","Escarre non classable"],
+    a:1, ex:"Érythème non blanchissable + peau intacte = stade 1. C'est l'exercice du cours : vérifier si la rougeur disparaît à la suppression de la pression, évaluer le risque (échelle de Braden ou Norton), signaler, protéger les points d'appui, changements de position toutes les 2 heures. Une rougeur qui blanchit n'est pas une escarre." },
+  { q:"Vous devez choisir un pansement pour une plaie NOIRE et SÈCHE (nécrose). Lequel est indiqué pour déterger ?",
+    opts:["Un alginate","Un hydrogel","Un superabsorbant","Un pansement au charbon"],
+    a:1, ex:"Logique du cours : plaie sèche → maintenir l'humidité. L'HYDROGEL apporte de l'eau gélifiée qui ramollit la nécrose et la fibrine, stimulant la détersion autolytique. L'alginate et le superabsorbant sont contre-indiqués sur plaie sèche (ils l'assécheraient) ; le charbon capte les odeurs des plaies nécrosées malodorantes mais ne déterge pas. On peut scarifier la nécrose au scalpel pour améliorer la pénétration." },
+  { q:"Pour une plaie très EXSUDATIVE et HÉMORRAGIQUE, le pansement de choix est…",
+    opts:["Un hydrocolloïde","Un alginate","Un film adhésif transparent","Un tulle"],
+    a:1, ex:"L'alginate a trois actions : hémostatique (utile après débridement), drainage des exsudats (effet buvard, idéal pour plaie cavitaire) et piégeage des bactéries. Pièges : l'hydrocolloïde et le film sont à proscrire sur plaies exsudatives, le tulle n'absorbe rien. On humidifie l'alginate avec du sérum physiologique pour activer les ions calcium." },
+  { q:"Parmi ces affirmations sur les pansements, laquelle est FAUSSE ?",
+    opts:["Le pansement « sandwich » (association de pansements superposés) est interdit","Un hydrocellulaire peut être utilisé en pansement secondaire","On ne découpe jamais un superabsorbant","L'odeur nauséabonde au retrait d'un hydrocolloïde est liée à la carboxyméthylcellulose"],
+    a:1, ex:"Trois vraies phrases du cours à connaître, une inversion : les hydrocellulaires ne s'utilisent JAMAIS en pansement secondaire, ils doivent être au contact immédiat de la plaie. Le superabsorbant, lui, s'utilise justement en secondaire sur plaies très exsudatives, mais ne jamais le découper : il relarguerait les exsudats." },
+  { q:"Comment évaluer si une plaie est trop humide ou trop sèche lors du retrait du pansement ?",
+    opts:["Uniquement en demandant au patient s'il a eu mal","En observant la saturation du pansement et l'état des berges et de la peau péri-lésionnelle","En dosant la protéine C réactive","En mesurant la plaie avec une réglette"],
+    a:1, ex:"Deux signes objectifs cités : pansement saturé = exsudat très important = trop d'humidité ; pansement peu taché = pas assez d'humidité. Des berges et une peau péri-lésionnelle MACÉRÉES signalent aussi un excès d'exsudat. Le principe : cicatrisation optimale dans un milieu ni trop humide, ni trop sec." },
+  { q:"Un patient vous montre un grain de beauté qui a changé de forme et de couleur depuis quelques mois, et qui paraît très différent de ses autres grains de beauté. Que faites-vous ?",
+    opts:["Vous le rassurez : tout grain de beauté qui persiste est bénin","Vous appliquez la règle ABCDE et l'orientez vers un médecin, sans poser de diagnostic","Vous concluez vous-même à un mélanome et informez la famille","Vous conseillez une crème solaire et un contrôle dans un an"],
+    a:1, ex:"Dans la règle ABCDE (Asymétrie, Bords irréguliers, Couleur inhomogène, Diamètre supérieur à 6 millimètres, Évolution), le critère le plus important est l'ÉVOLUTION. Une lésion qui change de taille, de forme ou de couleur, nouvelle et persistante 3 semaines ou plus, doit être vue par un médecin. Le « vilain petit canard » — une lésion très différente des autres — est analysée en priorité. Rôle infirmier : prévenir, observer, orienter, sans poser de diagnostic." },
+  { q:"Selon le cours, le nettoyage d'une plaie chronique privilégie…",
+    opts:["Les antiseptiques à large spectre à chaque réfection","Le sérum physiologique ou l'eau et le savon doux, car les antiseptiques détruisent le tissu de granulation sain et les kératinocytes","L'alcool à 70 degrés sur les berges","Un antibiotique local en prévention systématique"],
+    a:1, ex:"Point d'examen classique : les antiseptiques sont contre-indiqués sur les plaies chroniques car ils détruisent le tissu de granulation sain et les kératinocytes, donc ralentissent la cicatrisation. Le sérum physiologique est habituellement le meilleur choix nettoyant ; l'antiseptique relève d'une prescription ou d'un protocole écrit." }
+];
+var cur=0, score=0, answered=false, catScores={};
+function esc(s){ return s.replace(/</g,"&lt;"); }
+function render(){
+  answered=false;
+  if(cur>=QUESTIONS.length){ finish(); return; }
+  const Q=QUESTIONS[cur];
+  document.getElementById('quiz').innerHTML='<div class="card"><div class="meta"><span class="qnum">Q'+(cur+1)+'/'+QUESTIONS.length+'</span><span>Score: '+score+'</span></div><h2 class="q">'+esc(Q.q)+'</h2>'+Q.opts.map((o,i)=>'<button class="opt" id="opt'+i+'" onclick="pick('+i+')">'+esc(o)+'</button>').join('')+'<div class="expl" id="expl"></div><div style="margin-top:14px;text-align:right;"><button class="btn hidden" id="next" onclick="next()">Suivante →</button></div></div>';
+}
+function pick(i){
+  if(answered) return; answered=true;
+  const Q=QUESTIONS[cur];
+  for(let k=0;k<Q.opts.length;k++){ const b=document.getElementById('opt'+k); b.disabled=true; if(k===Q.a) b.classList.add('correct'); }
+  if(i!==Q.a){ document.getElementById('opt'+i).classList.add('wrong'); } else { score++; catScores[cur]=true; }
+  const ex=document.getElementById('expl');
+  ex.textContent=(i===Q.a?"✅ Correct — ":"❌ Non — ")+Q.ex;
+  ex.classList.add('show');
+  document.getElementById('next').classList.remove('hidden');
+}
+function next(){ cur++; render(); }
+function finish(){
+  document.getElementById('quiz').classList.add('hidden');
+  const r=document.getElementById('result'); r.classList.remove('hidden');
+  document.getElementById('score').textContent=score+'/'+QUESTIONS.length;
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let lbl,adv;
+  if(pct>=90){ lbl="Niveau partiel validé — excellent."; adv="Tu maîtrises les pièges plaies et pansements. Revois juste la veille de l'examen les couples pansement/indication (hydrogel-nécrose sèche, alginate-plaie hémorragique, charbon-odeur) et les chiffres des stades d'escarre."; }
+  else if(pct>=70){ lbl="Solide — quelques pièges à revoir."; adv="Revois les questions marquées faux : la confusion veineux/artériel et le choix du pansement selon couleur et exsudat tombent presque chaque année. Refais le quiz après avoir relu les tableaux de la fiche (§2 et §4)."; }
+  else if(pct>=50){ lbl="Fragmentaire — fiche à relire avant de retenter."; adv="Relis d'abord le zoom §3 (ulcères veineux contre artériels) et le zoom §4 (quel pansement pour quelle plaie), ce sont les deux thèmes dominants. Apprends l'échelle colorimétrique par cœur avant de refaire le quiz."; }
+  else { lbl="Risque d'échec — reprends le cours pas à pas."; adv="Commence par le §1 de la fiche (l'histoire de la plaie et les 4 phases de cicatrisation) pour comprendre la logique : ensuite tout s'enchaîne (couleur de la plaie, humidité, choix du pansement). Ne cherche pas le par-cœur avant d'avoir compris le principe « ni trop humide, ni trop sec »."; }
+  document.getElementById('scorelbl').textContent=lbl;
+  document.getElementById('advice').innerHTML="<strong>Conseil :</strong> "+adv;
+  document.getElementById('bars').innerHTML=QUESTIONS.map((Q,i)=>'<div class="bar-row"><div class="bar-label">Q'+(i+1)+'</div><div class="bar-track"><div class="bar-fill" style="width:'+(catScores[i]?100:0)+'%"></div></div><span>'+(catScores[i]?'✔':'✘')+'</span></div>').join('');
+}
+render();
+</script>
+</body>
+</html>

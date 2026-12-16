@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche — Bêta-bloquants</title>
+<style>
+  :root { --purple:#6d4aff; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; --accent:#e5b800; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); padding:24px 16px; }
+  .wrap { max-width:760px; margin:0 auto; }
+  header { text-align:center; margin-bottom:20px; }
+  header h1 { color:var(--purple); font-size:1.7rem; }
+  header p { color:var(--muted); margin-top:4px; font-size:.9rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:22px; margin-bottom:16px; }
+  h2 { color:var(--purple); font-size:1.15rem; margin-bottom:12px; }
+  p, li { line-height:1.6; font-size:.97rem; }
+  ul { padding-left:22px; margin:8px 0; }
+  .story { background:#f3f1ff; border-left:4px solid var(--purple); padding:12px 14px; border-radius:8px; line-height:1.6; }
+  table { border-collapse:collapse; width:100%; margin:8px 0; }
+  th, td { border:1px solid #e3e0f5; padding:8px 12px; text-align:left; font-size:.93rem; }
+  th { background:#f3f1ff; color:var(--purple); }
+  .tip { background:#fffbe8; border-left:4px solid var(--accent); padding:10px 14px; border-radius:8px; margin:10px 0; font-size:.93rem; }
+  .memo ol { padding-left:22px; }
+  .memo li { margin-bottom:7px; }
+  .memo b { color:var(--purple); }
+  footer { text-align:center; color:var(--muted); font-size:.8rem; margin-top:18px; }
+  @media print { body { background:#fff; padding:0; } .card { box-shadow:none; border:1px solid #ddd; page-break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>💙 Fiche de révision — Bêta-bloquants</h1>
+    <p>Pharmacologie de la sphère cardiaque · UE B.1 Sciences biomédicales · Dr M. Roustit (IFSI AURA)</p>
+  </header>
+
+  <div class="card">
+    <h2>1 · L'histoire : freiner l'adrénaline pour protéger le cœur</h2>
+    <div class="story">
+      Le système nerveux sympathique met le corps en alerte grâce aux <b>catécholamines</b> (adrénaline, noradrénaline), qui se fixent sur des récepteurs <b>β</b> :
+      <ul>
+        <li><b>β1 (cœur)</b> : tachycardie, <b>↑ contractilité</b>, ↑ conduction et excitabilité.</li>
+        <li><b>β2 (vaisseaux, bronches)</b> : <b>dilatation</b> vasculaire et bronchique.</li>
+      </ul>
+      Les bêta-bloquants <b>s'opposent à l'action des catécholamines</b> : blocage <b>β1</b> → <b>bradycardie</b>, baisse de contractilité, de conduction et excitabilité ; blocage <b>β2</b> → <b>vasoconstriction périphérique</b> et <b>bronchoconstriction</b>.
+      <br><br>
+      <b>Le fil conducteur du chapitre :</b> le récepteur est partout le même, seul l'organe change. C'est ce blocage qui explique tout : bénéfices (le cœur ralentit et s'économise → HTA, angine, post-IDM, IC, troubles du rythme) mais aussi effets indésirables graves (bradycardie, BAV, <b>asthme</b> par blocage β2).
+      <br><br>
+      Les molécules se différencient par trois propriétés : <b>cardiosélectivité</b> (préférence β1, limite les EI β2), <b>ASI</b> (activité sympathicomimétique intrinsèque, limite la bradycardie), <b>hydrosolubilité</b> (élimination rénale ou hépatique → à considérer en cas d'insuffisance hépatique ou rénale).
+      <br><br>
+      <b>Le renversement historique :</b> avant les années 1990, les bêta-bloquants étaient <b>contre-indiqués</b> dans l'insuffisance cardiaque ; aujourd'hui ils en sont un pilier — mais avec <b>4 molécules seulement</b> et une <b>titration très encadrée</b>.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2 · Le tableau du cours : 10 β-bloquants et leurs propriétés</h2>
+    <table>
+      <tr><th>DCI</th><th>Sélectivité</th><th>Biodispo per os</th><th>Lipophilie</th><th>ASI</th><th>Demi-vie</th></tr>
+      <tr><td>Aténolol</td><td>β1</td><td>40 %</td><td>faible</td><td>non</td><td>6-9 h</td></tr>
+      <tr><td>Bisoprolol</td><td>β1</td><td>80 %</td><td>faible</td><td>non</td><td>9-12 h</td></tr>
+      <tr><td>Esmolol</td><td>β1</td><td>IV seul</td><td>faible</td><td>non</td><td>10 min</td></tr>
+      <tr><td>Labétalol</td><td>aucune</td><td>30 %</td><td>faible</td><td><b>oui</b></td><td>5 h</td></tr>
+      <tr><td>Métoprolol</td><td>β1</td><td>50 %</td><td>modérée</td><td>non</td><td>3-4 h</td></tr>
+      <tr><td>Nébivolol</td><td>β1</td><td>12 %</td><td>faible</td><td>non</td><td>11-30 h</td></tr>
+      <tr><td>Pindolol</td><td>aucune</td><td>90 %</td><td>modérée</td><td><b>oui</b></td><td>3-4 h</td></tr>
+      <tr><td>Propranolol</td><td>aucune</td><td>30 %</td><td><b>forte</b></td><td>non</td><td>5 h</td></tr>
+      <tr><td>Sotalol</td><td>aucune</td><td>90 %</td><td>faible</td><td>non</td><td>12 h</td></tr>
+      <tr><td>Timolol</td><td>aucune</td><td>50 %</td><td>modérée</td><td>non</td><td>4-5 h</td></tr>
+    </table>
+    <div class="tip">💡 Seuls <b>labétalol</b> et <b>pindolol</b> ont une ASI ; seul le <b>propranolol</b> est fortement liposoluble — d'où ses <b>cauchemars</b>.</div>
+  </div>
+
+  <div class="card">
+    <h2>3 · Zoom 1 — Indications et effets indésirables</h2>
+    <p><b>Indications :</b> HTA · insuffisance cardiaque · prévention de la crise angineuse, post-IDM · troubles du rythme · migraine, trac, etc.</p>
+    <p><b>EI parfois graves, justifiant l'arrêt du traitement :</b></p>
+    <ul>
+      <li><b>Bradycardie</b></li>
+      <li><b>BAV</b> (bloc atrio-ventriculaire)</li>
+      <li><b>Asthme</b></li>
+    </ul>
+    <p><b>Autres EI :</b> hypoglycémie · blocage à l'effort · asthénie · syndrome de Raynaud · impuissance · cauchemars (molécules liposolubles, propranolol).</p>
+    <div class="tip">💡 Astuce : « 1 = cœur, 2 = souffle » — β1 pour le cœur, β2 pour les bronches. Un asthmatique sous β-bloquant non sélectif = danger.</div>
+  </div>
+
+  <div class="card">
+    <h2>4 · Zoom 2 — β-bloquants et insuffisance cardiaque : la titration</h2>
+    <p><b>Avant les années 1990 : contre-indication. Aujourd'hui : 4 molécules indiquées</b>, en association aux <b>IEC</b> et aux <b>diurétiques</b> :</p>
+    <table>
+      <tr><th>DCI</th><th>Spécialité</th></tr>
+      <tr><td>Bisoprolol</td><td><b>CARDENSIEL®</b></td></tr>
+      <tr><td>Carvédilol</td><td><b>KREDEX®</b></td></tr>
+      <tr><td>Métoprolol</td><td><b>SELOZOK®</b></td></tr>
+      <tr><td>Nébivolol</td><td><b>TEMERIT®</b> ou <b>NEBILOX®</b></td></tr>
+    </table>
+    <p><b>Précautions d'initiation (le cœur fatigué d'abord) :</b></p>
+    <ul>
+      <li>Augmentation <b>progressive</b> de la posologie.</li>
+      <li>Surveillance +++ à l'initiation ou à chaque palier : dose-test (« <b>test au Cardensiel</b> »).</li>
+      <li><b>Tension et pouls toutes les 15 minutes pendant 2 à 4 heures</b>.</li>
+      <li>Paliers répétés <b>toutes les 2 à 4 semaines</b> jusqu'à la dose maximale tolérée.</li>
+    </ul>
+  </div>
+
+  <div class="card memo">
+    <h2>5 · Impératifs par cœur 🧠</h2>
+    <ol>
+      <li>Mode d'action : <b>s'opposent aux catécholamines</b> ; blocage <b>β1 = bradycardie + baisse contractilité/conduction/excitabilité</b> ; blocage β2 = vasoconstriction + bronchoconstriction</li>
+      <li>EI graves justifiant l'arrêt : <b>bradycardie, BAV, asthme</b> (triade)</li>
+      <li>Autres EI : hypoglycémie, blocage à l'effort, asthénie, Raynaud, impuissance, cauchemars (<b>liposolubles, propranolol</b>)</li>
+      <li>3 propriétés classantes : <b>cardiosélectivité β1</b> · <b>ASI</b> (limite la bradycardie — labétalol, pindolol) · <b>hydrosolubilité</b> (IH/IR)</li>
+      <li>Indications : <b>HTA, insuffisance cardiaque, prévention angineuse/post-IDM, troubles du rythme, migraine, trac</b></li>
+      <li>Historique : <b>CI avant 1990 → indication</b> dans l'IC aujourd'hui</li>
+      <li>Les <b>4 molécules de l'IC</b> : bisoprolol-<b>CARDENSIEL</b>, carvédilol-<b>KREDEX</b>, métoprolol-<b>SELOZOK</b>, nébivolol-<b>TEMERIT/NEBILOX</b> (+ IEC + diurétiques)</li>
+      <li>Titration IC : <b>PA + pouls toutes les 15 min pendant 2-4 h</b> après la dose-test ; paliers <b>toutes les 2-4 semaines</b> jusqu'à dose maximale tolérée</li>
+      <li><b>Propranolol = forte lipophilie</b> ; esmolol = IV seul, demi-vie <b>10 min</b></li>
+    </ol>
+  </div>
+
+  <footer>Fiche générée à partir du cours IFSI AURA — usage personnel de révision · Ctrl+P / ⌘+P pour imprimer en PDF</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Système locomoteur — IFSI</title>
+<style>
+  :root { --purple:#6d4aff; --purple-dark:#5233cc; --green:#2e9e5b; --red:#d64545; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:24px 16px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  header { text-align:center; margin-bottom:24px; }
+  header h1 { color:var(--purple); font-size:1.6rem; }
+  header p { color:var(--muted); margin-top:6px; font-size:.95rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:24px; margin-bottom:16px; }
+  .meta { display:flex; justify-content:space-between; color:var(--muted); font-size:.9rem; margin-bottom:14px; }
+  .qnum { background:var(--purple); color:#fff; border-radius:999px; padding:2px 12px; font-weight:700; font-size:.85rem; }
+  h2.q { font-size:1.1rem; line-height:1.45; margin-bottom:18px; }
+  .opt { display:block; width:100%; text-align:left; background:#f3f1ff; border:2px solid transparent; border-radius:12px; padding:13px 16px; margin-bottom:10px; cursor:pointer; font-size:.98rem; color:var(--text); transition:all .15s ease; }
+  .opt:hover:not(:disabled) { border-color:var(--purple); }
+  .opt:disabled { cursor:default; opacity:.85; }
+  .opt.correct { background:#e5f6ec; border-color:var(--green); font-weight:700; }
+  .opt.wrong { background:#fdeaeb; border-color:var(--red); }
+  .expl { display:none; background:#fffbe8; border-left:4px solid #e5b800; padding:12px 14px; border-radius:8px; font-size:.92rem; margin-top:6px; line-height:1.5; }
+  .expl.show { display:block; }
+  .btn { background:var(--purple); color:#fff; border:none; border-radius:12px; padding:12px 22px; font-size:1rem; font-weight:700; cursor:pointer; }
+  .btn:hover { background:var(--purple-dark); }
+  .btn.ghost { background:transparent; color:var(--purple); border:2px solid var(--purple); }
+  .hidden { display:none; }
+  #result .big { font-size:2.4rem; font-weight:800; color:var(--purple); text-align:center; }
+  #result .lbl { text-align:center; color:var(--muted); margin-bottom:16px; }
+  .bars { margin:14px 0; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.9rem; }
+  .bar-label { width:130px; color:var(--muted); }
+  .bar-track { flex:1; background:#eee9ff; border-radius:8px; height:14px; overflow:hidden; }
+  .bar-fill { height:100%; background:var(--purple); border-radius:8px; }
+  .advice { background:#eef6ff; border-left:4px solid #3d84ff; padding:12px 14px; border-radius:8px; font-size:.92rem; line-height:1.5; }
+</style>
+<script>
+(function(){
+  var QZ = "systeme-locomoteur";
+  function save(score, total){
+    try {
+      var p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}');
+      var prev = p[QZ] || {};
+      p[QZ] = {best: Math.max(prev.best||0, score), last: score, total: total,
+               attempts: (prev.attempts||0)+1, done: score/total >= 0.5};
+      localStorage.setItem('ifsi_progress', JSON.stringify(p));
+    } catch(e){}
+  }
+  window.addEventListener('load', function(){
+    var _orig = window.finish;
+    if (typeof _orig !== 'function') return;
+    window.finish = function(){
+      _orig.apply(this, arguments);
+      try { save(window.score||0, (window.QUESTIONS&&window.QUESTIONS.length)||12); } catch(e){}
+    };
+  });
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🦴 Quiz Système locomoteur</h1>
+    <p>Anatomie &amp; physiologie de l'appareil locomoteur — niveau partiel IFSI · 12 questions · pièges classiques inclus</p>
+  </header>
+  <div id="quiz"></div>
+  <div id="result" class="card hidden">
+    <div class="big" id="score">–</div>
+    <div class="lbl" id="scorelbl"></div>
+    <div class="bars" id="bars"></div>
+    <div class="advice" id="advice"></div>
+    <div style="text-align:center; margin-top:16px;">
+      <button class="btn ghost" onclick="location.reload()">↻ Recommencer</button>
+    </div>
+  </div>
+</div>
+<script>
+var QUESTIONS = [
+  { q:"Quelle est la différence fondamentale entre TENDON et LIGAMENT ?",
+    opts:["Le tendon relie 2 os, le ligament relie un muscle à un os","Le tendon relie un muscle à un os, le ligament relie 2 os","Les deux relient des os entre eux, seule la texture diffère","Le tendon est nerveux, le ligament est vasculaire"],
+    a:1, ex:"Tendon = structure conjonctive muscle → os (il TRANSMET le mouvement). Ligament = structure conjonctive os ↔ os au niveau d'une articulation (STABILITÉ PASSIVE). Inversion = le piège le plus fréquent du module." },
+  { q:"Associez la bonne paire cellule/fonction :",
+    opts:["Ostéoblaste = résorption, ostéoclaste = construction","Ostéoblaste = construction, ostéoclaste = résorption","Les deux construisent, l'ostéocyte détruit","L'ostéocyte est la cellule souche de l'os"],
+    a:1, ex:"OstéoBLASTE = BÂTisseur (construction) ; ostéoCLASTE = CASSE (résorption). L'équilibre entre les deux fait la solidité : sa rupture = fractures ou ostéoporose (raréfaction des cellules osseuses)." },
+  { q:"L'inégalité de longueur (IL) d'un segment osseux chez l'enfant résulte de :",
+    opts:["Une atteinte du cartilage de croissance","Un excès d'ostéoblastes","Une agénésie claviculaire","Un traumatisme du tendon rotulien"],
+    a:0, ex:"C'est le CARTILAGE DE CROISSANCE qui permet l'allongement de l'os ; son atteinte pathologique est responsable de l'IL. Sa fermeture physiologique annonce la fin de la croissance squelettique." },
+  { q:"Le rachis selon le cours — quelle proposition est FAUSSE ?",
+    opts:["7 vertèbres cervicales avec lordose","12 vertèbres dorsales avec cyphose","La queue de cheval commence en L2","Les vertèbres dorsales sont les plus volumineuses"],
+    a:3, ex:"Ce sont les vertèbres LOMBAIRES qui sont les plus volumineuses du rachis (elles portent la charge). C7-D12-L5, lordose cervicale et lombaire, cyphose dorsale, queue de cheval dès L2 : tout le reste est exact." },
+  { q:"La classification des articulations donne : synarthrose, amphiarthrose, diarthrose. Le rachis est donné comme exemple de :",
+    opts:["Synarthrose (aucune mobilité)","Amphiarthrose (mobilité restreinte)","Diarthrose (grande mobilité)","Enarthrose"],
+    a:1, ex:"Synarthrose = extrémité céphalique (immobile) ; AMPHIarthrose = rachis (mobilité RESTREINTE) ; diarthrose = hanche, genou (grande mobilité). Placer le rachis en diarthrose est le piège du jour." },
+  { q:"Quel sous-type de diarthrose correspond à l'articulation HUMÉRO-ULNAIRE ?",
+    opts:["Trochoïde","Trochléenne","Condylienne","Enarthrose"],
+    a:1, ex:"Huméro-ulnaire = TROCHLÉENNE. À ne pas confondre avec la trochoïde = radio-ulnaire proximale (roulement de la tête radiale en prono-supination) ; enarthrose = coxo-fémorale ; condylienne = radio-carpienne ; en selle = scapho-trapézienne." },
+  { q:"Un patient vous montre sa main, paume vers le plafond. Comment nommer cette position de l'avant-bras ?",
+    opts:["Pronation","Supination","Dorsiflexion","Adduction"],
+    a:1, ex:"SUPINATION = paume vers le HAUT (comme tenir une soupe), pronation = paume vers le bas. Et le biceps brachial (n. musculo-cutané) est fléchisseur ET supinateur — pas pronateur, erreur ultra-classique." },
+  { q:"Parmi ces muscles de l'épaule, lequel est INNERVÉ PAR LE NERF CIRCONFLEXE selon le cours ?",
+    opts:["Sus-épineux","Sous-scapulaire","Petit rond","Sous-épineux"],
+    a:2, ex:"Petit rond (et le deltoïde) = nerf circonflexe. Sus-épineux et sous-épineux = nerf SUS-SCAPULAIRE ; sous-scapulaire = rotateur interne. Le tableau « coiffe des rotateurs » se raffine par nerf : c'est là que l'examinateur piège." },
+  { q:"La sensibilité du 5e doigt et de la moitié ulnaire du 4e est assurée par :",
+    opts:["Le nerf radial","Le nerf médian","Le nerf cubital","Le nerf circonflexe"],
+    a:2, ex:"Radial = face dorsale des 3 premiers doigts + moitié radiale du 4e ; MÉDIAN = pouce, 2-3 + moitié du 4e ; CUBITAL = 1/2 ulnaire du 4e + 5e doigt. Le découpage de la main par moitiés est un grand classique d'examen." },
+  { q:"Le muscle triceps sural (flexion PLANTAIRE du pied) est innervé par :",
+    opts:["Le nerf sciatique poplité externe (SPE)","Le nerf sciatique poplité interne (SPI)","Le nerf crural","Le nerf obturateur"],
+    a:1, ex:"Triceps sural (gastrocnémiens + soléaire) = flexion plantaire = SPI. Le SPE (jambier antérieur, extenseurs des orteils, fibulaires) fait la flexion DORSALE et l'éversion. Inversion SPE/SPI = piège récurrent." },
+  { q:"L'usure du cartilage articulaire, le « pincement articulaire », correspond à :",
+    opts:["L'arthrose","Le rachitisme","L'ostéogenèse imparfaite","L'ostéonécrose"],
+    a:0, ex:"L'usure du cartilage articulaire aboutit à l'ARTHROSE avec pincement articulaire — à ne pas confondre avec le cartilage fertile de croissance. Note : des substances lubrifiantes similaires au liquide synovial sont utilisées dans le traitement de l'arthrose." },
+  { q:"L'agénésie claviculaire uni ou bilatérale favorise :",
+    opts:["Les luxations récidivantes de hanche","La chute des épaules en avant","L'hyperextension du coude","L'instabilité du genou"],
+    a:1, ex:"La clavicule est un « arc boutant » qui maintient les épaules dans le plan frontal : son absence (agénésie) favorise la CHUTE DES ÉPAULES EN AVANT. Ailleurs dans le bassin : la disjonction pubienne grave (choc des motards) menace l'urètre membraneux." }
+];
+var cur=0, score=0, answered=false, catScores={};
+function esc(s){ return s.replace(/</g,"&lt;"); }
+function render(){
+  answered=false;
+  if(cur>=QUESTIONS.length){ finish(); return; }
+  const Q=QUESTIONS[cur];
+  document.getElementById('quiz').innerHTML='<div class="card"><div class="meta"><span class="qnum">Q'+(cur+1)+'/'+QUESTIONS.length+'</span><span>Score: '+score+'</span></div><h2 class="q">'+esc(Q.q)+'</h2>'+Q.opts.map((o,i)=>'<button class="opt" id="opt'+i+'" onclick="pick('+i+')">'+esc(o)+'</button>').join('')+'<div class="expl" id="expl"></div><div style="margin-top:14px;text-align:right;"><button class="btn hidden" id="next" onclick="next()">Suivante →</button></div></div>';
+}
+function pick(i){
+  if(answered) return; answered=true;
+  const Q=QUESTIONS[cur];
+  for(let k=0;k<Q.opts.length;k++){ const b=document.getElementById('opt'+k'); b.disabled=true; if(k===Q.a) b.classList.add('correct'); }
+  if(i!==Q.a){ document.getElementById('opt'+i).classList.add('wrong'); } else { score++; catScores[cur]=true; }
+  const ex=document.getElementById('expl');
+  ex.textContent=(i===Q.a?"✅ Correct — ":"❌ Non — ")+Q.ex;
+  ex.classList.add('show');
+  document.getElementById('next').classList.remove('hidden');
+}
+function next(){ cur++; render(); }
+function finish(){
+  document.getElementById('quiz').classList.add('hidden');
+  const r=document.getElementById('result'); r.classList.remove('hidden');
+  document.getElementById('score').textContent=score+'/'+QUESTIONS.length;
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let lbl,adv;
+  if(pct>=90){ lbl="Niveau partiel validé — excellent."; adv="Solide sur l'ostéologie ET l'innervation. Encore un effort sur les sous-types de diarthroses (trochléenne vs trochoïde) et re-précise les nerfs de la coiffe des rotateurs : ce sont les derniers points de friction."; }
+  else if(pct>=70){ lbl="Solide — quelques pièges à revoir."; adv="Revois surtout : tendon vs ligament, ostéoblaste/ostéoclaste, et le trio radial/médian/cubital pour la sensibilité de la main. Puis refais le quiz : les mêmes inversions reviennent à chaque session."; }
+  else if(pct>=50){ lbl="Fragmentaire — fiche à relire avant de retenter."; adv="Relis la fiche §1 (la logique charpente/charnières/moteurs) et le tableau §2 : l'anatomie locomotrice se retient par les chiffres (205, 8/14, 7/3/2, L2). Retente le quiz ensuite."; }
+  else { lbl="Risque d'échec — reprends le cours pas à pas."; adv="Commence par les définitions simples (anatomie, ostéologie, arthrologie, myologie) et la logique flexion/extension. Ne cherche pas la performance au quiz avant d'avoir reconstruit le squelette mentalement."; }
+  document.getElementById('scorelbl').textContent=lbl;
+  document.getElementById('advice').innerHTML="<strong>Conseil :</strong> "+adv;
+  document.getElementById('bars').innerHTML=QUESTIONS.map((Q,i)=>'<div class="bar-row"><div class="bar-label">Q'+(i+1)+'</div><div class="bar-track"><div class="bar-fill" style="width:'+(catScores[i]?100:0)+'%"></div></div><span>'+(catScores[i]?'✔':'✘')+'</span></div>').join('');
+}
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Quiz ORL &amp; Ophtalmologie — IFSI</title>
+<style>
+  :root { --purple:#6d4aff; --purple-dark:#5233cc; --green:#2e9e5b; --red:#d64545; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:24px 16px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  header { text-align:center; margin-bottom:24px; }
+  header h1 { color:var(--purple); font-size:1.6rem; }
+  header p { color:var(--muted); margin-top:6px; font-size:.95rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:24px; margin-bottom:16px; }
+  .meta { display:flex; justify-content:space-between; color:var(--muted); font-size:.9rem; margin-bottom:14px; }
+  .qnum { background:var(--purple); color:#fff; border-radius:999px; padding:2px 12px; font-weight:700; font-size:.85rem; }
+  h2.q { font-size:1.1rem; line-height:1.45; margin-bottom:18px; }
+  .opt { display:block; width:100%; text-align:left; background:#f3f1ff; border:2px solid transparent; border-radius:12px; padding:13px 16px; margin-bottom:10px; cursor:pointer; font-size:.98rem; color:var(--text); transition:all .15s ease; }
+  .opt:hover:not(:disabled) { border-color:var(--purple); }
+  .opt:disabled { cursor:default; opacity:.85; }
+  .opt.correct { background:#e5f6ec; border-color:var(--green); font-weight:700; }
+  .opt.wrong { background:#fdeaeb; border-color:var(--red); }
+  .expl { display:none; background:#fffbe8; border-left:4px solid #e5b800; padding:12px 14px; border-radius:8px; font-size:.92rem; margin-top:6px; line-height:1.5; }
+  .expl.show { display:block; }
+  .btn { background:var(--purple); color:#fff; border:none; border-radius:12px; padding:12px 22px; font-size:1rem; font-weight:700; cursor:pointer; }
+  .btn:hover { background:var(--purple-dark); }
+  .btn.ghost { background:transparent; color:var(--purple); border:2px solid var(--purple); }
+  .hidden { display:none; }
+  #result .big { font-size:2.4rem; font-weight:800; color:var(--purple); text-align:center; }
+  #result .lbl { text-align:center; color:var(--muted); margin-bottom:16px; }
+  .bars { margin:14px 0; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.9rem; }
+  .bar-label { width:130px; color:var(--muted); }
+  .bar-track { flex:1; background:#eee9ff; border-radius:8px; height:14px; overflow:hidden; }
+  .bar-fill { height:100%; background:var(--purple); border-radius:8px; }
+  .advice { background:#eef6ff; border-left:4px solid #3d84ff; padding:12px 14px; border-radius:8px; font-size:.92rem; line-height:1.5; }
+</style>
+<script>
+(function(){
+  var QZ = "appareils-oto-rhino-laryngologiques-et-ophtalmologiques";
+  function save(score, total){
+    try {
+      var p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}');
+      var prev = p[QZ] || {};
+      p[QZ] = {best: Math.max(prev.best||0, score), last: score, total: total,
+               attempts: (prev.attempts||0)+1, done: score/total >= 0.5};
+      localStorage.setItem('ifsi_progress', JSON.stringify(p));
+    } catch(e){}
+  }
+  window.addEventListener('load', function(){
+    var _orig = window.finish;
+    if (typeof _orig !== 'function') return;
+    window.finish = function(){
+      _orig.apply(this, arguments);
+      try { save(window.score||0, (window.QUESTIONS&&window.QUESTIONS.length)||12); } catch(e){}
+    };
+  });
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>👂 Quiz ORL &amp; Ophtalmologie</h1>
+    <p>Anatomie-physiologie, pathologies ORL, trachéotomie — niveau partiel IFSI · 12 questions · pièges classiques inclus</p>
+  </header>
+  <div id="quiz"></div>
+  <div id="result" class="card hidden">
+    <div class="big" id="score">–</div>
+    <div class="lbl" id="scorelbl"></div>
+    <div class="bars" id="bars"></div>
+    <div class="advice" id="advice"></div>
+    <div style="text-align:center; margin-top:16px;">
+      <button class="btn ghost" onclick="location.reload()">↻ Recommencer</button>
+    </div>
+  </div>
+</div>
+<script>
+var QUESTIONS = [
+  { q:"Quel osselet est en contact direct avec la fenêtre ovale ?",
+    opts:["Le marteau","L'enclume","L'étrier","Le stapédo-marteau"],
+    a:2, ex:"Ordre du cours : marteau (collé au TYMPAN) → enclume (intermédiaire) → ÉTRIER (dans la fenêtre ovale, qu'il clôt). Piège classique : inverser marteau et étrier." },
+  { q:"Quelle affirmation sur l'équilibre est exacte selon le cours ?",
+    opts:["Toute l'oreille contribue à l'équilibre","Seule l'oreille interne contribue au maintien de l'équilibre","Seule la cochlée gère l'équilibre","L'oreille moyenne contient les canaux semi-circulaires"],
+    a:1, ex:"Seule l'oreille INTERNE contribue à l'équilibre (système vestibulaire : saccule, utricule, canaux semi-circulaires). La cochlée = audition." },
+  { q:"Pourquoi un rhume peut-il déclencher une otite ?",
+    opts:["Le virus remonte le nerf auditif","La trompe d'Eustache enflammée accumule du liquide dans l'oreille moyenne","Le tympan se perforé par la toux","Les osseles fusionnent sous l'effet de la fièvre"],
+    a:1, ex:"Contagion anatomique : l'infection des VRS enflamme et obstrue la trompe d'Eustache (oreille moyenne ↔ rhinopharynx, ouverte à la déglutition) → accumulation de liquide → infection/douleur." },
+  { q:"Un enfant fiévreux présente un œdème palpébral douloureux de l'angle interne de l'œil. Quel sinus est en cause ?",
+    opts:["Le sinus maxillaire","Le sinus frontal","Le sinus ethmoïdal","Le sinus sphénoïdal"],
+    a:2, ex:"Ethmoïde = ENFANT +++, fièvre, œdème palpébral douloureux angle interne de l'œil, imagerie pour recherche de complication." },
+  { q:"Quelle association canal / glande salivaire est CORRECTE ?",
+    opts:["Canal de Wharton → parotide","Canal de Sténon → glande sous-mandibulaire","Canal de Sténon → parotide","Canal de Wharton → glandes sublinguales uniquement"],
+    a:2, ex:"STÉNON = parotide (abouchement au collet des molaires supérieures). WHARTON = sous-mandibulaire (base du frein de langue). Inversion piège classique." },
+  { q:"Une tumeur de la parotide présente une paralysie faciale et des adénopathies cervicales. Que conclure ?",
+    opts:["C'est un adénome pléomorphe typique","C'est une tumeur maligne","C'est un cystadénolymphome","C'est une sialose"],
+    a:1, ex:"Maligne = douloureuse, évolution rapide, indurée, PFP (paralysie faciale périphérique), ADP cervicales. Bénigne = indolore, stable, bien limitée, PAS de PFP." },
+  { q:"Quel antibiotique est recommandé en 1ère intention pour une sinusite maxillaire aiguë ?",
+    opts:["Amoxicilline 2 à 3 g/j pendant 7 à 10 jours","Amoxicilline-acide clavulanique d'emblée","Lévofloxacine systématique","Pristinamycine en 1ère intention"],
+    a:0, ex:"Maxillaire aiguë = AMOXICILLINE 2-3 g/j, 7-10 j. L'acide clavulanique est réservé aux échecs, origine DENTAIRE, et sinusites frontale/sphénoïdale/ethmoïdale. Fluoroquinolones = formes sévères seulement." },
+  { q:"Un vertige de quelques secondes, déclenché en se retournant dans le lit, avec audition normale : quel diagnostic ?",
+    opts:["Névrite vestibulaire","Maladie de Ménière","VPPB","Migraine vestibulaire"],
+    a:2, ex:"Secondes + déclencheur positionnel + audition normale = VPPB (manœuvre libératoire). Ménière = 20 min-12 h AVEC surdité/acouphène ; névrite = plusieurs jours d'un seul tenant." },
+  { q:"Quel signe impose d'appeler le médecin IMMÉDIATEMENT chez un patient vertigineux ?",
+    opts:["Des nausées isolées","Une aggravation en fin de journée","Un nystagmus vertical","Une douleur en position couchée"],
+    a:2, ex:"Alertes : signe neurologique, mal de tête/cou inhabituel, NYSTAGMUS VERTICAL ou changeant de sens, perte de connaissance, surdité brutale. Le nystagmus périphérique, lui, est horizontal/rotatoire." },
+  { q:"Patient trachéotomisé depuis 3 jours : peut-on lui retirer la canule externe pour le soin ?",
+    opts:["Oui, si le soin est réalisé en binôme","Oui, si les sécrétions sont purulentes","Jamais : le changement de la canule externe est un acte médical","Oui, après accord de l'AS"],
+    a:2, ex:"Ne JAMAIS retirer la canule externe : son changement est un ACTE MÉDICAL. L'IDE entretient la canule INTERNE et fait le soin du trachéostome." },
+  { q:"Laquelle de ces affirmations sur trachéotomie et trachéostomie est CORRECTE ?",
+    opts:["La trachéostomie est provisoire","La trachéotomie est définitive","La trachéotomie est provisoire, la trachéostomie définitive","Les deux sont réversibles"],
+    a:2, ex:"Trachéotomie = PROVISOIRE (canule ôtable). Trachéostomie = DÉFINITIVE (trachée abouchée à la peau, après laryngectomie totale — souvent cancer T3-T4)." },
+  { q:"Après une névrite vestibulaire, que faut-il faire dès que les vomissements cèdent ?",
+    opts:["Maintenir l'alitement une semaine","Lever précoce accompagné, marcher, rééducation vestibulaire","Poursuivre les antivertigineux un mois","Éviter tout mouvement de tête"],
+    a:1, ex:"Levier PRÉCOCE + mouvements encouragés + rééducation + ARRÊT RAPIDE des antivertigineux. Piège du « repos au maximum » : l'alitement prolongé et les sédatifs RETARDENT la compensation." }
+];
+var cur=0, score=0, answered=false, catScores={};
+function esc(s){ return s.replace(/</g,"&lt;"); }
+function render(){
+  answered=false;
+  if(cur>=QUESTIONS.length){ finish(); return; }
+  const Q=QUESTIONS[cur];
+  document.getElementById('quiz').innerHTML='<div class="card"><div class="meta"><span class="qnum">Q'+(cur+1)+'/'+QUESTIONS.length+'</span><span>Score: '+score+'</span></div><h2 class="q">'+esc(Q.q)+'</h2>'+Q.opts.map((o,i)=>'<button class="opt" id="opt'+i+'" onclick="pick('+i+')">'+esc(o)+'</button>').join('')+'<div class="expl" id="expl"></div><div style="margin-top:14px;text-align:right;"><button class="btn hidden" id="next" onclick="next()">Suivante →</button></div></div>';
+}
+function pick(i){
+  if(answered) return; answered=true;
+  const Q=QUESTIONS[cur];
+  for(let k=0;k<Q.opts.length;k++){ const b=document.getElementById('opt'+k); b.disabled=true; if(k===Q.a) b.classList.add('correct'); }
+  if(i!==Q.a){ document.getElementById('opt'+i).classList.add('wrong'); } else { score++; catScores[cur]=true; }
+  const ex=document.getElementById('expl');
+  ex.textContent=(i===Q.a?"✅ Correct — ":"❌ Non — ")+Q.ex;
+  ex.classList.add('show');
+  document.getElementById('next').classList.remove('hidden');
+}
+function next(){ cur++; render(); }
+function finish(){
+  document.getElementById('quiz').classList.add('hidden');
+  const r=document.getElementById('result'); r.classList.remove('hidden');
+  document.getElementById('score').textContent=score+'/'+QUESTIONS.length;
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let lbl,adv;
+  if(pct>=90){ lbl="Niveau partiel validé — excellent."; adv="Beau travail. Les inversions trachéotomie/trachéostomie et Sténon/Wharton n'ont pas pris : ce sont les deux pièges qui coûtent le plus de points en ORL."; }
+  else if(pct>=70){ lbl="Solide — quelques pièges à revoir."; adv="Revois les questions fausses, notamment les durées des vertiges (sec/min-heures/jours) et les antibiotiques des sinusites (qui réserve l'amoxicilline seule vs clavulanique)."; }
+  else if(pct>=50){ lbl="Fragmentaire — fiche à relire avant de retenter."; adv="Relis les zooms §4 (vertiges) et §5 (trachéotomie) de la fiche, puis retente. Ces deux chapitres concentrent l'essentiel des questions de partiel."; }
+  else { lbl="Risque d'échec — reprends le cours pas à pas."; adv="Reprends la fiche depuis le §1 (l'histoire de la trompe d'Eustache explique toute la logique ORL), apprends les tableaux du §2, puis reviens. Ne force pas le par-cœur avant d'avoir la logique."; }
+  document.getElementById('scorelbl').textContent=lbl;
+  document.getElementById('advice').innerHTML="<strong>Conseil :</strong> "+adv;
+  document.getElementById('bars').innerHTML=QUESTIONS.map((Q,i)=>'<div class="bar-row"><div class="bar-label">Q'+(i+1)+'</div><div class="bar-track"><div class="bar-fill" style="width:'+(catScores[i]?100:0)+'%"></div></div><span>'+(catScores[i]?'✔':'✘')+'</span></div>').join('');
+}
+render();
+</script>
+</body>
+</html>

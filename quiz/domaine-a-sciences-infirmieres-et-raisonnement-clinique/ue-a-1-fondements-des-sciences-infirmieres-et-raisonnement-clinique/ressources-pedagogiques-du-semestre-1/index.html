@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Quiz UE A.1 — Ressources S1</title>
+<style>
+  :root { --purple:#6d4aff; --purple-dark:#5233cc; --green:#2e9e5b; --red:#d64545; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:24px 16px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  header { text-align:center; margin-bottom:24px; }
+  header h1 { color:var(--purple); font-size:1.6rem; }
+  header p { color:var(--muted); margin-top:6px; font-size:.95rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:24px; margin-bottom:16px; }
+  .meta { display:flex; justify-content:space-between; color:var(--muted); font-size:.9rem; margin-bottom:14px; }
+  .qnum { background:var(--purple); color:#fff; border-radius:999px; padding:2px 12px; font-weight:700; font-size:.85rem; }
+  h2.q { font-size:1.1rem; line-height:1.45; margin-bottom:18px; }
+  .opt { display:block; width:100%; text-align:left; background:#f3f1ff; border:2px solid transparent; border-radius:12px; padding:13px 16px; margin-bottom:10px; cursor:pointer; font-size:.98rem; color:var(--text); transition:all .15s ease; }
+  .opt:hover:not(:disabled) { border-color:var(--purple); }
+  .opt:disabled { cursor:default; opacity:.85; }
+  .opt.correct { background:#e5f6ec; border-color:var(--green); font-weight:700; }
+  .opt.wrong { background:#fdeaeb; border-color:var(--red); }
+  .expl { display:none; background:#fffbe8; border-left:4px solid #e5b800; padding:12px 14px; border-radius:8px; font-size:.92rem; margin-top:6px; line-height:1.5; }
+  .expl.show { display:block; }
+  .btn { background:var(--purple); color:#fff; border:none; border-radius:12px; padding:12px 22px; font-size:1rem; font-weight:700; cursor:pointer; }
+  .btn:hover { background:var(--purple-dark); }
+  .btn.ghost { background:transparent; color:var(--purple); border:2px solid var(--purple); }
+  .hidden { display:none; }
+  #result .big { font-size:2.4rem; font-weight:800; color:var(--purple); text-align:center; }
+  #result .lbl { text-align:center; color:var(--muted); margin-bottom:16px; }
+  .bars { margin:14px 0; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.9rem; }
+  .bar-label { width:130px; color:var(--muted); }
+  .bar-track { flex:1; background:#eee9ff; border-radius:8px; height:14px; overflow:hidden; }
+  .bar-fill { height:100%; background:var(--purple); border-radius:8px; }
+  .advice { background:#eef6ff; border-left:4px solid #3d84ff; padding:12px 14px; border-radius:8px; font-size:.92rem; line-height:1.5; }
+</style>
+<script>
+(function(){
+  var QZ = "ressources-pedagogiques-du-semestre-1";
+  function save(score, total){
+    try {
+      var p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}');
+      var prev = p[QZ] || {};
+      p[QZ] = {best: Math.max(prev.best||0, score), last: score, total: total,
+               attempts: (prev.attempts||0)+1, done: score/total >= 0.5};
+      localStorage.setItem('ifsi_progress', JSON.stringify(p));
+    } catch(e){}
+  }
+  window.addEventListener('load', function(){
+    var _orig = window.finish;
+    if (typeof _orig !== 'function') return;
+    window.finish = function(){
+      _orig.apply(this, arguments);
+      try { save(window.score||0, (window.QUESTIONS&&window.QUESTIONS.length)||12); } catch(e){}
+    };
+  });
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🧭 Quiz — UE A.1 Sciences infirmières & raisonnement clinique</h1>
+    <p>Ressources pédagogiques S1 — niveau partiel · 12 questions · pièges classiques inclus</p>
+  </header>
+  <div id="quiz"></div>
+  <div id="result" class="card hidden">
+    <div class="big" id="score">–</div>
+    <div class="lbl" id="scorelbl"></div>
+    <div class="bars" id="bars"></div>
+    <div class="advice" id="advice"></div>
+    <div style="text-align:center; margin-top:16px;">
+      <button class="btn ghost" onclick="location.reload()">↻ Recommencer</button>
+    </div>
+  </div>
+</div>
+<script>
+var QUESTIONS = [
+  { q:"Selon Lavoie (2021), quelle est la différence entre raisonnement clinique et jugement clinique ?",
+    opts:["Aucune, les deux termes sont interchangeables","Le raisonnement clinique est l'ensemble des processus cognitifs qui précèdent le jugement clinique","Le jugement clinique précède toujours le raisonnement clinique","Le raisonnement clinique est réservé aux médecins, le jugement clinique aux infirmiers"],a:1,
+    ex:"Raisonnement = processus cognitifs (analytiques ou intuitifs) qui PRÉCÈDENT le jugement ; jugement = compréhension, constat, conclusion, ou décision d'agir (y compris ne rien faire). Piège classique de partiel : les confondre." },
+  { q:"Combien de biais cognitifs sont répertoriés, et combien sont à l'origine d'erreurs diagnostiques selon Pelaccia et al. (2020) ?",
+    opts:["4 répertoriés, 225 à l'origine d'erreurs","225 répertoriés, dont 4 majeurs à l'origine d'erreurs diagnostiques","56 répertoriés, dont 13 à l'origine d'erreurs","10 répertoriés, tous impliqués dans les erreurs"],a:1,
+    ex:"225 biais recensés (codes de J. Manoogian), mais 4 expliquent l'essentiel des erreurs : fermeture prématurée, ancrage, disponibilité, confirmation. Les nombres 56/13/277 sont ceux de la taxonomie NANDA-I — piège d'inversion." },
+  { q:"Les trois indicateurs de la phase « Remarquer » (Lasater) sont…",
+    opts:["Des étapes chronologiques obligatoires","Des indicateurs de performance (recueillir, reconnaître les écarts, évaluer de façon ciblée)","Des biais cognitifs à éviter","Des étapes de la démarche de soins"],a:1,
+    ex:"Point littéral du CM : ce sont des INDICATEURS DE PERFORMANCE et non des étapes à suivre chronologiquement. Le faux « étapes » est le piège tendu." },
+  { q:"Quel pourcentage des données de l'examen clinique provient de l'entretien clinique ?",
+    opts:["Environ 30 %","Environ 50 %","Environ 70 %","Environ 90 %"],a:2,
+    ex:"« L'entretien clinique permet de recueillir environ 70 % des données de l'examen clinique » — chiffre à réciter tel quel." },
+  { q:"Associez : quel outil correspond à quelle situation ? M. Petit, 81 ans, mobilité réduite, rougeur au sacrum. On veut objectiver son niveau réel de risque cutané. On utilise :",
+    opts:["L'EVA","Le score de Braden","La grille de Holmes et Rahe","Le test de Guthrie"],a:1,
+    ex:"Braden = évaluation du risque de lésion de pression. EVA = intensité douloureuse ; Holmes et Rahe = événements de vie/stress. « Un patient fragile n'est pas forcément au risque maximal » : l'outil objectif précise la menace." },
+  { q:"La grille OPQRSTU (Voyer) sert à…",
+    opts:["Évaluer l'état nutritionnel d'une personne âgée","Évaluer un symptôme (onset, provocateur, qualité, région, sévérité, temps, compréhension)","Recueillir les antécédents médicaux d'un adulte","Évaluer le risque thrombo-embolique"],a:1,
+    ex:"OPQRSTU = outil de recueil de données SUBJECTIVES sur un symptôme en mode « journaliste/enquêteur ». Les antécédents se recueillent via AMPLE (adulte) ou CIAMPEDS (enfant) — ne pas confondre les acronymes." },
+  { q:"Parmi ces signes, lequel relève de la perception par le TOUCHER ?",
+    opts:["L'ictère (teint jaune)","Les sibilants respiratoires","La présence d'un œdème","La cyanose"],a:2,
+    ex:"Question posée telle quelle en CM : l'œdème s'évalue au toucher (texture des tissus). Ictère et cyanose = vue ; sibilants = ouïe. L'olfaction (acétone, plaies infectées) complète le tableau — aucun sens ne doit être négligé." },
+  { q:"Rougeur sacrée qui NE BLANCHIT PAS à la pression + draps humides + grimaces au contact + alitement prolongé. Conclusion infirmière correcte :",
+    opts:["Simple irritation cutanée sans gravité","Escarre de stade 1","Début de sclérose en plaques","Lesion de pression stade 3"],a:1,
+    ex:"La rougeur ne blanchissant pas à la pression = signe d'escarre stade 1 ; humidité/macération et alitement = facteurs de risque. La tension à 140/80 (limite haute de la normale adulte) était la donnée « leurre » de la situation." },
+  { q:"M. Davis repousse sa fille sèchement et accuse l'hôpital (« pas de kiné pendant 3 jours ! »), 2 mois après le décès de son épouse. Quelle interprétation est fondée sur le cours ?",
+    opts:["Un simple refus de soins à respecter sans autre analyse","Probable manifestation d'une étape du deuil (la colère), selon Kübler-Ross","Un trouble psychotique débutant","Une manifestation de la maladie de Parkinson"],a:1,
+    ex:"Les étapes du deuil selon Kübler-Ross : choc, colère, marchandage, tristesse, ACCEPTATION. La colère peut s'exprimer par la recherche d'un coupable. Ne pas conclure trop vite à un « refus de soins » : c'est le biais de fermeture prématurée." },
+  { q:"Une infirmière expérimentée repère immédiatement l'information pertinente au milieu de la situation. Ce phénomène, défaillant chez le novice, s'appelle :",
+    opts:["L'effet de saillance (sense of salience)","La pensée narrative","Le biais de disponibilité","La régression inductive"],a:0,
+    ex:"Sense of salience : ce qui « ressort » naturellement pour l'expert. Chez le novice (Benner in Simmons), les indices importants sont négligés quand la complexité augmente → la consigne du cours : apprendre à repérer les éléments saillants et VALIDER ses hypothèses." },
+  { q:"Selon la NANDA-I (13e édition, 2024-2026), quelle donnée est EXACTE ?",
+    opts:["Toute formulation valide exige au moins 5 axes de la taxonomie","Tout diagnostic valide doit intégrer au moins 3 axes de la taxonomie","La classification compte 277 domaines et 13 diagnostics","Le PES signifie Prescription-Évaluation-Soins"],a:1,
+    ex:"Nouveauté 2024 : ≥ 3 axes obligatoires. Taxonomie : 277 DIAGNOSTICS répartis en 13 DOMAINES (+56 classes) — les chiffres sont inversés dans la fausse réponse C. PES = Problème, Étiologie, Signes et symptômes." },
+  { q:"Parmi ces affirmations sur l'histoire de la profession, laquelle est EXACTE ?",
+    opts:["Le décret de 1978 crée le premier diplôme d'État infirmier","Le rapport Crowell, retenu en France en 1922, faisait de l'infirmière une professionnelle indépendante","Le décret de 1978 reconnaît le rôle propre ; le référentiel de 10 compétences date de 2009","L'IPA a été créé par la réforme LMD de 2009"],a:2,
+    ex:"Chronologie : 1943 = premier ancrage légal (DE exigible) ; 1922 = c'est le rapport CHAPTAL qui est retenu (auxiliaire docile), pas le Crowell (modèle américain indépendant) ; 2009 = LMD + 10 compétences ; 2018 = IPA. Le rôle propre = décret de 1978, la démarche de soins étant nommée en 1984." }
+];
+var cur=0, score=0, answered=false, catScores={};
+function esc(s){ return s.replace(/</g,"&lt;"); }
+function render(){
+  answered=false;
+  if(cur>=QUESTIONS.length){ finish(); return; }
+  const Q=QUESTIONS[cur];
+  document.getElementById('quiz').innerHTML='<div class="card"><div class="meta"><span class="qnum">Q'+(cur+1)+'/'+QUESTIONS.length+'</span><span>Score: '+score+'</span></div><h2 class="q">'+esc(Q.q)+'</h2>'+Q.opts.map((o,i)=>'<button class="opt" id="opt'+i+'" onclick="pick('+i+')">'+esc(o)+'</button>').join('')+'<div class="expl" id="expl"></div><div style="margin-top:14px;text-align:right;"><button class="btn hidden" id="next" onclick="next()">Suivante →</button></div></div>';
+}
+function pick(i){
+  if(answered) return; answered=true;
+  const Q=QUESTIONS[cur];
+  for(let k=0;k<Q.opts.length;k++){ const b=document.getElementById('opt'+k); b.disabled=true; if(k===Q.a) b.classList.add('correct'); }
+  if(i!==Q.a){ document.getElementById('opt'+i).classList.add('wrong'); } else { score++; catScores[cur]=true; }
+  const ex=document.getElementById('expl');
+  ex.textContent=(i===Q.a?"✅ Correct — ":"❌ Non — ")+Q.ex;
+  ex.classList.add('show');
+  document.getElementById('next').classList.remove('hidden');
+}
+function next(){ cur++; render(); }
+function finish(){
+  document.getElementById('quiz').classList.add('hidden');
+  const r=document.getElementById('result'); r.classList.remove('hidden');
+  document.getElementById('score').textContent=score+'/'+QUESTIONS.length;
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let lbl,adv;
+  if(pct>=90){ lbl="Niveau partiel validé — excellent."; adv="Tu maîtrises les définitions et les chiffres du cours. La veille de l'examen, re-vérifie les acronymes (OPQRSTU vs AMPLE vs CIAMPEDS) et les dates pivots (1943/1978/2009/2018) : ce sont les inversions qui coûtent des points."; }
+  else if(pct>=70){ lbl="Solide — quelques pièges à revoir."; adv="Revois les questions ratées : la plupart des pièges jouent sur des inversions (raisonnement/jugement, 277↔13, Chaptal↔Crowell) ou des « uniquement » abusifs. Relis les encadrés correspondants dans la fiche puis retente le quiz."; }
+  else if(pct>=50){ lbl="Fragmentaire — fiche à relire avant de retenter."; adv="Relis la fiche §1 (Tanner, biais, définitions Lavoie) puis §3-4 (Remarquer/Interpréter avec les cas M.L., M. Davis, Mme Lopez) : les cas de partiel reposent directement dessus. Ensuite retente le quiz."; }
+  else { lbl="Risque d'échec — reprends le cours pas à pas."; adv="Reprends la fiche depuis le début : sans comprendre Remarquer→Interpréter→Répondre→Réfléchir et la différence raisonnement/jugement, le par-cœur ne tiendra pas. Ensuite apprends les listes chiffrées (4 biais, 70 %, 3 axes, 277/13) et reviens."; }
+  document.getElementById('scorelbl').textContent=lbl;
+  document.getElementById('advice').innerHTML="<strong>Conseil :</strong> "+adv;
+  document.getElementById('bars').innerHTML=QUESTIONS.map((Q,i)=>'<div class="bar-row"><div class="bar-label">Q'+(i+1)+'</div><div class="bar-track"><div class="bar-fill" style="width:'+(catScores[i]?100:0)+'%"></div></div><span>'+(catScores[i]?'✔':'✘')+'</span></div>').join('');
+}
+render();
+</script>
+</body>
+</html>

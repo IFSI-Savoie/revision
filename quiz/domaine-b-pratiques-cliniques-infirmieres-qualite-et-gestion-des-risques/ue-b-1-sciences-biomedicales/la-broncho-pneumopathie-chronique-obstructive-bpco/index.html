@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Quiz BPCO — IFSI</title>
+<style>
+  :root { --purple:#6d4aff; --purple-dark:#5233cc; --green:#2e9e5b; --red:#d64545; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:24px 16px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  header { text-align:center; margin-bottom:24px; }
+  header h1 { color:var(--purple); font-size:1.6rem; }
+  header p { color:var(--muted); margin-top:6px; font-size:.95rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:24px; margin-bottom:16px; }
+  .meta { display:flex; justify-content:space-between; color:var(--muted); font-size:.9rem; margin-bottom:14px; }
+  .qnum { background:var(--purple); color:#fff; border-radius:999px; padding:2px 12px; font-weight:700; font-size:.85rem; }
+  h2.q { font-size:1.1rem; line-height:1.45; margin-bottom:18px; }
+  .opt { display:block; width:100%; text-align:left; background:#f3f1ff; border:2px solid transparent; border-radius:12px; padding:13px 16px; margin-bottom:10px; cursor:pointer; font-size:.98rem; color:var(--text); transition:all .15s ease; }
+  .opt:hover:not(:disabled) { border-color:var(--purple); }
+  .opt:disabled { cursor:default; opacity:.85; }
+  .opt.correct { background:#e5f6ec; border-color:var(--green); font-weight:700; }
+  .opt.wrong { background:#fdeaeb; border-color:var(--red); }
+  .expl { display:none; background:#fffbe8; border-left:4px solid #e5b800; padding:12px 14px; border-radius:8px; font-size:.92rem; margin-top:6px; line-height:1.5; }
+  .expl.show { display:block; }
+  .btn { background:var(--purple); color:#fff; border:none; border-radius:12px; padding:12px 22px; font-size:1rem; font-weight:700; cursor:pointer; }
+  .btn:hover { background:var(--purple-dark); }
+  .btn.ghost { background:transparent; color:var(--purple); border:2px solid var(--purple); }
+  .hidden { display:none; }
+  #result .big { font-size:2.4rem; font-weight:800; color:var(--purple); text-align:center; }
+  #result .lbl { text-align:center; color:var(--muted); margin-bottom:16px; }
+  .bars { margin:14px 0; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.9rem; }
+  .bar-label { width:130px; color:var(--muted); }
+  .bar-track { flex:1; background:#eee9ff; border-radius:8px; height:14px; overflow:hidden; }
+  .bar-fill { height:100%; background:var(--purple); border-radius:8px; }
+  .advice { background:#eef6ff; border-left:4px solid #3d84ff; padding:12px 14px; border-radius:8px; font-size:.92rem; line-height:1.5; }
+</style>
+<script>
+(function(){
+  var QZ = "la-broncho-pneumopathie-chronique-obstructive-bpco";
+  function save(score, total){
+    try {
+      var p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}');
+      var prev = p[QZ] || {};
+      p[QZ] = {best: Math.max(prev.best||0, score), last: score, total: total,
+               attempts: (prev.attempts||0)+1, done: score/total >= 0.5};
+      localStorage.setItem('ifsi_progress', JSON.stringify(p));
+    } catch(e){}
+  }
+  window.addEventListener('load', function(){
+    var _orig = window.finish;
+    if (typeof _orig !== 'function') return;
+    window.finish = function(){
+      _orig.apply(this, arguments);
+      try { save(window.score||0, (window.QUESTIONS&&window.QUESTIONS.length)||12); } catch(e){}
+    };
+  });
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🫁 Quiz BPCO</h1>
+    <p>Bronchite chronique, emphysème et traitements — niveau partiel IFSI · 12 questions · pièges classiques inclus</p>
+  </header>
+  <div id="quiz"></div>
+  <div id="result" class="card hidden">
+    <div class="big" id="score">–</div>
+    <div class="lbl" id="scorelbl"></div>
+    <div class="bars" id="bars"></div>
+    <div class="advice" id="advice"></div>
+    <div style="text-align:center; margin-top:16px;">
+      <button class="btn ghost" onclick="location.reload()">↻ Recommencer</button>
+    </div>
+  </div>
+</div>
+<script>
+var QUESTIONS = [
+  { q:"Aux EFR, un patient fumeur présente un rapport VEMS/CV à 62 %. Après 6 bouffées de salbutamol, son VEMS monte de 15 %. Que concluez-vous ?",
+    opts:["C'est une BPCO : le rapport VEMS/CV est inférieur à 70 %","Ce n'est pas une BPCO : le VEMS augmente de plus de 13 % après bronchodilatateur, donc l'obstruction est réversible","C'est une bronchite chronique simple, sans trouble ventilatoire obstructif","Il faut refaire l'EFR à 3 semaines d'intervalle avant de conclure"],
+    a:1, ex:"Piège croisé : le diagnostic de BPCO exige les DEUX critères — VEMS/CV < 70 % ET obstruction non ou peu réversible (gain de VEMS < 13 % après test au salbutamol). Un gain de 15 % = obstruction réversible, oriente vers l'asthme (même « fixé », l'asthme est exclu de la BPCO)." },
+  { q:"Quelle définition de la bronchite chronique est exacte d'après le cours ?",
+    opts:["Toux et expectorations quotidiennes pendant 3 mois, deux années de suite","Toux et expectorations quotidiennes, trois mois par an, deux années consécutives, hors tuberculose ou DDB","Expectorations verdâtres au moins 3 mois par an, quel que soit le nombre d'années","Toux sèche chronique ≥ 3 mois/an, confirmée par un VEMS/CV < 70 %"],
+    a:1, ex:"La trilogie exacte : quotidien + 3 mois/an + 2 années consécutives, EN EXCLUANT une autre affection (tuberculose, DDB). « Hors autre affection » est le piège oublié ; la toux sèche et le VEMS/CV ne font pas partie de la définition." },
+  { q:"Sur une EFR, le rapport VR/CPT d'un patient BPCO passe de 22 % à 34 %. Que signifie cette évolution ?",
+    opts:["Aggravation de la bronchite chronique avec majoration de l'inflammation bronchique","Apparition d'un emphysème : le volume résiduel augmente et comprime le poumon sain","Amélioration : un VR/CPT supérieur à 30 % est normal","Développement d'une surinfection bronchique chronique"],
+    a:1, ex:"VR/CPT normal : 20–25 % ; > 30 % = emphysème (piégeage aérien, VR augmenté qui comprime le poumon sain en appuyant sur les bronches et aggrave l'obstruction). 22 % (22–25) était dans la normale sans emphysème." },
+  { q:"Chez quels patients la prescription d'oxygénothérapie à long terme est-elle posée d'après le cours ?",
+    opts:["PaO₂ < 55 mmHg, ou PaO₂ entre 55 et 60 mmHg si polyglobulie, HTAP ou hypoxémie nocturne","SaO₂ < 92 % en air ambiant, 15 h/24 minimum","PaO₂ < 60 mmHg quel que soit le terrain, dès que le VEMS est inférieur à 50 %","PaCO₂ > 45 mmHg avec acidose respiratoire compensée"],
+    a:0, ex:"Seuil exact du cours : PaO₂ < 55 mmHg (ou 55–60 mmHg avec retentissement cardiaque/hématologique). Autres exigences : gaz du sang en air ambiant, au repos, mesuré ≥ 3 semaines d'intervalle, à distance d'un épisode aigu. L'OLD dure > 15 h/24h." },
+  { q:"Seuls 15 à 20 % des patients porteurs d'une bronchite chronique développeront quoi ?",
+    opts:["Un emphysème","Un trouble ventilatoire obstructif (TVO)","Une insuffisance respiratoire chronique","Un cancer bronchique"],
+    a:1, ex:"Phrase littérale du cours : 15–20 % des bronchitiques chroniques développent un TVO. À ne pas confondre avec les 20 % de TOUS les fumeurs qui auront un TVO, ni avec les 50 % des fumeurs ≥ 65 ans qui ont une BPCO — trois statistiques voisines mais différentes." },
+  { q:"Parmi ces pathologies, laquelle N'EST PAS exclue de la BPCO d'après le cours ?",
+    opts:["L'asthme « fixé » (TVO peu ou pas réversible)","La mucoviscidose","Les dilatations des bronches","L'emphysème du fumeur"],
+    a:3, ex:"Sont EXCLUES de la BPCO : asthme (y compris formes fixées — l'interrogatoire fait le tri), DDB, mucoviscidose, bronchiolites chroniques de l'adulte. L'emphysème fait au contraire PARTIE de la BPCO, avec la bronchite chronique." },
+  { q:"Le tabac est la cause dominante de la bronchite chronique. Quel chiffre du cours est correct ?",
+    opts:["Cause dominante dès 10 paquets-années ; 50 % des fumeurs développeront un TVO","Cause dominante à partir de 20 ans de tabagisme ; 20 à 30 % des fumeurs > 1 P/J auront un TVO significatif","Cause dominante après 30 paquets-années ; 20 % des fumeurs ≥ 65 ans ont une BPCO","Cause dominante à partir de 20 paquets-années ; 80 % des fumeurs développent une bronchite chronique"],
+    a:1, ex:"Dominance tabac dès 20 ans de tabagisme ; 20–30 % des fumeurs > 1 P/J → TVO significatif (cours : « 20 % des fumeurs auront un TVO »). Le chiffre de 50 % concerne les fumeurs de 65 ans et plus avec BPCO — inversion piège." },
+  { q:"Quel traitement de fond de la BPCO est FAUX d'après le cours ?",
+    opts:["Salbutamol VENTOLINE® à la demande","Tiotropium SPIRIVA® 1 gél/j en poudre","Corticoïdes par voie générale en traitement de fond","Ultibro® (indacatérol + glycopyrronium) 1 gél/j"],
+    a:2, ex:"Les corticoïdes par voie générale ne sont PAS recommandés en traitement de fond ; les CSI sont indiqués dès stade 2 si exacerbations, et la corticothérapie générale sert aux exacerbations (et en cas de composante asthmatique). Ultibro = β₂LA + anticholinergique, bien cité." },
+  { q:"L'association fixe RELVAR® ellipta 92/22 contient :",
+    opts:["Budésonide + formotérol","Fluticasone furoate 92 μg + vilanterol (trifénatate) 22 μg, 1 aspiration/jour","Salmétérol + fluticasone propionate, 2 aspirations/jour","Indacatérol + glycopyrronium, 1 gélule/jour"],
+    a:1, ex:"RELVAR = fluticasone FUROATE 92 μg + VILANTEROL trifénatate 22 μg, une aspiration/j. Salmétérol+fluticasone = Seretide (2 aspirations M et S) ; budésonide+formotérol = Symbicort ; indacatérol+glycopyrronium = Ultibro — les trois inversions classiques." },
+  { q:"Face à une exacerbation de BPCO avec PaO₂ à 48 mmHg et PaCO₂ à 55 mmHg, quelle attitude est conforme au cours ?",
+    opts:["Oxygénothérapie à fort débit pour corriger rapidement l'hypoxémie","Oxygénothérapie prudente, maximum 1,5 L/min, en surveillant la tolérance capnique","Oxygénothérapie 2 à 3 L/min avec contrôle de la kaliémie","Pas d'oxygène tant que la saturation reste supérieure à 85 %"],
+    a:1, ex:"Acidose ventilatoire du BPCO = O₂ PRUDENTE, max 1,5 L/min, surveillance de la tolérance capnique (risque d'aggravation de l'hypercapnie). Forts débits ou absence d'O₂ sont les deux pièges opposés." },
+  { q:"Parmi ces médicaments, lesquels sont formellement CONTRE-INDIQUÉS chez le patient BPCO ?",
+    opts:["Antitussifs, somnifères et anxiolytiques","Bronchodilatateurs β₂ de courte durée d'action","Vaccins antigrippaux et antipneumococciques","Antibiotiques de type quinolone"],
+    a:0, ex:"CI du cours : antitussifs, somnifères, anxiolytiques — risque de DÉPRESSION RESPIRATOIRE +++. Vaccins grippe + pneumocoque (Prévenar + Pneumo 23) sont au contraire recommandés ; quinolones possibles en antibiothérapie (que si pyocyanique d'après le cours)." },
+  { q:"Dans l'exacerbation de BPCO, quelle affirmation sur la corticothérapie correspond au cours ?",
+    opts:["Corticothérapie IV systématique à forte dose, 7 jours","Pas d'indication claire ; si prescription : doses faibles (0,5 mg/kg d'équivalent prednisone), durée courte (15 jours), voie orale équivalente à la voie IV","Corticoïdes inhalés obligatoires quelle que soit la sévérité","Contre-indication absolue de la corticothérapie dans les formes graves"],
+    a:1, ex:"Position du cours : pas d'indication claire (encore moins dans les formes graves), mais si prescription — 0,5 mg/kg équivalent prednisone pendant 15 jours, oral = IV. Nuance fine et piège classique face aux habitudes « bolus IV »." }
+];
+var cur=0, score=0, answered=false, catScores={};
+function esc(s){ return s.replace(/</g,"&lt;"); }
+function render(){
+  answered=false;
+  if(cur>=QUESTIONS.length){ finish(); return; }
+  const Q=QUESTIONS[cur];
+  document.getElementById('quiz').innerHTML='<div class="card"><div class="meta"><span class="qnum">Q'+(cur+1)+'/'+QUESTIONS.length+'</span><span>Score: '+score+'</span></div><h2 class="q">'+esc(Q.q)+'</h2>'+Q.opts.map((o,i)=>'<button class="opt" id="opt'+i+'" onclick="pick('+i+')">'+esc(o)+'</button>').join('')+'<div class="expl" id="expl"></div><div style="margin-top:14px;text-align:right;"><button class="btn hidden" id="next" onclick="next()">Suivante →</button></div></div>';
+}
+function pick(i){
+  if(answered) return; answered=true;
+  const Q=QUESTIONS[cur];
+  for(let k=0;k<Q.opts.length;k++){ const b=document.getElementById('opt'+k); b.disabled=true; if(k===Q.a) b.classList.add('correct'); }
+  if(i!==Q.a){ document.getElementById('opt'+i).classList.add('wrong'); } else { score++; catScores[cur]=true; }
+  const ex=document.getElementById('expl');
+  ex.textContent=(i===Q.a?"✅ Correct — ":"❌ Non — ")+Q.ex;
+  ex.classList.add('show');
+  document.getElementById('next').classList.remove('hidden');
+}
+function next(){ cur++; render(); }
+function finish(){
+  document.getElementById('quiz').classList.add('hidden');
+  const r=document.getElementById('result'); r.classList.remove('hidden');
+  document.getElementById('score').textContent=score+'/'+QUESTIONS.length;
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let lbl,adv;
+  if(pct>=90){ lbl="Niveau partiel validé — excellent."; adv="Tu maîtrises les seuils EFR/gaz du sang et les pièges de définitions. Garde en tête les différences fines entre 20 %, 15–20 % et 50 % des fumeurs : ce sont elles qui départagent les copies.";}
+  else if(pct>=70){ lbl="Solide — quelques seuils à graver."; adv="Revois les questions fausses : les seuils (13 % de réversibilité, VR/CPT 30 %, PaO₂ 55 mmHg, 48 h, 1,5 L/min) doivent devenir automatiques, ainsi que les tableaux RELVAR/SERETIDE/SYMBICORT/ULTIBRO.";}
+  else if(pct>=50){ lbl="Fragmentaire — fiche à relire avant de retenter."; adv="Relis la fiche §2 (tableaux chiffrés) et §4 (exacerbations) en entier, puis retente. La majorité des questions portent sur les seuils et les CI (antitussifs, neurosédatifs).";}
+  else { lbl="Risque d'échec — reprends le cours pas à pas."; adv="Reprends la fiche depuis §1 (l'histoire : bronche qui s'obstrue puis emphysème). Comprends d'abord pourquoi l'obstruction est « fixée » et pourquoi l'O₂ doit rester prudente ; le par-cœur viendra ensuite tout seul.";}
+  document.getElementById('scorelbl').textContent=lbl;
+  document.getElementById('advice').innerHTML="<strong>Conseil :</strong> "+adv;
+  document.getElementById('bars').innerHTML=QUESTIONS.map((Q,i)=>'<div class="bar-row"><div class="bar-label">Q'+(i+1)+'</div><div class="bar-track"><div class="bar-fill" style="width:'+(catScores[i]?100:0)+'%"></div></div><span>'+(catScores[i]?'✔':'✘')+'</span></div>').join('');
+}
+render();
+</script>
+</body>
+</html>
