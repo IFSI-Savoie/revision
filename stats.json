@@ -449,5 +449,38 @@
   "status": "DONE",
   "fiche": "fiches/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-1-sciences-biomedicales/systeme-urinaire/",
   "quiz": "quiz/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-1-sciences-biomedicales/systeme-urinaire/"
+ },
+ {
+  "module": "Traumas crâniens",
+  "domaine": "Domaine B « Pratiques cliniques infirmières, qualité et gestion des risques »",
+  "ue": "UE B.1 « Sciences biomédicales »",
+  "slug": "traumas-craniens",
+  "dslug": "domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques",
+  "uslug": "ue-b-1-sciences-biomedicales",
+  "status": "DONE",
+  "fiche": "fiches/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-1-sciences-biomedicales/traumas-craniens/",
+  "quiz": "quiz/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-1-sciences-biomedicales/traumas-craniens/"
+ },
+ {
+  "module": "Traumas du membre inférieur",
+  "domaine": "Domaine B « Pratiques cliniques infirmières, qualité et gestion des risques »",
+  "ue": "UE B.1 « Sciences biomédicales »",
+  "slug": "traumas-du-membre-inferieur",
+  "dslug": "domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques",
+  "uslug": "ue-b-1-sciences-biomedicales",
+  "status": "DONE",
+  "fiche": "fiches/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-1-sciences-biomedicales/traumas-du-membre-inferieur/",
+  "quiz": "quiz/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-1-sciences-biomedicales/traumas-du-membre-inferieur/"
+ },
+ {
+  "module": "Traumas du membre supérieur",
+  "domaine": "Domaine B « Pratiques cliniques infirmières, qualité et gestion des risques »",
+  "ue": "UE B.1 « Sciences biomédicales »",
+  "slug": "traumas-du-membre-superieur",
+  "dslug": "domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques",
+  "uslug": "ue-b-1-sciences-biomedicales",
+  "status": "DONE",
+  "fiche": "fiches/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-1-sciences-biomedicales/traumas-du-membre-superieur/",
+  "quiz": "quiz/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-1-sciences-biomedicales/traumas-du-membre-superieur/"
  }
 ]

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Traumatismes crâniens — IFSI</title>
+<style>
+  :root { --purple:#6d4aff; --purple-dark:#5233cc; --green:#2e9e5b; --red:#d64545; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:24px 16px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  header { text-align:center; margin-bottom:24px; }
+  header h1 { color:var(--purple); font-size:1.6rem; }
+  header p { color:var(--muted); margin-top:6px; font-size:.95rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:24px; margin-bottom:16px; }
+  .meta { display:flex; justify-content:space-between; color:var(--muted); font-size:.9rem; margin-bottom:14px; }
+  .qnum { background:var(--purple); color:#fff; border-radius:999px; padding:2px 12px; font-weight:700; font-size:.85rem; }
+  h2.q { font-size:1.1rem; line-height:1.45; margin-bottom:18px; }
+  .opt { display:block; width:100%; text-align:left; background:#f3f1ff; border:2px solid transparent; border-radius:12px; padding:13px 16px; margin-bottom:10px; cursor:pointer; font-size:.98rem; color:var(--text); transition:all .15s ease; }
+  .opt:hover:not(:disabled) { border-color:var(--purple); }
+  .opt:disabled { cursor:default; opacity:.85; }
+  .opt.correct { background:#e5f6ec; border-color:var(--green); font-weight:700; }
+  .opt.wrong { background:#fdeaeb; border-color:var(--red); }
+  .expl { display:none; background:#fffbe8; border-left:4px solid #e5b800; padding:12px 14px; border-radius:8px; font-size:.92rem; margin-top:6px; line-height:1.5; }
+  .expl.show { display:block; }
+  .btn { background:var(--purple); color:#fff; border:none; border-radius:12px; padding:12px 22px; font-size:1rem; font-weight:700; cursor:pointer; }
+  .btn:hover { background:var(--purple-dark); }
+  .btn.ghost { background:transparent; color:var(--purple); border:2px solid var(--purple); }
+  .hidden { display:none; }
+  #result .big { font-size:2.4rem; font-weight:800; color:var(--purple); text-align:center; }
+  #result .lbl { text-align:center; color:var(--muted); margin-bottom:16px; }
+  .bars { margin:14px 0; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.9rem; }
+  .bar-label { width:130px; color:var(--muted); }
+  .bar-track { flex:1; background:#eee9ff; border-radius:8px; height:14px; overflow:hidden; }
+  .bar-fill { height:100%; background:var(--purple); border-radius:8px; }
+  .advice { background:#eef6ff; border-left:4px solid #3d84ff; padding:12px 14px; border-radius:8px; font-size:.92rem; line-height:1.5; }
+</style>
+<script>
+(function(){
+  var QZ = "traumas-craniens";
+  function save(score, total){
+    try {
+      var p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}');
+      var prev = p[QZ] || {};
+      p[QZ] = {best: Math.max(prev.best||0, score), last: score, total: total,
+               attempts: (prev.attempts||0)+1, done: score/total >= 0.5};
+      localStorage.setItem('ifsi_progress', JSON.stringify(p));
+    } catch(e){}
+  }
+  window.addEventListener('load', function(){
+    var _orig = window.finish;
+    if (typeof _orig !== 'function') return;
+    window.finish = function(){
+      _orig.apply(this, arguments);
+      try { save(window.score||0, (window.QUESTIONS&&window.QUESTIONS.length)||12); } catch(e){}
+    };
+  });
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🧠 Quiz Traumatismes crâniens</h1>
+    <p>Neurochirurgie — niveau partiel IFSI · 12 questions · pièges classiques inclus</p>
+  </header>
+  <div id="quiz"></div>
+  <div id="result" class="card hidden">
+    <div class="big" id="score">–</div>
+    <div class="lbl" id="scorelbl"></div>
+    <div class="bars" id="bars"></div>
+    <div class="advice" id="advice"></div>
+    <div style="text-align:center; margin-top:16px;">
+      <button class="btn ghost" onclick="location.reload()">↻ Recommencer</button>
+    </div>
+  </div>
+</div>
+<script>
+var QUESTIONS = [
+  { q:"Un patient blessé a un score de Glasgow à 11 après un accident de la voie publique. Comment qualifie-t-on son état selon le cours ?",
+    opts:["Coma","Obnubilation","Coma grave","État végétatif"],
+    a:1, ex:"Repères du cours : obnubilation = Glasgow 9 à 10, coma = Glasgow inférieur à 8, coma grave = Glasgow inférieur à 5. Un Glasgow à 11 n'entre dans aucune case exacte, mais le seul terme compatible proposé est l'obnubilitation (trouble de la conscience sans coma). Piège classique : confondre les seuils du score de Glasgow." },
+  { q:"Chez quelle population un traumatisme crânien est-il la première cause de décès ?",
+    opts:["Le nourrisson","Le jeune adulte","La personne âgée de plus de 80 ans","La femme enceinte"],
+    a:1, ex:"Phrase clé du cours : le traumatisme crânien est la 1ère cause de décès chez le JEUNE ADULTE (incidence 281/100 000, homme &gt; femme, pic à 20 ans). Les « personnes âgées » et « anticoagulants » sont des facteurs de PRONOSTIC défavorables, pas des populations les plus touchées." },
+  { q:"Quelle est la cause la plus fréquente de traumatisme crânien ?",
+    opts:["Les accidents du travail","Les accidents de la voie publique","Les agressions","Les accidents de sport"],
+    a:1, ex:"50 % des traumatismes crâniens sont dus aux accidents de la voie publique (voiture, deux-roues, piéton). Le cours liste bien sûr les autres étiologies, mais c'est la moitié des cas." },
+  { q:"Dans la réponse motrice du score de Glasgow, que signifie une réponse en FLEXION à la douleur ?",
+    opts:["Une décérébration cotée 2","Une décortication cotée 3","Une réponse adaptée cotée 5","Une absence de réponse cotée 1"],
+    a:1, ex:"Piège d'inversion ultra-classique : flexion = DÉCORTICATION (cotée 3), extension = DÉCÉRÉBRATION (cotée 2). La décortication est donc un cran AU-DESSUS de la décérébration, ce qui est contre-intuitif." },
+  { q:"Quel enchaînement correct décrit l'aggravation croissante d'un traumatisme crânien ?",
+    opts:["Commotion → hématome → contusion → engagement → œdème","Commotion → contusion → hématome → œdème → hypertension intracrânienne → engagement","Contusion → commotion → œdème → hématome → coma","Hématome → commotion → hypertension intracrânienne → contusion"],
+    a:1, ex:"Ordre du cours : commotion (céphalées, perte de connaissance transitoire) → contusion (déficit focal partiel) → hématome → œdème → hypertension intracrânienne (trouble de la conscience) → engagement (coma)." },
+  { q:"Une fracture de la base du crâne peut entraîner une fuite de liquide cérébro-spinal. Quel signe doit alerter à l'examen du visage ?",
+    opts:["Un hématome mastoïdien ou une rhinorrhée","Une plaque d'alopécie","Un ptosis isolé sans autre signe","Une hyperhémie conjonctivale"],
+    a:0, ex:"Signes associés du cours : otorrhée / rhinorrhée (fuite de liquide cérébro-spinal), otorragie / épistaxis, hématome cutané péri-orbitaire ou mastoïdien. La fuite de liquide cérébro-spinal passe par le nez (rhinorrhée) ou l'oreille (otorrhée)." },
+  { q:"Quelle proposition correspond aux facteurs d'aggravation cérébrale secondaire d'ordre systémique, contre lesquels le traitement médical doit lutter ?",
+    opts:["Hypotension artérielle, hypothermie, hypernatrémie","Hypertension artérielle, hyperthermie, hyperglycémie, baisse de la pression partielle en oxygène, augmentation de la pression partielle en dioxyde de carbone, anémie","Hyperkaliémie, acidose métabolique, hyperleucocytose","Bradycardie, polyurie, hypoglycémie"],
+    a:1, ex:"Le sigle du cours regroupe : hyperTA, hyperT°, hyperglycémie, hypoPaO2, hyperPaCO2, anémie. Piège : les mauvaises réponses reprennent les contraires (hypotension, hypothermie) ou des désordres non cités." },
+  { q:"Quel examen d'imagerie réaliser et comment, face à un traumatisme crânien avec doute ?",
+    opts:["Un scanner cérébral sans injection de produit de contraste, sans retenue au moindre doute","Une imagerie par résonance magnétique cérébrale en première intention systématique","Un scanner cérébral avec injection de produit de contraste pour bien visualiser les hématomes","Une échographie cérébrale transfontanelaire chez l'adulte"],
+    a:0, ex:"Le cours est formel : scanner cérébral SANS injection de produit de contraste (recherche d'hématomes, fractures), SANS RETENUE au moindre doute et devant toute aggravation neurologique. L'imagerie par résonance magnétique sert surtout à rechercher les lésions diffuses de la substance blanche, elle n'est pas l'examen de première ligne." },
+  { q:"Cas clinique : un patient arrivé conscient présente brutalement une pupille dilatée et aréactive côté droit, avec somnolence croissante. Que faut-il craindre et faire ?",
+    opts:["Un simple effet des médicaments ; on réévalue dans quelques heures","Une atteinte du nerf oculomoteur (nerf III) par engagement temporal : signe de gravité imposant un transfert en réanimation près d'un milieu neurochirurgical","Une migraine post-traumatique bénigne ; repos et antalgiques","Une intoxication à l'alcool ; simple surveillance à domicile"],
+    a:1, ex:"Anomalie pupillaire / anisocorie = signe de gravité. Mécanisme : atteinte du nerf III ou du tronc cérébral (compression directe, engagement temporal, mort cérébrale). Attention : oui, les intoxications et médicaments peuvent modifier les pupilles, mais associée à une dégradation de la conscience, cette anomalie impose la réanimation — pas l'attente." },
+  { q:"Parmi ces propositions, laquelle N'EST PAS un signe de gravité listé dans le cours ?",
+    opts:["Une crise d'épilepsie","Des signes de choc : pâleur, sueurs, tachycardie, hypotension artérielle","Un hématome cutané péri-orbitaire","Un syndrome d'hypertension intracrânienne : nausées, vomissements, céphalées, diplopie"],
+    a:2, ex:"L'hématome péri-orbitaire est un signe ASSOCIÉ (lésion crânio-faciale), pas un signe de gravité. Les signes de gravité : syndrome d'hypertension intracrânienne, trouble de la conscience / agitation, anomalie pupillaire, crise d'épilepsie, trouble du rythme cardiaque ou respiratoire, troubles hémodynamiques, réflexes ostéo-tendineux anormaux / signe de Babinski, réflexes du tronc cérébral, décortication / décérébration." },
+  { q:"En cas de plaie crânio-cérébrale ou de traumatisme balistique, quelle mesure particulière s'impose ?",
+    opts:["Une corticothérapie prolongée","Une antibiothérapie","Une vaccination antitétanique seule et suffisante","Aucune mesure spécifique si la plaie est propre"],
+    a:1, ex:"Point « à retenir » du cours : plaie crânio-cérébrale ou traumatisme balistique ⇒ ANTIBIOTHÉRAPIE (risque de méningite et d'abcès cérébral, cités parmi les complications). Piège : l'anamnèse mentionne bien la vaccination, mais elle ne suffit pas." },
+  { q:"Quelle est la fréquence de surveillance initiale d'un traumatisé crânien hospitalisé ?",
+    opts:["Toutes les 4 heures pendant les 2 premiers jours","Toutes les heures au départ, puis régulière et rapprochée","Deux fois par jour, matin et soir","Uniquement si le patient se plaint de céphalées"],
+    a:1, ex:"Le cours exige une surveillance TOUTES LES HEURES au départ, puis régulière rapprochée : paramètres vitaux, glycémie capillaire, diurèse, conscience et score de Glasgow, pupilles, examen neurologique, signes d'hypertension intracrânienne. Raison : les lésions cérébrales peuvent évoluer dans le temps (hématome secondaire précoce ou tardif)." }
+];
+var cur=0, score=0, answered=false, catScores={};
+function esc(s){ return s.replace(/</g,"&lt;"); }
+function render(){
+  answered=false;
+  if(cur>=QUESTIONS.length){ finish(); return; }
+  const Q=QUESTIONS[cur];
+  document.getElementById('quiz').innerHTML='<div class="card"><div class="meta"><span class="qnum">Q'+(cur+1)+'/'+QUESTIONS.length+'</span><span>Score: '+score+'</span></div><h2 class="q">'+esc(Q.q)+'</h2>'+Q.opts.map((o,i)=>'<button class="opt" id="opt'+i+'" onclick="pick('+i+')">'+esc(o)+'</button>').join('')+'<div class="expl" id="expl"></div><div style="margin-top:14px;text-align:right;"><button class="btn hidden" id="next" onclick="next()">Suivante →</button></div></div>';
+}
+function pick(i){
+  if(answered) return; answered=true;
+  const Q=QUESTIONS[cur];
+  for(let k=0;k<Q.opts.length;k++){ const b=document.getElementById('opt'+k); b.disabled=true; if(k===Q.a) b.classList.add('correct'); }
+  if(i!==Q.a){ document.getElementById('opt'+i).classList.add('wrong'); } else { score++; catScores[cur]=true; }
+  const ex=document.getElementById('expl');
+  ex.textContent=(i===Q.a?"✅ Correct — ":"❌ Non — ")+Q.ex;
+  ex.classList.add('show');
+  document.getElementById('next').classList.remove('hidden');
+}
+function next(){ cur++; render(); }
+function finish(){
+  document.getElementById('quiz').classList.add('hidden');
+  const r=document.getElementById('result'); r.classList.remove('hidden');
+  document.getElementById('score').textContent=score+'/'+QUESTIONS.length;
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let lbl,adv;
+  if(pct>=90){ lbl="Niveau partiel validé — excellent."; adv="Tu maîtrises les seuils du score de Glasgow et les signes de gravité. Recopie une dernière fois l'échelle de sévérité (commotion → engagement) et les seuils de coma la veille de l'examen."; }
+  else if(pct>=70){ lbl="Solide — quelques pièges à revoir."; adv="Revois surtout : flexion/décortication vs extension/décérébration, scanner SANS produit de contraste, et la liste exacte des 9 signes de gravité. Puis refais le quiz."; }
+  else if(pct>=50){ lbl="Fragmentaire — fiche à relire avant de retenter."; adv="Relis la fiche §2 (scores et classifications) et §3 (signes de gravité) en entier : la majorité des questions de partiel portent dessus, notamment les seuils du score de Glasgow."; }
+  else { lbl="Risque d'échec — reprends le cours pas à pas."; adv="Reprends la fiche depuis le début (§1 : l'histoire du choc à l'engagement aide à raisonner), apprends les seuils de Glasgow (15 / 9-10 / inférieur à 8 / inférieur à 5), puis reviens. Ne force pas le par-cœur avant d'avoir compris la logique de l'hypertension intracrânienne."; }
+  document.getElementById('scorelbl').textContent=lbl;
+  document.getElementById('advice').innerHTML="<strong>Conseil :</strong> "+adv;
+  document.getElementById('bars').innerHTML=QUESTIONS.map((Q,i)=>'<div class="bar-row"><div class="bar-label">Q'+(i+1)+'</div><div class="bar-track"><div class="bar-fill" style="width:'+(catScores[i]?100:0)+'%"></div></div><span>'+(catScores[i]?'✔':'✘')+'</span></div>').join('');
+}
+render();
+</script>
+</body>
+</html>
