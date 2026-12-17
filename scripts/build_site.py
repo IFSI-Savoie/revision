@@ -19,7 +19,7 @@ SITE = os.path.expanduser("~/Sites/ifsi-revisions")
 
 # URL du worker Cloudflare qui agrège les visites. À renseigner après "wrangler deploy"
 # (voir ~/Sites/ifsi-stats-worker/README.md). Laisser vide pour ne rien envoyer.
-WORKER_URL = ""
+WORKER_URL = "https://ifsi-stats-worker.ifsi-savoie.workers.dev"
 
 def slug(text):
     t = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
