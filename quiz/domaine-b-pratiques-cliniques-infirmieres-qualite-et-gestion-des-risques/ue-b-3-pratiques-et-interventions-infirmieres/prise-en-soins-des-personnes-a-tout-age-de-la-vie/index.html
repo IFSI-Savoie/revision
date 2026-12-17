@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Prise en soins des personnes à tout âge de la vie — IFSI</title>
+<style>
+  :root { --purple:#6d4aff; --purple-dark:#5233cc; --green:#2e9e5b; --red:#d64545; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:24px 16px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  header { text-align:center; margin-bottom:24px; }
+  header h1 { color:var(--purple); font-size:1.6rem; }
+  header p { color:var(--muted); margin-top:6px; font-size:.95rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:24px; margin-bottom:16px; }
+  .meta { display:flex; justify-content:space-between; color:var(--muted); font-size:.9rem; margin-bottom:14px; }
+  .qnum { background:var(--purple); color:#fff; border-radius:999px; padding:2px 12px; font-weight:700; font-size:.85rem; }
+  h2.q { font-size:1.1rem; line-height:1.45; margin-bottom:18px; }
+  .opt { display:block; width:100%; text-align:left; background:#f3f1ff; border:2px solid transparent; border-radius:12px; padding:13px 16px; margin-bottom:10px; cursor:pointer; font-size:.98rem; color:var(--text); transition:all .15s ease; }
+  .opt:hover:not(:disabled) { border-color:var(--purple); }
+  .opt:disabled { cursor:default; opacity:.85; }
+  .opt.correct { background:#e5f6ec; border-color:var(--green); font-weight:700; }
+  .opt.wrong { background:#fdeaeb; border-color:var(--red); }
+  .expl { display:none; background:#fffbe8; border-left:4px solid #e5b800; padding:12px 14px; border-radius:8px; font-size:.92rem; margin-top:6px; line-height:1.5; }
+  .expl.show { display:block; }
+  .btn { background:var(--purple); color:#fff; border:none; border-radius:12px; padding:12px 22px; font-size:1rem; font-weight:700; cursor:pointer; }
+  .btn:hover { background:var(--purple-dark); }
+  .btn.ghost { background:transparent; color:var(--purple); border:2px solid var(--purple); }
+  .hidden { display:none; }
+  #result .big { font-size:2.4rem; font-weight:800; color:var(--purple); text-align:center; }
+  #result .lbl { text-align:center; color:var(--muted); margin-bottom:16px; }
+  .bars { margin:14px 0; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.9rem; }
+  .bar-label { width:130px; color:var(--muted); }
+  .bar-track { flex:1; background:#eee9ff; border-radius:8px; height:14px; overflow:hidden; }
+  .bar-fill { height:100%; background:var(--purple); border-radius:8px; }
+  .advice { background:#eef6ff; border-left:4px solid #3d84ff; padding:12px 14px; border-radius:8px; font-size:.92rem; line-height:1.5; }
+</style>
+<script>
+(function(){
+  var QZ = "prise-en-soins-des-personnes-a-tout-age-de-la-vie";
+  function save(score, total){
+    try {
+      var p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}');
+      var prev = p[QZ] || {};
+      p[QZ] = {best: Math.max(prev.best||0, score), last: score, total: total,
+               attempts: (prev.attempts||0)+1, done: score/total >= 0.5};
+      localStorage.setItem('ifsi_progress', JSON.stringify(p));
+    } catch(e){}
+  }
+  window.addEventListener('load', function(){
+    var _orig = window.finish;
+    if (typeof _orig !== 'function') return;
+    window.finish = function(){
+      _orig.apply(this, arguments);
+      try { save(window.score||0, (window.QUESTIONS&&window.QUESTIONS.length)||12); } catch(e){}
+    };
+  });
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>👣 Quiz Prise en soins des personnes à tout âge de la vie</h1>
+    <p>UE B.3 — niveau partiel IFSI · 12 questions · ergomotricité, nutrition, hygiène, toilette</p>
+  </header>
+  <div id="quiz"></div>
+  <div id="result" class="card hidden">
+    <div class="big" id="score">–</div>
+    <div class="lbl" id="scorelbl"></div>
+    <div class="bars" id="bars"></div>
+    <div class="advice" id="advice"></div>
+    <div style="text-align:center; margin-top:16px;">
+      <button class="btn ghost" onclick="location.reload()">↻ Recommencer</button>
+    </div>
+  </div>
+</div>
+<script>
+var QUESTIONS = [
+  { q:"Selon le cours sur la prévention des troubles musculo-squelettiques, pourquoi « faut-il être paresseux » lors des manutentions ?",
+    opts:["Pour éviter de fatiguer le patient","Parce que mobiliser un patient seul est plus rapide","Parce que le geste économique et réfléchi protège le soignant ET le patient","Parce que la réglementation interdit de porter"],
+    a:2, ex:"L'idée d'ergomotricité : anticiper (matériel, aides), choisir le geste le plus économe en force — le « paresseux » réfléchi. Le chiffre du CHMS donné en cours : 1313 jours d'arrêts de travail en 2025 liés à la manutention des malades, d'où l'enjeu dès la formation." },
+  { q:"La formation en ergomotricité repose sur 3 piliers. Lesquels ?",
+    opts:["Savoir faire, savoir réfléchir, savoir","Protéger, servir, respecter","Lever, porter, pousser","Force, endurance, souplesse"],
+    a:0, ex:"Les 3 piliers du référentiel : SAVOIR FAIRE (lever, aider à la mobilisation, gestes et postures), SAVOIR RÉFLÉCHIR (comprendre et analyser les situations, identifier capacités et besoins — le raisonnement clinique), SAVOIR (autonomie/dépendance, besoins fondamentaux, anatomie, physiologie)." },
+  { q:"Selon l'Organisation mondiale de la santé, l'équilibre alimentaire se définit comme…",
+    opts:["Manger le moins possible pour vivre vieux","L'apport alimentaire répondant aux besoins de l'organisme","Un régime sans graisses ni sucres à vie","Trois repas strictement identiques chaque jour"],
+    a:1, ex:"Définition exacte : l'équilibre alimentaire est l'apport alimentaire répondant aux besoins de l'organisme. Il repose sur la DIVERSIFICATION des repas, les aliments de saison, en limitant graisses, sel et sucre — pas sur l'interdiction." },
+  { q:"Chez la personne âgée, l'objectif nutritionnel prioritaire cité par le cours est…",
+    opts:["La perte de poids volontaire pour soulager les articulations","La prévention de la dénutrition, le maintien de la masse musculaire et de l'autonomie","L'augmentation des apports en graisses","La restriction hydrique pour éviter les nocturies"],
+    a:1, ex:"Besoins selon les âges de la vie — pour la personne âgée : prévention de la DÉNUTRITION, maintien de la masse musculaire et de l'autonomie. La dénutrition hospitalière altère cicatrisation, immunité, fatigue et autonomie — c'est le domino redouté gériatrique." },
+  { q:"Quelle conséquence la dénutrition entraîne-t-elle, selon le cours ?",
+    opts:["Un impact sur la cicatrisation, l'immunité, la fatigue et la perte d'autonomie","Uniquement une perte de poids esthétique","Une amélioration de la mobilité","Aucune conséquence si elle dure moins d'un mois"],
+    a:0, ex:"Le cours liste les répercussions : cicatrisation retardée, immunité affaiblie (infections), fatigue, chute de l'autonomie — et ces conséquences se renforcent mutuellement. La dénutrition à l'hôpital est un problème fréquent, silencieux, et dépisté trop tard." },
+  { q:"Les besoins nutritionnels selon les âges de la vie diffèrent. Pour le NOURRISSON et le jeune enfant, l'objectif est…",
+    opts:["La croissance","Le développement staturo-pondéral","Le maintien de la santé et la prévention","La prévention de la dénutrition"],
+    a:0, ex:"Le nourrisson et le jeune enfant : CROISSANCE. Piège dans la question : le développement staturo-pondéral concerne l'ENFANT et l'ADOLESCENT, le maintien de la santé l'ADULTE, la prévention de la dénutrition la PERSONNE ÂGÉE. Savoir associer chaque âge à son objectif." },
+  { q:"Pour l'ENFANT et l'ADOLESCENT, l'objectif nutritionnel du cours est…",
+    opts:["La croissance rapide","Le développement staturo-pondéral","La prévention de l'obésité uniquement","La consolidation osseuse exclusive"],
+    a:1, ex:"Enfant et adolescent : développement STATURO-PONDÉRAL (taille et poids). Attention aux inversions : croissance = nourrisson/jeune enfant ; staturo-pondéral = enfant/adolescent. Ces distinctions tombent facilement en question de partiels." },
+  { q:"Les carences nutritionnelles fréquentes citées par le cours concernent notamment…",
+    opts:["Uniquement les vitamines","Fer, calcium, vitamine D et protéines selon les populations","Uniquement le magnésium","Aucune carence n'est fréquente en France"],
+    a:1, ex:"Le cours mentionne les carences nutritionnelles fréquentes, qui varient selon l'âge et le contexte (fer chez la femme enceinte, calcium/vitamine D chez la personne âgée, protéines chez l'hospitalisé). Le repérage de ces déséquilibres fait partie du rôle infirmier en éducation nutritionnelle." },
+  { q:"Quelle est la finalité des messages de prévention adaptés aux différents publics, selon le cours ?",
+    opts:["Homologuer les repas en établissement","Promouvoir des habitudes alimentaires favorables à la santé","Contrôler les achats des patients","Remplacer les consultations médicales"],
+    a:1, ex:"Conseils et éducation à la santé : messages de prévention ADAPTÉS aux différents publics → promotion d'habitudes alimentaires favorables. Adaptés, car un message pour un adolescent ne parle pas à une personne âgée — le soin nutritionnel est personnalisé." },
+  { q:"La déshydratation figure parmi les déséquilibres à repérer. Chez qui est-elle la plus insidieuse ?",
+    opts:["Chez l'adulte sportif","Chez le nourrisson et la personne âgée, dont la sensation de soif est diminuée","Chez l'adolescent","Elle est toujours spectaculaire et facile à repérer"],
+    a:1, ex:"Nourrisson (poids hydrique élevé, rein immature) et personne âgée (sensation de soif diminuée) sont les populations à risque majeur : la déshydratation s'installe sans alerte. Surveillance des apports buvés (fiches) et signes (urines concentrées, peau, pli cutané) = rôle infirmier quotidien." },
+  { q:"Le cours d'hygiène bucco-dentaire aborde l'entretien de la PROTHÈSE dentaire. Quel principe général en découle ?",
+    opts:["Une prothèse amovible se nettoie au dessus du lavabo rempli d'eau","Elle se stocke à sec dans un tiroir après chaque repas","Elle ne nécessite aucun entretien particulier","Elle se brosse avec le même matériel que les dents naturelles, sans précaution"],
+    a:0, ex:"Entretien de la prothèse amovible : brossage doux, au-dessus d'un lavabo D'EAU (ou rempli) pour amortir une chute éventuelle — la prothèse coûteuse qui glisse et se casse est l'accident classique. L'hygiène bucco-dentaire participe de la santé générale (mastication, nutrition, infections)." },
+  { q:"La formation en ergomotricité s'adresse-t-elle uniquement aux gestes lourds de manutention ?",
+    opts:["Oui, seuls les transferts lit-fauteuil comptent","Non : les gestes et postures de TOUS les soins quotidiens sont concernés","Non : elle concerne le seul brancardage","Oui, mais uniquement pour le personnel de nuit"],
+    a:1, ex:"Le référentiel vise « les moyens permettant d'éviter les risques (ergonomie et sécurité des interventions) » — l'ensemble des interventions : toilette, changement de drap, mobilisation, aide à la marche, mais aussi simples gestes répétés mal exécutés (sources de troubles musculo-squelettiques cumulés)." }
+];
+var cur=0, score=0, answered=false, catScores={};
+function esc(s){ return s.replace(/</g,"&lt;"); }
+function render(){
+  answered=false;
+  if(cur>=QUESTIONS.length){ finish(); return; }
+  const Q=QUESTIONS[cur];
+  document.getElementById('quiz').innerHTML='<div class="card"><div class="meta"><span class="qnum">Q'+(cur+1)+'/'+QUESTIONS.length+'</span><span>Score: '+score+'</span></div><h2 class="q">'+esc(Q.q)+'</h2>'+Q.opts.map((o,i)=>'<button class="opt" id="opt'+i+'" onclick="pick('+i+')">'+esc(o)+'</button>').join('')+'<div class="expl" id="expl"></div><div style="margin-top:14px;text-align:right;"><button class="btn hidden" id="next" onclick="next()">Suivante →</button></div></div>';
+}
+function pick(i){
+  if(answered) return; answered=true;
+  const Q=QUESTIONS[cur];
+  for(let k=0;k<Q.opts.length;k++){ const b=document.getElementById('opt'+k); b.disabled=true; if(k===Q.a) b.classList.add('correct'); }
+  if(i!==Q.a){ document.getElementById('opt'+i).classList.add('wrong'); } else { score++; catScores[cur]=true; }
+  const ex=document.getElementById('expl');
+  ex.textContent=(i===Q.a?"✅ Correct — ":"❌ Non — ")+Q.ex;
+  ex.classList.add('show');
+  document.getElementById('next').classList.remove('hidden');
+}
+function next(){ cur++; render(); }
+function finish(){
+  document.getElementById('quiz').classList.add('hidden');
+  const r=document.getElementById('result'); r.classList.remove('hidden');
+  document.getElementById('score').textContent=score+'/'+QUESTIONS.length;
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let lbl,adv;
+  if(pct>=90){ lbl="Niveau partiel validé — excellent."; adv="Tu maîtrises les besoins selon les âges et les principes d'ergomotricité. Applique les 3 piliers en stage : c'est en situation réelle qu'ils s'ancrent."; }
+  else if(pct>=70){ lbl="Solide — quelques pièges à revoir."; adv="Revois les associations âge/objectif nutritionnel (croissance vs staturo-pondéral vs prévention de la dénutrition) : c'est la question piège par excellence. Puis refais le quiz."; }
+  else if(pct>=50){ lbl="Fragmentaire — fiche à relire avant de retenter."; adv="Relis la fiche §2 (tableau des âges de la vie et besoins) et §3 (ergomotricité, 3 piliers). Refais ensuite le quiz en prenant le temps de lire chaque piège."; }
+  else { lbl="Risque d'échec — reprends le cours pas à pas."; adv="Reprends le CM équilibre alimentaire depuis la définition de l'Organisation mondiale de la santé, puis le CM prévention des troubles musculo-squelettiques. Ce sont les deux socles du module."; }
+  document.getElementById('scorelbl').textContent=lbl;
+  document.getElementById('advice').innerHTML="<strong>Conseil :</strong> "+adv;
+  document.getElementById('bars').innerHTML=QUESTIONS.map((Q,i)=>'<div class="bar-row"><div class="bar-label">Q'+(i+1)+'</div><div class="bar-track"><div class="bar-fill" style="width:'+(catScores[i]?100:0)+'%"></div></div><span>'+(catScores[i]?'✔':'✘')+'</span></div>').join('');
+}
+render();
+</script>
+</body>
+</html>

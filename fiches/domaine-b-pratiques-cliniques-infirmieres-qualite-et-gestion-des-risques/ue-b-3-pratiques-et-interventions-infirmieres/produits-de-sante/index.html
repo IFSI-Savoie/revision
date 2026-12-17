@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche — Produits de santé</title>
+<style>
+  :root { --purple:#6d4aff; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; --accent:#e5b800; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); padding:24px 16px; }
+  .wrap { max-width:760px; margin:0 auto; }
+  header { text-align:center; margin-bottom:20px; }
+  header h1 { color:var(--purple); font-size:1.7rem; }
+  header p { color:var(--muted); margin-top:4px; font-size:.9rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:22px; margin-bottom:16px; }
+  h2 { color:var(--purple); font-size:1.15rem; margin-bottom:12px; }
+  p, li { line-height:1.6; font-size:.97rem; }
+  ul { padding-left:22px; margin:8px 0; }
+  .story { background:#f3f1ff; border-left:4px solid var(--purple); padding:12px 14px; border-radius:8px; line-height:1.6; }
+  table { border-collapse:collapse; width:100%; margin:8px 0; }
+  th, td { border:1px solid #e3e0f5; padding:8px 12px; text-align:left; font-size:.93rem; }
+  th { background:#f3f1ff; color:var(--purple); }
+  .tip { background:#fffbe8; border-left:4px solid var(--accent); padding:10px 14px; border-radius:8px; margin:10px 0; font-size:.93rem; }
+  .memo ol { padding-left:22px; }
+  .memo li { margin-bottom:7px; }
+  .memo b { color:var(--purple); }
+  footer { text-align:center; color:var(--muted); font-size:.8rem; margin-top:18px; }
+  @media print { body { background:#fff; padding:0; } .card { box-shadow:none; border:1px solid #ddd; page-break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>💉 Fiche de révision — Produits de santé</h1>
+    <p>Calculs de doses, concentrations, administration sécurisée · UE B.3 Pratiques et interventions infirmières · B. Meslin, A. Gonthier, V. Bernier, C. Sené (IFSI de Savoie)</p>
+  </header>
+
+  <div class="card">
+    <h2>1 · L'histoire : du sachet de sel au produit en croix</h2>
+    <div class="story">
+      <p>Le module commence par une expérience volontairement déroutante : pas de médicament, juste <b>un sachet de sel, un récipient gradué et de l'eau du robinet</b>. Consigne : boire 0,5 gramme de sel. Mettre le sachet entier dans le récipient puis compléter avec l'eau revient à reconstituer une solution ; ne garder qu'une fraction du volume revient à prélever la dose prescrite. Toute la logique du calcul de dose est là : <b>dissoudre la totalité du flacon dans le solvant indiqué, puis ne prélever que la part calculée</b>. Trois temps pédagogiques : l'expérimentation (faire), la modélisation (schématiser les volumes : volume total reconstitué, volume prélevé, volume restant), la conceptualisation (le produit en croix).</p>
+      <p>Pourquoi cette insistance ? Parce que la maîtrise du calcul de dose est nécessaire pour l'exercice de la profession : <i>trop de dose = intoxication, pas assez = inefficacité</i>. Et le piège central du module n'est pas mathématique mais sémantique : comprendre ce que dit une prescription. « 500 milligrammes trois fois par jour » veut dire trois déplacements de 500 kilomètres (1500 au total) ; « 300 milligrammes par jour en trois prises » veut dire un trajet de 300 kilomètres coupé en trois étapes de 100. Confondre les deux, c'est un facteur trois d'erreur.</p>
+      <p>Même esprit pour les concentrations : <b>si une solution est dosée à X pour cent, alors X grammes de principe actif sont contenus dans 100 millilitres de solution</b>. Tout le reste est de la proportionnalité — à condition de savoir ce qu'on cherche : un volume (type A) ou une masse (type B). Et pour sécuriser l'administration, la profession a ses « B » : les 5 B du patient, du médicament, de la dose, de la voie et du moment, devenus 7 B avec la bonne information et la bonne surveillance.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2 · Les tableaux clés du module</h2>
+    <p><b>Vocabulaire des prescriptions (les pièges sémantiques) :</b></p>
+    <table>
+      <tr><th>Prescription</th><th>Signification</th><th>Image du cours</th></tr>
+      <tr><td>500 milligrammes, 3 fois par jour</td><td>500 milligrammes à chaque administration, 3 administrations (1500 milligrammes au total)</td><td>3 déplacements aller-retour à Nice : 3 × 500 kilomètres</td></tr>
+      <tr><td>300 milligrammes par jour en 3 prises</td><td>300 milligrammes répartis en 3 tiers égaux : 100 milligrammes par prise</td><td>Trajets de 300 kilomètres en 3 étapes de 100 kilomètres</td></tr>
+      <tr><td>15 milligrammes par kilogramme</td><td>Dose selon le poids : poids × dose (12 kilogrammes × 15 = 180 milligrammes)</td><td>Une bougie par année d'âge sur le gâteau</td></tr>
+      <tr><td>60 milligrammes par kilogramme et par jour en 4 prises</td><td>Dose quotidienne totale selon le poids (60 × 12 = 720 milligrammes), puis 720 / 4 = 180 milligrammes par prise</td><td>—</td></tr>
+    </table>
+    <p><b>Type A ou type B ? Identifier avant de calculer :</b></p>
+    <table>
+      <tr><th></th><th>Type A</th><th>Type B</th></tr>
+      <tr><td>Donnée connue</td><td>Dose prescrite (grammes ou milligrammes)</td><td>Solution prête (pourcentage, volume)</td></tr>
+      <tr><td>Inconnue cherchée</td><td>Le volume à prélever, puis le nombre d'ampoules</td><td>La masse de produit que la poche contient</td></tr>
+      <tr><td>Situation type</td><td>Préparer une perfusion en ajoutant des électrolytes</td><td>Vérifier le glucose contenu dans une poche pré-remplie</td></tr>
+    </table>
+    <p><b>Les 5 B (et 7 B) de l'administration médicamenteuse :</b></p>
+    <table>
+      <tr><th>Les 5 B</th><th>Le nouveau standard : les 7 B</th></tr>
+      <tr><td>Bon patient, bon médicament, bonne dose, bonne voie, bon moment</td><td>Les 5 B + la bonne information + la bonne surveillance</td></tr>
+    </table>
+    <p><b>La fiche pharmaco (méthodo) appliquée aux deux médicaments travaillés :</b></p>
+    <table>
+      <tr><th>Terme</th><th>Nadroparine calcique (héparine de bas poids moléculaire)</th><th>Chlorhydrate de morphine</th></tr>
+      <tr><td>Indications</td><td>Prophylaxie des troubles thromboemboliques ; traitement curatif des thromboses veineuses profondes</td><td>Douleurs intenses et/ou rebelles aux antalgiques de niveau plus faible</td></tr>
+      <tr><td>Mode d'administration</td><td>Voie sous-cutanée uniquement, seringues sécurisées pré-remplies ; ne pas injecter en intramusculaire ni en intraveineux ; ne pas purger la bulle d'air</td><td>Voie orale, sous-cutanée, intraveineuse, péridurale, intrathécale ; ordonnance sécurisée (carnet à souches, 7 jours)</td></tr>
+      <tr><td>Surveillance</td><td>Numération plaquettaire impérative (thrombopénie induite par l'héparine) ; activité anti-Xa ; signes cliniques de thrombose veineuse ; risque hémorragique local</td><td>Échelle visuelle analogique avant chaque administration et 30 minutes après ; somnolence = signe d'appel précoce de décompensation respiratoire</td></tr>
+      <tr><td>Effets indésirables clés</td><td>Hématome, saignement, thrombopénie</td><td>Dépression respiratoire (le décès peut survenir par insuffisance respiratoire) ; somnolence, confusion, nausées, vomissements ; constipation qui ne cède PAS à la poursuite du traitement</td></tr>
+      <tr><td>Contre-indications</td><td>Antécédent de thrombopénie induite par l'héparine ; tendances hémorragiques ; lésion organique susceptible de saigner ; accident vasculaire cérébral hémorragique ; geste invasif (anesthésie péridurale)</td><td>Insuffisance respiratoire décompensée ; insuffisance hépatocellulaire sévère ; traumatisme crânien et hypertension intracrânienne en aigu ; épilepsie non contrôlée ; hypersensibilité</td></tr>
+      <tr><td>À noter</td><td>La phlébite peut être asymptomatique : les signes (rougeur, œdème, douleur, dissociation pouls/température) ne sont ni systématiques ni spécifiques</td><td>Antidote : la naloxone ; stupéfiant : dépendance physique et psychique possibles, tolérance aux administrations répétées</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>3 · Zoom 1 — La méthode en trois questions et le produit en croix</h2>
+    <p>Tout exercice de dose commence par les <b>trois questions</b> : Qu'est-ce que je dois faire ? Qu'est-ce que j'ai à disposition en pharmacie ? Comment vais-je procéder ? Puis on pose le produit en croix en <b>superposant les mêmes unités</b> (millilitres au-dessus des millilitres, grammes au-dessus des grammes).</p>
+    <p><b>Exemple fondateur (amoxicilline) :</b> prescription de 700 milligrammes intraveineux ; flacon de 1000 milligrammes à reconstituer dans 10 millilitres d'eau pour préparation injectable. On dilue la totalité du flacon : 1000 milligrammes dans 10 millilitres. Produit en croix : 10 × 700 / 1000 = <b>7 millilitres</b> à prélever ; il restera 3 millilitres dans le flacon.</p>
+    <p><b>Autre cas (pipéracilline/tazobactam) :</b> 3 grammes × 3 par 24 heures, flacons de 4 grammes dans 20 millilitres d'eau pour préparation injectable : 20 × 3 / 4 = <b>15 millilitres</b> par injection.</p>
+    <p><b>Dose selon le poids (céftriaxone) :</b> Benjamin, 12 ans, 44 kilogrammes, pyélonéphrite ; 20 milligrammes par kilogramme et par jour en une seule administration ; flacon de 1 gramme dans 10 millilitres. Dose : 44 × 20 = 880 milligrammes. Volume : 10 × 880 / 1000 = <b>8,8 millilitres</b>.</p>
+    <p><b>Sirop et cuillère-dosette (amoxicilline) :</b> Léane, 6 kilogrammes, 50 milligrammes par kilogramme et par jour en 3 prises ; flacon de 100 millilitres dosé à 250 milligrammes pour 5 millilitres. Dose par jour : 300 milligrammes ; par prise : 100 milligrammes. Le flacon contient 20 cuillères pleines, soit 5000 milligrammes. Volume par prise : 100 × 100 / 5000 = <b>2 millilitres</b> (la cuillère-dosette n'est pas pleine). Durée du flacon : 100 / 2 = 50 doses ; 50 / 3 = 16 jours complets plus 2 prises.</p>
+    <div class="tip">💡 Le résultat doit comporter l'ensemble des unités attendues et le nom de la thérapeutique, être lisible, souligné ou encadré. Tous les raisonnements et opérations doivent être écrits. Une solution dosée à X pour cent contient X grammes pour 100 millilitres : ne jamais confondre le symbole pour cent et le symbole pour mille — le nombre de zéros change tout.</div>
+  </div>
+
+  <div class="card">
+    <h2>4 · Zoom 2 — Concentrations en perfusion : le point de vigilance des ampoules</h2>
+    <p>Les électrolytes (chlorure de sodium, chlorure de potassium) s'ajoutent aux poches de sérum glucosé. Le raisonnement est toujours le produit en croix, mais <b>le dosage des ampoules change d'un exercice à l'autre : il faut le vérifier chaque fois, jamais le supposer</b>.</p>
+    <p><b>Ajout de chlorure de sodium :</b> 1000 millilitres de sérum glucosé + 3 grammes de chlorure de sodium, ampoules de 10 millilitres dosées à 10 pour cent (10 grammes pour 100 millilitres) : volume = 3 × 100 / 10 = 30 millilitres, soit <b>3 ampoules</b>. Même prescription avec des ampoules dosées à 20 pour cent : 4 × 100 / 20 = 20 millilitres, soit <b>2 ampoules</b> — même dose, deux fois moins d'ampoules, parce que le dosage a changé.</p>
+    <p><b>Ajout de chlorure de potassium :</b> 1000 millilitres + 3 grammes, ampoules de 20 millilitres dosées à 10 pour cent : 30 millilitres, soit 1,5 ampoule — <b>on ne prélève pas une demi-ampoule : on prend 2 ampoules entières et la moitié non utilisée est jetée</b> (toujours arrondir à l'ampoule entière supérieure).</p>
+    <p><b>Deux électrolytes dans la même poche :</b> 1 litre + 1 gramme de chlorure de sodium + 1 gramme de chlorure de potassium : chaque électrolyte se calcule séparément avec son propre dosage (5 millilitres de chlorure de sodium à 20 pour cent, 10 millilitres de chlorure de potassium à 10 pour cent). On ne réutilise jamais le résultat du premier pour le second.</p>
+    <p><b>Masse contenue dans une poche (type B) :</b> 1 litre de sérum glucosé à 5 pour cent contient 5 × 1000 / 100 = <b>50 grammes de glucose</b> ; 500 millilitres à 10 pour cent contiennent aussi <b>50 grammes</b>. Piège : un volume plus petit ne signifie pas une masse plus petite — le dosage compense. Toujours calculer, jamais estimer à l'œil.</p>
+    <div class="tip">💡 Le dictionnaire Vidal n'est pas un ouvrage officiel : seuls y figurent les médicaments dont les laboratoires ont acheté une parution ; il est rédigé à partir des résumés des caractéristiques du produit publiés par l'Agence nationale de sécurité du médicament et des produits de santé.</div>
+  </div>
+
+  <div class="card memo">
+    <h2>5 · Impératifs par cœur 🧠</h2>
+    <ol>
+      <li>Les trois questions avant tout calcul : <b>Qu'est-ce que je dois faire ? Qu'est-ce que j'ai en pharmacie ? Comment vais-je procéder ?</b></li>
+      <li>Superposer les mêmes unités dans le produit en croix : millilitres sur millilitres, grammes sur grammes</li>
+      <li>« 3 fois par jour » ≠ « par jour en 3 prises » : le premier multiplie la dose par 3, le second la divise par 3</li>
+      <li>Solution à X pour cent = <b>X grammes pour 100 millilitres</b> ; convertir d'abord les litres en millilitres (1 litre = 1000 millilitres)</li>
+      <li><b>Vérifier le dosage de chaque ampoule à chaque exercice</b> — il varie d'un produit à l'autre ; ne jamais confondre pour cent et pour mille</li>
+      <li>Arrondir le nombre d'ampoules à <b>l'entier supérieur</b> ; l'excédent non utilisé est jeté</li>
+      <li>Plusieurs électrolytes dans la même poche : <b>refaire le calcul intégralement pour chacun</b></li>
+      <li>500 millilitres à 10 pour cent = 50 grammes, comme 1 litre à 5 pour cent : <b>un volume plus petit n'est pas une masse plus petite</b></li>
+      <li>Reconstitution : <b>mettre d'abord la poudre (lyophilisat), puis le solvant</b> — jamais l'inverse (sinon le volume final dépasse celui calculé)</li>
+      <li>Les 5 B : <b>bon patient, bon médicament, bonne dose, bonne voie, bon moment</b> ; les 7 B ajoutent <b>la bonne information et la bonne surveillance</b></li>
+      <li>Nadroparine : <b>voie sous-cutanée uniquement</b> (jamais intramusculaire ni intraveineuse), ne pas purger la bulle d'air, <b>numération plaquettaire impérative</b> (thrombopénie induite par l'héparine) ; la phlébite peut être asymptomatique</li>
+      <li>Morphine : antidote = <b>naloxone</b> ; somnolence = <b>signe d'appel précoce de décompensation respiratoire</b> ; la constipation ne cède pas à la poursuite du traitement ; échelle visuelle analogique avant chaque administration et 30 minutes après</li>
+    </ol>
+  </div>
+
+  <footer>Fiche générée à partir des cours IFSI — usage personnel de révision · Ctrl+P / ⌘+P pour imprimer en PDF</footer>
+</div>
+</body>
+</html>

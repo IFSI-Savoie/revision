@@ -548,5 +548,60 @@
   "status": "DONE",
   "fiche": "fiches/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-3-pratiques-et-interventions-infirmieres/prise-en-charge-de-la-douleur-aigue-et-chronique/",
   "quiz": "quiz/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-3-pratiques-et-interventions-infirmieres/prise-en-charge-de-la-douleur-aigue-et-chronique/"
+ },
+ {
+  "module": "Prise en soins des personnes à tout âge de la vie",
+  "domaine": "Domaine B « Pratiques cliniques infirmières, qualité et gestion des risques »",
+  "ue": "UE B.3 « Pratiques et interventions infirmières »",
+  "slug": "prise-en-soins-des-personnes-a-tout-age-de-la-vie",
+  "dslug": "domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques",
+  "uslug": "ue-b-3-pratiques-et-interventions-infirmieres",
+  "status": "DONE",
+  "fiche": "fiches/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-3-pratiques-et-interventions-infirmieres/prise-en-soins-des-personnes-a-tout-age-de-la-vie/",
+  "quiz": "quiz/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-3-pratiques-et-interventions-infirmieres/prise-en-soins-des-personnes-a-tout-age-de-la-vie/"
+ },
+ {
+  "module": "Produits de santé",
+  "domaine": "Domaine B « Pratiques cliniques infirmières, qualité et gestion des risques »",
+  "ue": "UE B.3 « Pratiques et interventions infirmières »",
+  "slug": "produits-de-sante",
+  "dslug": "domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques",
+  "uslug": "ue-b-3-pratiques-et-interventions-infirmieres",
+  "status": "DONE",
+  "fiche": "fiches/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-3-pratiques-et-interventions-infirmieres/produits-de-sante/",
+  "quiz": "quiz/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-3-pratiques-et-interventions-infirmieres/produits-de-sante/"
+ },
+ {
+  "module": "Prévention et contrôle des infections associées aux soins",
+  "domaine": "Domaine B « Pratiques cliniques infirmières, qualité et gestion des risques »",
+  "ue": "UE B.3 « Pratiques et interventions infirmières »",
+  "slug": "prevention-et-controle-des-infections-associees-aux-soins",
+  "dslug": "domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques",
+  "uslug": "ue-b-3-pratiques-et-interventions-infirmieres",
+  "status": "DONE",
+  "fiche": "fiches/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-3-pratiques-et-interventions-infirmieres/prevention-et-controle-des-infections-associees-aux-soins/",
+  "quiz": "quiz/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-3-pratiques-et-interventions-infirmieres/prevention-et-controle-des-infections-associees-aux-soins/"
+ },
+ {
+  "module": "Raisonnement clinique et jugement clinique appliqués à toutes personnes prises en soin",
+  "domaine": "Domaine B « Pratiques cliniques infirmières, qualité et gestion des risques »",
+  "ue": "UE B.3 « Pratiques et interventions infirmières »",
+  "slug": "raisonnement-clinique-et-jugement-clinique-appliques-a-toutes-personnes-prises-en-soin",
+  "dslug": "domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques",
+  "uslug": "ue-b-3-pratiques-et-interventions-infirmieres",
+  "status": "DONE",
+  "fiche": "fiches/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-3-pratiques-et-interventions-infirmieres/raisonnement-clinique-et-jugement-clinique-appliques-a-toutes-personnes-prises-en-soin/",
+  "quiz": "quiz/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-3-pratiques-et-interventions-infirmieres/raisonnement-clinique-et-jugement-clinique-appliques-a-toutes-personnes-prises-en-soin/"
+ },
+ {
+  "module": "Soins spécifiques en gériatrie",
+  "domaine": "Domaine B « Pratiques cliniques infirmières, qualité et gestion des risques »",
+  "ue": "UE B.3 « Pratiques et interventions infirmières »",
+  "slug": "soins-specifiques-en-geriatrie",
+  "dslug": "domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques",
+  "uslug": "ue-b-3-pratiques-et-interventions-infirmieres",
+  "status": "TODO",
+  "fiche": null,
+  "quiz": "quiz/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-3-pratiques-et-interventions-infirmieres/soins-specifiques-en-geriatrie/"
  }
 ]
