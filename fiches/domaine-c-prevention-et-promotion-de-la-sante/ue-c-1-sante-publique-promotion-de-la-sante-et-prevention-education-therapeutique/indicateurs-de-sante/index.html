@@ -27,6 +27,20 @@
   footer { text-align:center; color:var(--muted); font-size:.8rem; margin-top:18px; }
   @media print { body { background:#fff; padding:0; } .card { box-shadow:none; border:1px solid #ddd; page-break-inside:avoid; } }
 </style>
+
+(function(){
+  try {
+    var path = decodeURIComponent(location.pathname).replace(/^.*\/revision\//,'').replace(/index\.html$/,'').replace(/\/$/,'');
+    if (!path) path = '(accueil)';
+    if (path === 'stats') return;
+    var day = new Date().toISOString().slice(0,10);
+    var mine = {};
+    try { mine = JSON.parse(localStorage.getItem('ifsi_views')||'{}'); } catch(e){}
+    mine[path] = mine[path] ? { n: mine[path].n+1, last: day } : { n:1, last:day };
+    try { localStorage.setItem('ifsi_views', JSON.stringify(mine)); } catch(e){}
+  } catch(e){}
+})();
+
 </head>
 <body>
 <div class="wrap">

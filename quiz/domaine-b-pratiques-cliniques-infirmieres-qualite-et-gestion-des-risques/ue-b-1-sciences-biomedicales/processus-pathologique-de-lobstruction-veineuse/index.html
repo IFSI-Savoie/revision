@@ -35,6 +35,20 @@
   .bar-fill { height:100%; background:var(--purple); border-radius:8px; }
   .advice { background:#eef6ff; border-left:4px solid #3d84ff; padding:12px 14px; border-radius:8px; font-size:.92rem; line-height:1.5; }
 </style>
+
+(function(){
+  try {
+    var path = decodeURIComponent(location.pathname).replace(/^.*\/revision\//,'').replace(/index\.html$/,'').replace(/\/$/,'');
+    if (!path) path = '(accueil)';
+    if (path === 'stats') return;
+    var day = new Date().toISOString().slice(0,10);
+    var mine = {};
+    try { mine = JSON.parse(localStorage.getItem('ifsi_views')||'{}'); } catch(e){}
+    mine[path] = mine[path] ? { n: mine[path].n+1, last: day } : { n:1, last:day };
+    try { localStorage.setItem('ifsi_views', JSON.stringify(mine)); } catch(e){}
+  } catch(e){}
+})();
+
 <script>
 (function(){
   var QZ = "processus-pathologique-de-lobstruction-veineuse";

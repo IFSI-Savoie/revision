@@ -7,7 +7,7 @@ Sortie  : ~/Sites/ifsi-revisions (index.html, pages UE/modules, fiches/, quiz/, 
 Le score des quiz est enregistré dans localStorage du navigateur (injection dans les
 copies uniquement — les originaux du Drive restent intacts).
 """
-import json, os, re, shutil, unicodedata
+import json, os, re, shutil, time, unicodedata
 
 try:
     from paths import DRIVE, STATUS
@@ -93,6 +93,21 @@ PAGE = """<!DOCTYPE html>
 <script>%s</script>
 </div></body></html>"""
 
+JS_TRACK = """
+(function(){
+  try {
+    var path = decodeURIComponent(location.pathname).replace(/^.*\\/revision\\//,'').replace(/index\\.html$/,'').replace(/\\/$/,'');
+    if (!path) path = '(accueil)';
+    if (path === 'stats') return;
+    var day = new Date().toISOString().slice(0,10);
+    var mine = {};
+    try { mine = JSON.parse(localStorage.getItem('ifsi_views')||'{}'); } catch(e){}
+    mine[path] = mine[path] ? { n: mine[path].n+1, last: day } : { n:1, last:day };
+    try { localStorage.setItem('ifsi_views', JSON.stringify(mine)); } catch(e){}
+  } catch(e){}
+})();
+"""
+
 JS_PROGRESS_HOME = """
 fetch('stats.json').then(r=>r.json()).then(function(cat){
   var p; try { p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}'); } catch(e){ p={}; }
@@ -132,7 +147,8 @@ def home_page(domains):
     body = ["<header><h1><a href='index.html'>Révisions IFSI</a></h1>",
             "<p>Fiches et quiz de révision — Cours 2026-2029</p></header>",
             "<div class='progress-global'><div class='track'><div class='fill' id='prog-fill'></div></div>",
-            "<div id='prog-count'>Chargement…</div></div>", "<nav class='cards'>"]
+            "<div id='prog-count'>Chargement…</div></div>", "<nav class='cards'>",
+            "<a href='stats.html' style='display:block;text-align:right;color:var(--muted);font-size:.85rem;margin-bottom:10px;text-decoration:none'>📊 Statistiques de visites</a>"]
     for d, ues in domains.items():
         body.append("<div class='domain'><h3>%s</h3>" % esc(d))
         for u, mods in ues.items():
@@ -141,7 +157,7 @@ def home_page(domains):
                         % (slug(d) + "/" + slug(u) + "/index.html", esc(u), ndone, len(mods)))
         body.append("</div>")
     body.append("</nav>")
-    return PAGE % ("Accueil", STYLE, "\n".join(body), "", JS_PROGRESS_HOME)
+    return PAGE % ("Accueil", STYLE, "\n".join(body), "", JS_TRACK + "\n" + JS_PROGRESS_HOME)
 
 def ue_page(domains):
     pages = {}
@@ -165,7 +181,7 @@ fetch('../../stats.json').then(r=>r.json()).then(function(cat){
     else { el.className='badge todo'; el.textContent='À faire'; }
   });
 });"""
-            pages[(slug(d), slug(u))] = PAGE % (u, STYLE, "\n".join(body), "", js)
+            pages[(slug(d), slug(u))] = PAGE % (u, STYLE, "\n".join(body), "", JS_TRACK + "\n" + js)
     return pages
 
 def module_page(m):
@@ -183,7 +199,17 @@ def module_page(m):
         body.append("<a class='link-card' href='%sindex.html'><h2>Quiz</h2><p>12 questions difficiles avec explication des pièges. Le score s'enregistre automatiquement.</p></a>" % (root + m["quiz"]))
     body.append("</div><a class='up' href='%s%s/%s/index.html'>Retour à l'UE</a>"
                 % (root, m["dslug"], m["uslug"]))
-    return PAGE % (m["module"], STYLE, "\n".join(body), "", JS_MODULE % json.dumps(m["slug"]))
+    return PAGE % (m["module"], STYLE, "\n".join(body), "", JS_TRACK + "\n" + JS_MODULE % json.dumps(m["slug"]))
+
+def init_analytics():
+    """Crée/réinitialise analytics.json (instantané vide si première publication)."""
+    apath = os.path.join(SITE, "analytics.json")
+    if os.path.exists(apath):
+        return  # données déjà là, on garde le cumul
+    json.dump({"started": time.strftime("%Y-%m-%d"),
+               "visits_7d": 0, "pageviews_7d": 0, "visits_today": 0,
+               "top_pages": [], "domains": []},
+              open(apath, "w"), ensure_ascii=False, indent=1)
 
 def main():
     for sub in ["fiches", "quiz"]:
@@ -209,14 +235,17 @@ def main():
         qd = os.path.join(SITE, "quiz", entry["dslug"], entry["uslug"], entry["slug"])
         if fiches:
             os.makedirs(fd, exist_ok=True)
-            shutil.copy2(os.path.join(src_dir, fiches[0]), os.path.join(fd, "index.html"))
+            fh = open(os.path.join(src_dir, fiches[0]), encoding="utf-8").read()
+            if "</head>" in fh:
+                fh = fh.replace("</head>", JS_TRACK + "\n</head>", 1)
+            open(os.path.join(fd, "index.html"), "w", encoding="utf-8").write(fh)
             entry["fiche"] = "fiches/%s/%s/%s/" % (entry["dslug"], entry["uslug"], entry["slug"])
         if quizs:
             os.makedirs(qd, exist_ok=True)
             html = open(os.path.join(src_dir, quizs[0]), encoding="utf-8").read()
             html = html.replace("let cur=0, score=0", "var cur=0, score=0")
             html = html.replace("const QUESTIONS =", "var QUESTIONS =", 1)
-            inject = QUIZ_INJECT % json.dumps(entry["slug"])
+            inject = JS_TRACK + "\n" + QUIZ_INJECT % json.dumps(entry["slug"])
             html = html.replace("</head>", inject + "\n</head>", 1)
             open(os.path.join(qd, "index.html"), "w", encoding="utf-8").write(html)
             entry["quiz"] = "quiz/%s/%s/%s/" % (entry["dslug"], entry["uslug"], entry["slug"])
@@ -231,6 +260,7 @@ def main():
         d = os.path.join(SITE, e["dslug"], e["uslug"], e["slug"]); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(module_page(e))
     json.dump(catalog, open(os.path.join(SITE, "stats.json"), "w"), ensure_ascii=False, indent=1)
+    init_analytics()
     for name, why in skipped: print("ignoré:", name, "—", why)
     print("OK —", len(catalog), "modules,", len(domains), "domaines")
 

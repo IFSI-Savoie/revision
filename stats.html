@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistiques de visites — Révisions IFSI</title>
+<script>
+/* Compteur local — vos propres consultations, stockées uniquement dans ce navigateur. */
+(function(){
+  try {
+    var path = decodeURIComponent(location.pathname).replace(/^.*\/revision\//,'').replace(/index\.html$/,'').replace(/\/$/,'');
+    if (!path) path = '(accueil)';
+    if (path === 'stats') return;
+    var day = new Date().toISOString().slice(0,10);
+    var mine = {};
+    try { mine = JSON.parse(localStorage.getItem('ifsi_views')||'{}'); } catch(e){}
+    mine[path] = mine[path] ? { n: mine[path].n+1, last: day } : { n:1, last:day };
+    try { localStorage.setItem('ifsi_views', JSON.stringify(mine)); } catch(e){}
+  } catch(e){}
+})();
+</script>
+<style>
+  :root { --purple:#6d4aff; --purple-dark:#5233cc; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; --green:#2e9e5b; --gold:#e5b800; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); padding:24px 16px; }
+  .wrap { max-width:960px; margin:0 auto; }
+  header { text-align:center; margin-bottom:28px; }
+  header h1 a { color:var(--purple); text-decoration:none; font-size:1.9rem; }
+  header p { color:var(--muted); }
+  .crumb { color:var(--muted); font-size:.88rem; margin-bottom:14px; }
+  .crumb a { color:var(--purple); text-decoration:none; }
+  h1.mod { color:var(--purple); font-size:1.5rem; margin-bottom:18px; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:22px; margin-bottom:24px; }
+  .card h2 { color:var(--purple); font-size:1.05rem; margin-bottom:12px; }
+  .note { color:var(--muted); font-size:.9rem; line-height:1.5; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:24px; }
+  .kpi { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:16px 18px; text-align:center; }
+  .kpi .num { color:var(--purple-dark); font-size:1.8rem; font-weight:800; }
+  .kpi .lbl { color:var(--muted); font-size:.85rem; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid #ecebff; }
+  th { color:var(--muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.03em; }
+  td.bar-wrap { min-width:140px; }
+  .bar { background:linear-gradient(90deg,var(--purple),var(--green)); height:10px; border-radius:999px; }
+  .empty { color:var(--muted); font-style:italic; }
+  #loading { text-align:center; color:var(--muted); padding:30px 0; }
+  .up { display:block; margin-top:26px; color:var(--purple); text-decoration:none; font-size:.9rem; }
+  a { color: var(--purple); }
+</style>
+</head>
+<body><div class="wrap">
+<header><h1><a href='index.html'>Révisions IFSI</a></h1>
+<p>Statistiques de visites du site</p></header>
+<div class='crumb'><a href='index.html'>Accueil</a> › Statistiques</div>
+
+<div id="all">
+  <div class='kpi-grid'>
+    <div class='kpi'><div class='num' id='k-visits'>–</div><div class='lbl'>Visites (7 derniers jours)</div></div>
+    <div class='kpi'><div class='num' id='k-pageviews'>–</div><div class='lbl'>Pages vues (7 derniers jours)</div></div>
+    <div class='kpi'><div class='num' id='k-today'>–</div><div class='lbl'>Visites aujourd'hui</div></div>
+  </div>
+
+  <div class='card'><h2>Pages les plus consultées (30 derniers jours)</h2>
+    <table><thead><tr><th>Page</th><th>Vues</th><th style="width:35%">&nbsp;</th></tr></thead>
+    <tbody id='top'></tbody></table>
+    <p class="empty" id='top-empty' style="display:none">Pas encore de données.</p>
+  </div>
+
+  <div class='card'><h2>Fréquentation des domaines (visites, 30 derniers jours)</h2>
+    <table><thead><tr><th>Domaine</th><th>Visites</th><th style="width:35%">&nbsp;</th></tr></thead>
+    <tbody id='domains'></tbody></table>
+    <p class="empty" id='dom-empty' style="display:none">Pas encore de données.</p>
+  </div>
+
+  <div class='card'><h2>Vos visites — compteur local</h2>
+    <p class="note">Comptabilisé uniquement dans ce navigateur (localStorage) ; aucun envoi vers un serveur.</p>
+    <table style="margin-top:10px"><tbody id='mine'></tbody></table>
+    <p class="empty" id='mine-empty' style="display:none">Aucune consultation enregistrée pour l'instant.</p>
+  </div>
+</div>
+
+<div class='card'>
+  <h2>Comment lire ces chiffres</h2>
+  <p class="note">
+    Les compteurs ci-dessus sont rafraîchis par le fichier <code>analytics.json</code> regénéré à chaque publication du site : ce sont donc des instantanés cumulés depuis la mise en place, pas des données « en direct ». C'est une solution sans cookie ni service tiers (soucis de confidentialité : GitHub Pages ne fournit aucune statistique intégrée).
+    Pour des statistiques complètes en temps réel (carte du monde, durées de visite, sources), il faudrait passer le site derrière un service dédié (par exemple Cloudflare Web Analytics sur un nom de domaine personnalisé) — ce qui n'est pas possible directement sur l'URL <em>ifsi-savoie.github.io</em>.
+  </p>
+</div>
+
+<a class='up' href='index.html'>← Retour à l'accueil</a>
+
+<script>
+(function(){
+  var KPI = null; /* analytics.json est chargé dynamiquement juste en dessous */
+  fetch('analytics.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(s){
+    if (!s) { document.getElementById('top-empty').style.display='block';
+              document.getElementById('dom-empty').style.display='block'; return; }
+    document.getElementById('k-visits').textContent = fmt(s.visits_7d);
+    document.getElementById('k-pageviews').textContent = fmt(s.pageviews_7d);
+    document.getElementById('k-today').textContent = fmt(s.visits_today);
+    fillBars('top', s.top_pages, function(x){ return [x.path, x.views]; });
+    fillBars('domains', s.domains, function(x){ return [x.name, x.visits]; });
+  }).catch(function(){
+    document.getElementById('top-empty').style.display='block';
+    document.getElementById('dom-empty').style.display='block';
+  });
+
+  /* Tableau « Vos visites » */
+  var mine = {};
+  try { mine = JSON.parse(localStorage.getItem('ifsi_views')||'{}'); } catch(e){}
+  var keys = Object.keys(mine).sort(function(a,b){ return mine[b].n - mine[a].n; });
+  var tb = document.getElementById('mine');
+  if (!keys.length) { document.getElementById('mine-empty').style.display='block'; }
+  else tb.innerHTML = keys.map(function(k){ return "<tr><td>"+esc(k)+"</td><td>"+mine[k].n+"</td></tr>"; }).join('');
+
+  function fillBars(id, rows, pairFn){
+    if (!rows || !rows.length) { document.getElementById(id+'-empty').style.display='block'; return; }
+    var max = rows.reduce(function(a,x){ return Math.max(a, pairFn(x)[1]); }, 0) || 1;
+    var html='';
+    rows.slice(0,10).forEach(function(x){
+      var p = pairFn(x), w = Math.round(p[1]/max*100);
+      html += "<tr><td>"+esc(p[0])+"</td><td>"+fmt(p[1])+"</td><td class='bar-wrap'><div class='bar' style='width:"+w+"%'></div></td></tr>";
+    });
+    document.getElementById(id).innerHTML = html;
+  }
+  function esc(s){ return String(s).replace("&","&amp;").replace("<","&lt;").replace(">","&gt;"); }
+  function fmt(n){ return (n||0).toLocaleString('fr-FR'); }
+})();
+</script>
+</div></body></html>

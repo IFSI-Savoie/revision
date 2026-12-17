@@ -54,6 +54,20 @@
 <a class='row' href='soins-specifiques-en-geriatrie/index.html'>Soins spécifiques en gériatrie<span class='badge todo' data-slug='soins-specifiques-en-geriatrie'>?</span></a>
 </div></nav>
 <script>
+(function(){
+  try {
+    var path = decodeURIComponent(location.pathname).replace(/^.*\/revision\//,'').replace(/index\.html$/,'').replace(/\/$/,'');
+    if (!path) path = '(accueil)';
+    if (path === 'stats') return;
+    var day = new Date().toISOString().slice(0,10);
+    var mine = {};
+    try { mine = JSON.parse(localStorage.getItem('ifsi_views')||'{}'); } catch(e){}
+    mine[path] = mine[path] ? { n: mine[path].n+1, last: day } : { n:1, last:day };
+    try { localStorage.setItem('ifsi_views', JSON.stringify(mine)); } catch(e){}
+  } catch(e){}
+})();
+
+
 fetch('../../stats.json').then(r=>r.json()).then(function(cat){
   var p; try { p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}'); } catch(e){ p={}; }
   document.querySelectorAll('[data-slug]').forEach(function(el){

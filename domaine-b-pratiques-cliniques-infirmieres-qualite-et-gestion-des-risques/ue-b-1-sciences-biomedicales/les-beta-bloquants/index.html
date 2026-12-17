@@ -48,6 +48,20 @@
 <a class='link-card' href='../../../quiz/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-1-sciences-biomedicales/les-beta-bloquants/index.html'><h2>Quiz</h2><p>12 questions difficiles avec explication des pièges. Le score s'enregistre automatiquement.</p></a>
 </div><a class='up' href='../../../domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-1-sciences-biomedicales/index.html'>Retour à l'UE</a>
 <script>
+(function(){
+  try {
+    var path = decodeURIComponent(location.pathname).replace(/^.*\/revision\//,'').replace(/index\.html$/,'').replace(/\/$/,'');
+    if (!path) path = '(accueil)';
+    if (path === 'stats') return;
+    var day = new Date().toISOString().slice(0,10);
+    var mine = {};
+    try { mine = JSON.parse(localStorage.getItem('ifsi_views')||'{}'); } catch(e){}
+    mine[path] = mine[path] ? { n: mine[path].n+1, last: day } : { n:1, last:day };
+    try { localStorage.setItem('ifsi_views', JSON.stringify(mine)); } catch(e){}
+  } catch(e){}
+})();
+
+
 var SLUG = "les-beta-bloquants";
 function P(){ try { return JSON.parse(localStorage.getItem('ifsi_progress')||'{}'); } catch(e){ return {}; } }
 function save(p){ try { localStorage.setItem('ifsi_progress', JSON.stringify(p)); } catch(e){} }
