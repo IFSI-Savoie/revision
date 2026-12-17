@@ -4,6 +4,11 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Statistiques de visites — Révisions IFSI</title>
 <script>
+/* URL du worker Cloudflare (voir scripts/build_site.py → WORKER_URL).
+   Vide = dashboard en repli sur analytics.json (instantané de build). */
+window.IFSI_WORKER_URL = "";
+</script>
+<script>
 /* Compteur local — vos propres consultations, stockées uniquement dans ce navigateur. */
 (function(){
   try {
@@ -59,6 +64,12 @@
     <div class='kpi'><div class='num' id='k-today'>–</div><div class='lbl'>Visites aujourd'hui</div></div>
   </div>
 
+  <div class='card'><h2>Visites des 7 derniers jours</h2>
+    <table><thead><tr><th>Jour</th><th>Visites</th><th style="width:55%">&nbsp;</th></tr></thead>
+    <tbody id='week'></tbody></table>
+    <p class="empty" id='week-empty' style="display:none">Pas encore de données.</p>
+  </div>
+
   <div class='card'><h2>Pages les plus consultées (30 derniers jours)</h2>
     <table><thead><tr><th>Page</th><th>Vues</th><th style="width:35%">&nbsp;</th></tr></thead>
     <tbody id='top'></tbody></table>
@@ -81,7 +92,7 @@
 <div class='card'>
   <h2>Comment lire ces chiffres</h2>
   <p class="note">
-    Les compteurs ci-dessus sont rafraîchis par le fichier <code>analytics.json</code> regénéré à chaque publication du site : ce sont donc des instantanés cumulés depuis la mise en place, pas des données « en direct ». C'est une solution sans cookie ni service tiers (soucis de confidentialité : GitHub Pages ne fournit aucune statistique intégrée).
+    Les compteurs ci-dessus proviennent d'un micro-service <strong>Cloudflare Worker</strong> (aucun cookie, aucune IP stockée, données purgées après 35 jours) ou, s'il n'est pas encore déployé, du fichier <code>analytics.json</code> regénéré à chaque publication. C'est une solution sans cookie ni service tiers (soucis de confidentialité : GitHub Pages ne fournit aucune statistique intégrée).
     Pour des statistiques complètes en temps réel (carte du monde, durées de visite, sources), il faudrait passer le site derrière un service dédié (par exemple Cloudflare Web Analytics sur un nom de domaine personnalisé) — ce qui n'est pas possible directement sur l'URL <em>ifsi-savoie.github.io</em>.
   </p>
 </div>
@@ -91,12 +102,14 @@
 <script>
 (function(){
   var KPI = null; /* analytics.json est chargé dynamiquement juste en dessous */
-  fetch('analytics.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(s){
+  var ENDPOINT = window.IFSI_WORKER_URL ? window.IFSI_WORKER_URL + '/stats' : 'analytics.json';
+  fetch(ENDPOINT).then(function(r){ return r.ok ? r.json() : null; }).then(function(s){
     if (!s) { document.getElementById('top-empty').style.display='block';
               document.getElementById('dom-empty').style.display='block'; return; }
     document.getElementById('k-visits').textContent = fmt(s.visits_7d);
     document.getElementById('k-pageviews').textContent = fmt(s.pageviews_7d);
     document.getElementById('k-today').textContent = fmt(s.visits_today);
+    if (s.last_7_days) drawWeek(s.last_7_days);
     fillBars('top', s.top_pages, function(x){ return [x.path, x.views]; });
     fillBars('domains', s.domains, function(x){ return [x.name, x.visits]; });
   }).catch(function(){
@@ -111,6 +124,18 @@
   var tb = document.getElementById('mine');
   if (!keys.length) { document.getElementById('mine-empty').style.display='block'; }
   else tb.innerHTML = keys.map(function(k){ return "<tr><td>"+esc(k)+"</td><td>"+mine[k].n+"</td></tr>"; }).join('');
+
+  function drawWeek(days){
+    var tb = document.getElementById('week');
+    if (!days || !days.length) { document.getElementById('week-empty').style.display='block'; return; }
+    var max = days.reduce(function(a,x){ return Math.max(a, x.visits); }, 0) || 1;
+    var fr = ['dim','lun','mar','mer','jeu','ven','sam'];
+    tb.innerHTML = days.map(function(d){
+      var dt = new Date(d.day+'T00:00:00Z'), lbl = fr[dt.getUTCDay()]+' '+d.day.slice(8);
+      var w = Math.round(d.visits/max*100);
+      return "<tr><td>"+lbl+"</td><td>"+fmt(d.visits)+"</td><td class='bar-wrap'><div class='bar' style='width:"+w+"%'></div></td></tr>";
+    }).join('');
+  }
 
   function fillBars(id, rows, pairFn){
     if (!rows || !rows.length) { document.getElementById(id+'-empty').style.display='block'; return; }

@@ -28,6 +28,7 @@
   @media print { body { background:#fff; padding:0; } .card { box-shadow:none; border:1px solid #ddd; page-break-inside:avoid; } }
 </style>
 
+var WORKER_URL = "";
 (function(){
   try {
     var path = decodeURIComponent(location.pathname).replace(/^.*\/revision\//,'').replace(/index\.html$/,'').replace(/\/$/,'');
@@ -38,7 +39,22 @@
     try { mine = JSON.parse(localStorage.getItem('ifsi_views')||'{}'); } catch(e){}
     mine[path] = mine[path] ? { n: mine[path].n+1, last: day } : { n:1, last:day };
     try { localStorage.setItem('ifsi_views', JSON.stringify(mine)); } catch(e){}
+    send(path, day);
   } catch(e){}
+  function send(path, day){
+    var vid = null;
+    try { vid = localStorage.getItem('ifsi_vid'); } catch(e){}
+    if (!vid) {
+      vid = Math.random().toString(36).slice(2,10) + Math.random().toString(36).slice(2,10);
+      try { localStorage.setItem('ifsi_vid', vid); } catch(e){}
+    }
+    var payload = JSON.stringify({ path: path, visitorId: vid, day: day });
+    try {
+      navigator.sendBeacon && navigator.sendBeacon(WORKER_URL + '/visit', new Blob([payload], { type: 'application/json' }));
+    } catch(e) {
+      fetch(WORKER_URL + '/visit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(function(){});
+    }
+  }
 })();
 
 </head>

@@ -17,6 +17,10 @@ except ImportError:
     from paths import DRIVE, STATUS
 SITE = os.path.expanduser("~/Sites/ifsi-revisions")
 
+# URL du worker Cloudflare qui agrège les visites. À renseigner après "wrangler deploy"
+# (voir ~/Sites/ifsi-stats-worker/README.md). Laisser vide pour ne rien envoyer.
+WORKER_URL = ""
+
 def slug(text):
     t = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-zA-Z0-9]+", "-", t).strip("-").lower()
@@ -94,6 +98,7 @@ PAGE = """<!DOCTYPE html>
 </div></body></html>"""
 
 JS_TRACK = """
+var WORKER_URL = %s;
 (function(){
   try {
     var path = decodeURIComponent(location.pathname).replace(/^.*\\/revision\\//,'').replace(/index\\.html$/,'').replace(/\\/$/,'');
@@ -104,7 +109,22 @@ JS_TRACK = """
     try { mine = JSON.parse(localStorage.getItem('ifsi_views')||'{}'); } catch(e){}
     mine[path] = mine[path] ? { n: mine[path].n+1, last: day } : { n:1, last:day };
     try { localStorage.setItem('ifsi_views', JSON.stringify(mine)); } catch(e){}
+    send(path, day);
   } catch(e){}
+  function send(path, day){
+    var vid = null;
+    try { vid = localStorage.getItem('ifsi_vid'); } catch(e){}
+    if (!vid) {
+      vid = Math.random().toString(36).slice(2,10) + Math.random().toString(36).slice(2,10);
+      try { localStorage.setItem('ifsi_vid', vid); } catch(e){}
+    }
+    var payload = JSON.stringify({ path: path, visitorId: vid, day: day });
+    try {
+      navigator.sendBeacon && navigator.sendBeacon(WORKER_URL + '/visit', new Blob([payload], { type: 'application/json' }));
+    } catch(e) {
+      fetch(WORKER_URL + '/visit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(function(){});
+    }
+  }
 })();
 """
 
@@ -157,7 +177,7 @@ def home_page(domains):
                         % (slug(d) + "/" + slug(u) + "/index.html", esc(u), ndone, len(mods)))
         body.append("</div>")
     body.append("</nav>")
-    return PAGE % ("Accueil", STYLE, "\n".join(body), "", JS_TRACK + "\n" + JS_PROGRESS_HOME)
+    return PAGE % ("Accueil", STYLE, "\n".join(body), "", JS_TRACK % json.dumps(WORKER_URL) + "\n" + JS_PROGRESS_HOME)
 
 def ue_page(domains):
     pages = {}
@@ -181,7 +201,7 @@ fetch('../../stats.json').then(r=>r.json()).then(function(cat){
     else { el.className='badge todo'; el.textContent='À faire'; }
   });
 });"""
-            pages[(slug(d), slug(u))] = PAGE % (u, STYLE, "\n".join(body), "", JS_TRACK + "\n" + js)
+            pages[(slug(d), slug(u))] = PAGE % (u, STYLE, "\n".join(body), "", JS_TRACK % json.dumps(WORKER_URL) + "\n" + js)
     return pages
 
 def module_page(m):
@@ -199,7 +219,7 @@ def module_page(m):
         body.append("<a class='link-card' href='%sindex.html'><h2>Quiz</h2><p>12 questions difficiles avec explication des pièges. Le score s'enregistre automatiquement.</p></a>" % (root + m["quiz"]))
     body.append("</div><a class='up' href='%s%s/%s/index.html'>Retour à l'UE</a>"
                 % (root, m["dslug"], m["uslug"]))
-    return PAGE % (m["module"], STYLE, "\n".join(body), "", JS_TRACK + "\n" + JS_MODULE % json.dumps(m["slug"]))
+    return PAGE % (m["module"], STYLE, "\n".join(body), "", JS_TRACK % json.dumps(WORKER_URL) + "\n" + JS_MODULE % json.dumps(m["slug"]))
 
 def init_analytics():
     """Crée/réinitialise analytics.json (instantané vide si première publication)."""
@@ -237,7 +257,7 @@ def main():
             os.makedirs(fd, exist_ok=True)
             fh = open(os.path.join(src_dir, fiches[0]), encoding="utf-8").read()
             if "</head>" in fh:
-                fh = fh.replace("</head>", JS_TRACK + "\n</head>", 1)
+                fh = fh.replace("</head>", JS_TRACK % json.dumps(WORKER_URL) + "\n</head>", 1)
             open(os.path.join(fd, "index.html"), "w", encoding="utf-8").write(fh)
             entry["fiche"] = "fiches/%s/%s/%s/" % (entry["dslug"], entry["uslug"], entry["slug"])
         if quizs:
@@ -245,7 +265,7 @@ def main():
             html = open(os.path.join(src_dir, quizs[0]), encoding="utf-8").read()
             html = html.replace("let cur=0, score=0", "var cur=0, score=0")
             html = html.replace("const QUESTIONS =", "var QUESTIONS =", 1)
-            inject = JS_TRACK + "\n" + QUIZ_INJECT % json.dumps(entry["slug"])
+            inject = JS_TRACK % json.dumps(WORKER_URL) + "\n" + QUIZ_INJECT % json.dumps(entry["slug"])
             html = html.replace("</head>", inject + "\n</head>", 1)
             open(os.path.join(qd, "index.html"), "w", encoding="utf-8").write(html)
             entry["quiz"] = "quiz/%s/%s/%s/" % (entry["dslug"], entry["uslug"], entry["slug"])

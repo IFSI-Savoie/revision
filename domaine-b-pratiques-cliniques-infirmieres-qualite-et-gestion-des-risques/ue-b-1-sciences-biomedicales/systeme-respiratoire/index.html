@@ -48,6 +48,7 @@
 <a class='link-card' href='../../../quiz/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-1-sciences-biomedicales/systeme-respiratoire/index.html'><h2>Quiz</h2><p>12 questions difficiles avec explication des pièges. Le score s'enregistre automatiquement.</p></a>
 </div><a class='up' href='../../../domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-1-sciences-biomedicales/index.html'>Retour à l'UE</a>
 <script>
+var WORKER_URL = "";
 (function(){
   try {
     var path = decodeURIComponent(location.pathname).replace(/^.*\/revision\//,'').replace(/index\.html$/,'').replace(/\/$/,'');
@@ -58,7 +59,22 @@
     try { mine = JSON.parse(localStorage.getItem('ifsi_views')||'{}'); } catch(e){}
     mine[path] = mine[path] ? { n: mine[path].n+1, last: day } : { n:1, last:day };
     try { localStorage.setItem('ifsi_views', JSON.stringify(mine)); } catch(e){}
+    send(path, day);
   } catch(e){}
+  function send(path, day){
+    var vid = null;
+    try { vid = localStorage.getItem('ifsi_vid'); } catch(e){}
+    if (!vid) {
+      vid = Math.random().toString(36).slice(2,10) + Math.random().toString(36).slice(2,10);
+      try { localStorage.setItem('ifsi_vid', vid); } catch(e){}
+    }
+    var payload = JSON.stringify({ path: path, visitorId: vid, day: day });
+    try {
+      navigator.sendBeacon && navigator.sendBeacon(WORKER_URL + '/visit', new Blob([payload], { type: 'application/json' }));
+    } catch(e) {
+      fetch(WORKER_URL + '/visit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(function(){});
+    }
+  }
 })();
 
 
