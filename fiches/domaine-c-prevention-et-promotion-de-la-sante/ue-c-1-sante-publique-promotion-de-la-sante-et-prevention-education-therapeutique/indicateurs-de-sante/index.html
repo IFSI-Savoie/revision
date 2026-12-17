@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche — Indicateurs de santé</title>
+<style>
+  :root { --purple:#6d4aff; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; --accent:#e5b800; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); padding:24px 16px; }
+  .wrap { max-width:760px; margin:0 auto; }
+  header { text-align:center; margin-bottom:20px; }
+  header h1 { color:var(--purple); font-size:1.7rem; }
+  header p { color:var(--muted); margin-top:4px; font-size:.9rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:22px; margin-bottom:16px; }
+  h2 { color:var(--purple); font-size:1.15rem; margin-bottom:12px; }
+  p, li { line-height:1.6; font-size:.97rem; }
+  ul { padding-left:22px; margin:8px 0; }
+  .story { background:#f3f1ff; border-left:4px solid var(--purple); padding:12px 14px; border-radius:8px; line-height:1.6; }
+  table { border-collapse:collapse; width:100%; margin:8px 0; }
+  th, td { border:1px solid #e3e0f5; padding:8px 12px; text-align:left; font-size:.93rem; }
+  th { background:#f3f1ff; color:var(--purple); }
+  .tip { background:#fffbe8; border-left:4px solid var(--accent); padding:10px 14px; border-radius:8px; margin:10px 0; font-size:.93rem; }
+  .memo ol { padding-left:22px; }
+  .memo li { margin-bottom:7px; }
+  .memo b { color:var(--purple); }
+  footer { text-align:center; color:var(--muted); font-size:.8rem; margin-top:18px; }
+  @media print { body { background:#fff; padding:0; } .card { box-shadow:none; border:1px solid #ddd; page-break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>📊 Fiche de révision — Indicateurs de santé</h1>
+    <p>Santé publique, promotion de la santé et prévention, éducation thérapeutique · UE C.1 · IFSI Auvergne-Rhône-Alpes</p>
+  </header>
+
+  <div class="card">
+    <h2>1 · L'histoire : mesurer la santé d'une population</h2>
+    <div class="story">
+      <p>Pour agir sur la santé d'une population, il faut d'abord la mesurer : c'est le rôle des indicateurs de santé, qui mesurent chacun <b>une dimension particulière de l'état de santé</b>. Le cours en distingue deux grandes familles, construites comme les deux faces de la même pièce.</p>
+      <p><b>Les indicateurs de mortalité</b> décrivent la fréquence des décès. Le plus simple, le <b>taux brut de mortalité</b> (nombre de décès rapporté à la population moyenne), pose un problème dès qu'on compare deux populations : il mélange l'intensité de la mortalité et la <b>structure d'âge</b>. Une région peuplée de personnes âgées peut ainsi afficher un taux brut plus élevé qu'une région jeune alors que, classe d'âge par classe d'âge, sa mortalité est plus faible — c'est le paradoxe illustré par les régions A et B du cours. La solution est la <b>standardisation</b> : neutraliser les différences de structure d'âge pour rendre les taux comparables. Elle existe en deux versions symétriques. La <b>standardisation directe</b> applique les taux spécifiques de la population étudiée aux effectifs d'une population de référence, et aboutit à un taux comparatif. La <b>standardisation indirecte</b> fait l'inverse : on applique les taux d'une population de référence aux effectifs de la population étudiée pour calculer un nombre <b>attendu</b> de décès, que l'on compare aux décès <b>observés</b> : c'est le ratio de mortalité standardisé, dont la valeur neutre est 1.</p>
+      <p>La mortalité se raffine ensuite en several nuances. La <b>mortalité proportionnelle</b> rapporte les décès d'une cause à l'ensemble des décès. La <b>mortalité prématurée</b> (décès avant 65 ans) se décompose en mortalité <b>inévitable</b> et mortalité <b>évitable</b> — liée aux comportements à risque, au système de soins ou à d'autres causes ; la quantifier en <b>années potentielles de vie perdues</b> donne plus de poids aux décès survenus tôt. La <b>mortalité foeto-infantile</b> se lit sur une ligne de temps de la naissance à un an : mortalité fœtale tardive (mortinatalité), mortalité néonatale (précoce puis tardive), mortalité post néonatale — dont le tout forme la mortalité périnatale d'un côté, la mortalité infantile de l'autre. Enfin, côté <b>morbidité</b>, le couple à ne jamais inverser : la <b>prévalence</b> photographie les malades présents à un instant donné (une proportion), l'<b>incidence</b> mesure les nouveaux cas survenant pendant une période (un flux).</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2 · Les indicateurs et leurs définitions</h2>
+    <table>
+      <tr><th>Indicateur</th><th>Définition du cours</th></tr>
+      <tr><td>Taux de mortalité</td><td>Nombre de décès ÷ effectif moyen de la population</td></tr>
+      <tr><td>Taux brut de mortalité</td><td>Décès de l'ensemble de la population ÷ effectif moyen de la population</td></tr>
+      <tr><td>Taux de mortalité par cause</td><td>Décès liés à une cause ÷ effectif moyen de la population</td></tr>
+      <tr><td>Taux spécifique de mortalité</td><td>Décès d'une classe d'âge ÷ effectif moyen de cette classe d'âge</td></tr>
+      <tr><td>Mortalité proportionnelle</td><td>Décès d'une cause rapportés à l'ensemble des décès</td></tr>
+      <tr><td>Mortalité prématurée</td><td>Décès des moins de 65 ans ÷ effectif moyen de la population des moins de 65 ans ; se décompose en mortalité inévitable et mortalité évitable (liée aux comportements à risque, liée au système de soins, liée à d'autres causes de décès)</td></tr>
+      <tr><td>Années potentielles de vie perdues</td><td>Nombre d'années que les sujets décédés avant une limite d'âge donnée n'ont pas vécues ; indicateur de la mortalité prématurée</td></tr>
+      <tr><td>Espérance de vie à la naissance</td><td>Nombre moyen d'années qu'un nouveau-né peut espérer vivre si les taux de mortalité actuels n'évoluent pas</td></tr>
+      <tr><td>Espérance de vie sans incapacité</td><td>Nombre moyen d'années qu'un nouveau-né peut espérer vivre sans incapacité</td></tr>
+      <tr><td>Prévalence</td><td>Effectif des malades présents dans la population à un instant donné ÷ effectif de la population (proportion)</td></tr>
+      <tr><td>Taux d'incidence</td><td>Effectif des nouveaux cas survenus pendant la période ÷ taille de la population au cours de la période (flux)</td></tr>
+      <tr><td>Ratio de mortalité standardisé</td><td>Mortalité observée ÷ mortalité attendue (M ÷ E) ; valeur neutre : 1</td></tr>
+    </table>
+    <p><b>Chiffres France 2015 (cours) :</b> années potentielles de vie perdues : 3013 années pour 100 000 habitants âgés de 0 à 69 ans ; espérance de vie à la naissance : <b>85,5 années pour les femmes, 79,2 années pour les hommes</b>.</p>
+    <div class="tip">💡 Le piège des deux régions : taux brut régions A 9,3 pour mille contre B 13,4 pour mille (B « plus mauvaise »), mais taux spécifiques par classe d'âge systématiquement plus bas dans la B (0,7 contre 0,8 ; 5,0 contre 6,8 ; 54,5 contre 55,7). L'explication est uniquement la structure d'âge : c'est exactement pour cela qu'on standardise.</div>
+  </div>
+
+  <div class="card">
+    <h2>3 · Zoom 1 — Standardisation directe et indirecte</h2>
+    <ul>
+      <li><b>Problème posé :</b> comparer des taux de mortalité de deux populations dont les structures d'âge diffèrent. Les taux bruts peuvent être trompeurs.</li>
+      <li><b>Standardisation directe :</b> on applique les <b>taux spécifiques par classe d'âge de la population étudiée</b> aux <b>effectifs d'une population de référence</b> (la « population type Monde »), puis on somme les produits Wi × TIi pour obtenir le taux standardisé. On compare ensuite directement les taux standardisés des populations.</li>
+      <li><b>Standardisation indirecte :</b> on applique les <b>taux spécifiques d'une population de référence</b> aux <b>effectifs par classe d'âge de la population étudiée</b> pour obtenir un nombre attendu de décès E (somme des Xi × Ti de la référence), puis on calcule le <b>ratio de mortalité standardisé = mortalité observée ÷ mortalité attendue</b>.</li>
+      <li><b>Lecture du ratio de mortalité standardisé :</b> valeur neutre <b>1</b> ; au-dessus de 1, la mortalité observée dépasse la mortalité attendue.</li>
+      <li><b>Choix de la méthode :</b> la standardisation « neutralise » l'âge pour comparer — elle ne dit rien de l'âge réel de la population, elle le gomme volontairement.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>4 · Zoom 2 — La ligne de temps de la mortalité foeto-infantile et la morbidité</h2>
+    <p><b>Mortalité foeto-infantile sur la ligne de temps</b> (depuis 22 semaines d'aménorrhée jusqu'à 1 an) :</p>
+    <ul>
+      <li><b>Mortalité fœtale tardive (mortinatalité)</b> : avant la naissance</li>
+      <li><b>Mortalité néonatale</b> : de la naissance à 28 jours ; <b>précoce</b> (0 à 7 jours), puis <b>tardive</b> (7 à 28 jours)</li>
+      <li><b>Mortalité post néonatale</b> : de 28 jours à 1 an</li>
+      <li><b>Regroupements :</b> mortalité périnatale = mortalité fœtale tardive + mortalité néonatale précoce ; <b>mortalité infantile = décès des enfants âgés de moins d'un an</b> (toute la première année)</li>
+    </ul>
+    <p><b>Prévalence et incidence</b> : deux façons de compter la maladie. La <b>prévalence</b> répond à « combien de malades y a-t-il en ce moment dans la population ? » ; le <b>taux d'incidence</b> répond à « combien de nouveaux cas apparaissent pendant cette période ? ». L'incidence alimente la prévalence ; une maladie chronique bien traitée peut avoir une incidence faible et une prévalence élevée.</p>
+    <div class="tip">💡 Correction officielle du quiz du cours : la prévalence n'est <b>pas</b> un indicateur de la fréquence des nouveaux cas (c'est l'incidence) ; l'estimation de l'espérance de vie à la naissance <b>ne nécessite pas</b> de connaître les âges de décès de l'ensemble de la population (elle s'appuie sur les taux de mortalité par âge, appliqués à un nouveau-né fictif) ; la mortalité évitable comprend bien les décès liés aux comportements à risque ; la standardisation sert bien à s'affranchir des différences de structure d'âge ; la mortalité infantile couvre bien les moins d'un an.</div>
+  </div>
+
+  <div class="card memo">
+    <h2>5 · Impératifs par cœur 🧠</h2>
+    <ol>
+      <li>Deux familles d'indicateurs : <b>mortalité</b> (fréquence des décès) et <b>morbidité</b> (fréquence des maladies — prévalence et incidence)</li>
+      <li>Couple à ne jamais inverser : <b>prévalence = malades présents à un instant donné</b> ; <b>incidence = nouveaux cas sur une période</b></li>
+      <li><b>Standardisation</b> = prendre en compte les différences de <b>structure d'âge</b> pour comparer deux populations</li>
+      <li>Standardisation directe : taux de la population étudiée appliqués aux effectifs d'une <b>population de référence</b> → taux comparatif</li>
+      <li>Standardisation indirecte : taux de référence appliqués à la population étudiée → mortalité attendue ; <b>ratio de mortalité standardisé = observé ÷ attendu</b>, <b>valeur neutre 1</b></li>
+      <li><b>Mortalité prématurée = décès avant 65 ans</b> ; décomposition : <b>inévitable / évitable</b> (comportements à risque, système de soins, autres causes)</li>
+      <li>Années potentielles de vie perdues : <b>3013 années pour 100 000 habitants de 0 à 69 ans</b> (France, 2015)</li>
+      <li>Espérance de vie à la naissance (France, 2015) : <b>femmes 85,5 ans ; hommes 79,2 ans</b></li>
+      <li>Ligne de temps : <b>22 semaines → naissance → 7 jours → 28 jours → 1 an</b> ; néonatale précoce (0-7 jours), tardive (7-28 jours), post néonatale (28 jours-1 an)</li>
+      <li><b>Mortalité infantile = décès avant 1 an</b> ; <b>mortalité périnatale = mortinatalité + néonatale précoce</b></li>
+      <li>Espérance de vie à la naissance : le cours précise « si le taux de mortalité actuel n'évolue pas » — c'est un calcul sur table de mortalité, pas une prédiction individuelle</li>
+      <li>Variantes à citer : espérance de vie <b>en bonne santé</b> / <b>sans incapacité</b> — deux déclinaisons distinctes de l'indicateur</li>
+    </ol>
+  </div>
+
+  <footer>Fiche générée à partir du cours Concepts en santé publique et santé communautaire — Indicateurs de santé (IFSI Auvergne-Rhône-Alpes) — usage personnel de révision · Ctrl+P / ⌘+P pour imprimer en PDF</footer>
+</div>
+</body>
+</html>

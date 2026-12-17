@@ -600,8 +600,30 @@
   "slug": "soins-specifiques-en-geriatrie",
   "dslug": "domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques",
   "uslug": "ue-b-3-pratiques-et-interventions-infirmieres",
-  "status": "TODO",
-  "fiche": null,
+  "status": "DONE",
+  "fiche": "fiches/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-3-pratiques-et-interventions-infirmieres/soins-specifiques-en-geriatrie/",
   "quiz": "quiz/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-3-pratiques-et-interventions-infirmieres/soins-specifiques-en-geriatrie/"
+ },
+ {
+  "module": "Acteurs et organismes de santé publique",
+  "domaine": "Domaine C « Prévention et promotion de la santé »",
+  "ue": "UE C.1 « Santé publique, promotion de la santé et prévention, éducation thérapeutique »",
+  "slug": "acteurs-et-organismes-de-sante-publique",
+  "dslug": "domaine-c-prevention-et-promotion-de-la-sante",
+  "uslug": "ue-c-1-sante-publique-promotion-de-la-sante-et-prevention-education-therapeutique",
+  "status": "DONE",
+  "fiche": "fiches/domaine-c-prevention-et-promotion-de-la-sante/ue-c-1-sante-publique-promotion-de-la-sante-et-prevention-education-therapeutique/acteurs-et-organismes-de-sante-publique/",
+  "quiz": "quiz/domaine-c-prevention-et-promotion-de-la-sante/ue-c-1-sante-publique-promotion-de-la-sante-et-prevention-education-therapeutique/acteurs-et-organismes-de-sante-publique/"
+ },
+ {
+  "module": "Indicateurs de santé",
+  "domaine": "Domaine C « Prévention et promotion de la santé »",
+  "ue": "UE C.1 « Santé publique, promotion de la santé et prévention, éducation thérapeutique »",
+  "slug": "indicateurs-de-sante",
+  "dslug": "domaine-c-prevention-et-promotion-de-la-sante",
+  "uslug": "ue-c-1-sante-publique-promotion-de-la-sante-et-prevention-education-therapeutique",
+  "status": "DONE",
+  "fiche": "fiches/domaine-c-prevention-et-promotion-de-la-sante/ue-c-1-sante-publique-promotion-de-la-sante-et-prevention-education-therapeutique/indicateurs-de-sante/",
+  "quiz": "quiz/domaine-c-prevention-et-promotion-de-la-sante/ue-c-1-sante-publique-promotion-de-la-sante-et-prevention-education-therapeutique/indicateurs-de-sante/"
  }
 ]

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indicateurs de santé — Révisions IFSI</title>
+<style>  :root { --purple:#6d4aff; --purple-dark:#5233cc; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; --green:#2e9e5b; --gold:#e5b800; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); padding:24px 16px; }
+  .wrap { max-width:960px; margin:0 auto; }
+  header { text-align:center; margin-bottom:28px; }
+  header h1 a { color:var(--purple); text-decoration:none; font-size:1.9rem; }
+  header p { color:var(--muted); }
+  .crumb { color:var(--muted); font-size:.88rem; margin-bottom:14px; }
+  .crumb a { color:var(--purple); text-decoration:none; }
+  h1.mod { color:var(--purple); font-size:1.5rem; margin-bottom:18px; }
+  .progress-global { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:20px 24px; margin-bottom:24px; text-align:center; }
+  .track { background:#edeaff; border-radius:999px; height:14px; overflow:hidden; margin:0 auto; max-width:520px; }
+  .fill { background:linear-gradient(90deg,var(--purple),var(--green)); height:100%; border-radius:999px; width:0%%; transition:width .6s ease; }
+  #prog-count { margin-top:8px; color:var(--muted); font-size:.9rem; }
+  nav.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+  .domain { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:20px; }
+  .domain h3 { color:var(--purple); font-size:1rem; margin-bottom:12px; }
+  a.row { display:flex; justify-content:space-between; align-items:center; color:var(--text); text-decoration:none; background:#f3f1ff; border-radius:10px; padding:10px 12px; margin-bottom:8px; font-size:.92rem; border:2px solid transparent; transition:border .15s; }
+  a.row:hover { border-color:var(--purple); }
+  a.row .cnt { color:var(--muted); font-size:.82rem; }
+  .badge { display:inline-block; border-radius:999px; padding:3px 10px; font-weight:700; font-size:.78rem; }
+  .badge.ok { background:#e5f6ec; color:var(--green); }
+  .badge.read { background:#fffbe8; color:#9a7d00; }
+  .badge.todo { background:#f3f1ff; color:var(--purple); }
+  .status-row { display:flex; align-items:center; gap:14px; flex-wrap:wrap; background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:18px 22px; margin-bottom:24px; }
+  .score-best { color:var(--muted); font-size:.9rem; }
+  button.mark { background:var(--purple); color:#fff; border:none; border-radius:10px; padding:10px 18px; font-weight:700; cursor:pointer; font-size:.9rem; }
+  button.mark.done { background:var(--green); }
+  .links { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-bottom:24px; }
+  .link-card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:22px; text-decoration:none; color:var(--text); border:2px solid transparent; transition:border .15s; }
+  .link-card:hover { border-color:var(--purple); }
+  .link-card h2 { font-size:1.05rem; margin-bottom:6px; color:var(--purple); }
+  .link-card p { color:var(--muted); font-size:.9rem; }
+  .up { display:block; margin-top:26px; color:var(--purple); text-decoration:none; font-size:.9rem; }</style>
+</head>
+<body><div class="wrap"><div class='crumb'><a href='../../../index.html'>Accueil</a> › Domaine C « Prévention et promotion de la santé » › UE C.1 « Santé publique, promotion de la santé et prévention, éducation thérapeutique »</div>
+<h1 class='mod'>Indicateurs de santé</h1>
+<div class='status-row'><span class='badge todo' id='badge'>À faire</span>
+<span class='score-best' id='best'></span>
+<button class='mark' id='markBtn'>Marquer la fiche comme lue</button></div>
+<div class='links'>
+<a class='link-card' href='../../../fiches/domaine-c-prevention-et-promotion-de-la-sante/ue-c-1-sante-publique-promotion-de-la-sante-et-prevention-education-therapeutique/indicateurs-de-sante/index.html'><h2>Fiche de révision</h2><p>Synthèse du cours, tableaux, impératifs par cœur. Imprimable.</p></a>
+<a class='link-card' href='../../../quiz/domaine-c-prevention-et-promotion-de-la-sante/ue-c-1-sante-publique-promotion-de-la-sante-et-prevention-education-therapeutique/indicateurs-de-sante/index.html'><h2>Quiz</h2><p>12 questions difficiles avec explication des pièges. Le score s'enregistre automatiquement.</p></a>
+</div><a class='up' href='../../../domaine-c-prevention-et-promotion-de-la-sante/ue-c-1-sante-publique-promotion-de-la-sante-et-prevention-education-therapeutique/index.html'>Retour à l'UE</a>
+<script>
+var SLUG = "indicateurs-de-sante";
+function P(){ try { return JSON.parse(localStorage.getItem('ifsi_progress')||'{}'); } catch(e){ return {}; } }
+function save(p){ try { localStorage.setItem('ifsi_progress', JSON.stringify(p)); } catch(e){} }
+function refresh(){
+  var p = P(), q = p[SLUG], read = p['__read__'+SLUG], quizOk = q && q.done;
+  var b = document.getElementById('badge');
+  if (read && quizOk) { b.className='badge ok'; b.textContent='Réalisé'; }
+  else if (read || quizOk) { b.className='badge read'; b.textContent=(read?'Fiche lue':'Quiz réussi')+' — presque !'; }
+  else { b.className='badge todo'; b.textContent='À faire'; }
+  document.getElementById('best').textContent = q
+    ? ('Meilleur score : '+q.best+'/'+q.total+' ('+q.attempts+' tentative'+(q.attempts>1?'s':'')+')')
+    : 'Pas encore de score enregistré';
+  var btn = document.getElementById('markBtn');
+  btn.className = read ? 'mark done' : 'mark';
+  btn.textContent = read ? 'Fiche lue' : 'Marquer la fiche comme lue';
+}
+document.getElementById('markBtn').onclick = function(){
+  var p = P(); p['__read__'+SLUG] = !p['__read__'+SLUG]; save(p); refresh();
+};
+refresh();</script>
+</div></body></html>

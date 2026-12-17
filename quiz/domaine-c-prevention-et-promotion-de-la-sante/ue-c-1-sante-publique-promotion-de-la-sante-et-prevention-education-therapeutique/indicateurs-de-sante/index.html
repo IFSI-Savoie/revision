@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Indicateurs de santé — IFSI</title>
+<style>
+  :root { --purple:#6d4aff; --purple-dark:#5233cc; --green:#2e9e5b; --red:#d64545; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:24px 16px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  header { text-align:center; margin-bottom:24px; }
+  header h1 { color:var(--purple); font-size:1.6rem; }
+  header p { color:var(--muted); margin-top:6px; font-size:.95rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:24px; margin-bottom:16px; }
+  .meta { display:flex; justify-content:space-between; color:var(--muted); font-size:.9rem; margin-bottom:14px; }
+  .qnum { background:var(--purple); color:#fff; border-radius:999px; padding:2px 12px; font-weight:700; font-size:.85rem; }
+  h2.q { font-size:1.1rem; line-height:1.45; margin-bottom:18px; }
+  .opt { display:block; width:100%; text-align:left; background:#f3f1ff; border:2px solid transparent; border-radius:12px; padding:13px 16px; margin-bottom:10px; cursor:pointer; font-size:.98rem; color:var(--text); transition:all .15s ease; }
+  .opt:hover:not(:disabled) { border-color:var(--purple); }
+  .opt:disabled { cursor:default; opacity:.85; }
+  .opt.correct { background:#e5f6ec; border-color:var(--green); font-weight:700; }
+  .opt.wrong { background:#fdeaeb; border-color:var(--red); }
+  .expl { display:none; background:#fffbe8; border-left:4px solid #e5b800; padding:12px 14px; border-radius:8px; font-size:.92rem; margin-top:6px; line-height:1.5; }
+  .expl.show { display:block; }
+  .btn { background:var(--purple); color:#fff; border:none; border-radius:12px; padding:12px 22px; font-size:1rem; font-weight:700; cursor:pointer; }
+  .btn:hover { background:var(--purple-dark); }
+  .btn.ghost { background:transparent; color:var(--purple); border:2px solid var(--purple); }
+  .hidden { display:none; }
+  #result .big { font-size:2.4rem; font-weight:800; color:var(--purple); text-align:center; }
+  #result .lbl { text-align:center; color:var(--muted); margin-bottom:16px; }
+  .bars { margin:14px 0; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.9rem; }
+  .bar-label { width:130px; color:var(--muted); }
+  .bar-track { flex:1; background:#eee9ff; border-radius:8px; height:14px; overflow:hidden; }
+  .bar-fill { height:100%; background:var(--purple); border-radius:8px; }
+  .advice { background:#eef6ff; border-left:4px solid #3d84ff; padding:12px 14px; border-radius:8px; font-size:.92rem; line-height:1.5; }
+</style>
+<script>
+(function(){
+  var QZ = "indicateurs-de-sante";
+  function save(score, total){
+    try {
+      var p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}');
+      var prev = p[QZ] || {};
+      p[QZ] = {best: Math.max(prev.best||0, score), last: score, total: total,
+               attempts: (prev.attempts||0)+1, done: score/total >= 0.5};
+      localStorage.setItem('ifsi_progress', JSON.stringify(p));
+    } catch(e){}
+  }
+  window.addEventListener('load', function(){
+    var _orig = window.finish;
+    if (typeof _orig !== 'function') return;
+    window.finish = function(){
+      _orig.apply(this, arguments);
+      try { save(window.score||0, (window.QUESTIONS&&window.QUESTIONS.length)||12); } catch(e){}
+    };
+  });
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>📊 Quiz Indicateurs de santé</h1>
+    <p>Santé publique · niveau partiel IFSI · 12 questions · pièges classiques inclus</p>
+  </header>
+  <div id="quiz"></div>
+  <div id="result" class="card hidden">
+    <div class="big" id="score">–</div>
+    <div class="lbl" id="scorelbl"></div>
+    <div class="bars" id="bars"></div>
+    <div class="advice" id="advice"></div>
+    <div style="text-align:center; margin-top:16px;">
+      <button class="btn ghost" onclick="location.reload()">↻ Recommencer</button>
+    </div>
+  </div>
+</div>
+<script>
+var QUESTIONS = [
+  { q:"Un étudiant affirme : « la prévalence mesure la fréquence des nouveaux cas survenant pendant une période ». Que faut-il en penser ?",
+    opts:["Vrai : la prévalence compte les nouveaux cas","Faux : c'est la définition de l'incidence, la prévalence compte les malades présents à un instant donné","Vrai, à condition que la durée de la période soit courte","Faux : la prévalence ne compte que les décès"],
+    a:1, ex:"Le couple à ne jamais inverser : prévalence = malades présents à un instant donné (photo, proportion) ; incidence = nouveaux cas sur une période (flux). Question de correction officielle du cours : la prévalence n'est PAS un indicateur de la fréquence des nouveaux cas." },
+  { q:"Le taux brut de mortalité de la région B (13,4 pour mille) dépasse celui de la région A (9,3 pour mille), mais tous les taux spécifiques par classe d'âge de la B sont plus bas que ceux de la A. Comment expliquer ce paradoxe ?",
+    opts:["Erreur de recensement dans la région A","Les décès de la région A sont sous-déclarés","Les deux régions ont des structures d'âge différentes : la région B compte proportionnellement plus de personnes âgées","Le taux brut de la région B intègre la mortalité néonatale, pas celui de la région A"],
+    a:2, ex:"Exactement l'exemple du cours : le taux brut mélange intensité de la mortalité et structure d'âge. Comme les taux spécifiques (par classe d'âge) sont plus favorables dans la région B partout, son taux brut élevé ne reflète que la part plus grande de personnes âgées. D'où la standardisation." },
+  { q:"À quoi sert la standardisation des taux de mortalité ?",
+    opts:["À corriger les erreurs de déclaration des causes de décès","À comparer des taux dans plusieurs populations en s'affranchissant de leurs différences de structure d'âge","À convertir les taux de mortalité en taux d'incidence","À prédire l'évolution future de la mortalité"],
+    a:1, ex:"Formulation de la correction officielle du cours : la standardisation permet de comparer des taux dans plusieurs populations en s'affranchissant de leurs différences de structure d'âge. Elle ne corrige pas les déclarations, ne convertit rien et ne prédit rien." },
+  { q:"Dans la standardisation DIRECTE, on applique…",
+    opts:["Les taux spécifiques de la population de référence aux effectifs de la population étudiée","Les taux spécifiques par classe d'âge de la population étudiée aux effectifs d'une population de référence","Les effectifs de la population étudiée aux taux bruts de la population de référence","Les décès observés aux décès attendus"],
+    a:1, ex:"Directe : taux de la population étudiée × effectifs de la population de référence (somme des Wi × TIi). La première proposition est la définition de l'INDIRECTE (taux de référence × effectifs étudiés) : c'est l'inversion la plus tendue du chapitre." },
+  { q:"Dans la standardisation indirecte, le ratio de mortalité standardisé se calcule…",
+    opts:["Mortalité attendue divisée par mortalité observée","Mortalité observée divisée par mortalité attendue","Effectif de la population divisé par nombre de décès","Décès par cause divisés par total des décès"],
+    a:1, ex:"Ratio de mortalité standardisé = observé ÷ attendu (M ÷ E dans le cours, avec E = somme des Xi × Ti de la population de référence). Valeur neutre : 1. Inverser le numérateur et le dénominateur donne l'inverse du résultat — piège de calcul classique." },
+  { q:"Un ratio de mortalité standardisé vaut 1,5 dans une population. Que signifie-t-il ?",
+    opts:["La mortalité de cette population est égale à celle attendue","La mortalité observée dépasse de 50 % la mortalité attendue si elle avait la même structure d'âge que la référence","La population compte 50 % de personnes âgées de plus que la référence","La mortalité est 1,5 fois plus faible que dans la population de référence"],
+    a:1, ex:"Valeur neutre = 1 : au-dessus, la mortalité observée dépasse la mortalité attendue. Un ratio de mortalité standardisé de 1,5 = 50 % de surmortalité par rapport à l'attendu, une fois neutralisée la structure d'âge. La dernière proposition confond supra- et infra-mortalité." },
+  { q:"Selon le cours, la mortalité prématurée correspond aux décès survenant…",
+    opts:["Avant 65 ans","Avant 60 ans","Avant 70 ans","Chez les nouveau-nés, avant 28 jours"],
+    a:0, ex:"Mortalité prématurée = décès avant 65 ans (numérateur : décès des moins de 65 ans ; dénominateur : population moyenne des moins de 65 ans). Attention : la limite de 70 ans qui apparaît dans le cours est celle retenue pour les années potentielles de vie perdues, pas pour la mortalité prématurée — le piège du voisin." },
+
+  { q:"Les années potentielles de vie perdues correspondent…",
+    opts:["À l'espérance de vie moins l'âge moyen de décès","Au nombre d'années que les sujets décédés avant une limite d'âge donnée n'ont pas vécues","Aux années de vie perdues sans incapacité","Au nombre de décès évitables par an"],
+    a:1, ex:"Définition exacte du cours : nombre d'années que les sujets décédés avant une limite d'âge donnée n'ont pas vécues (indicateur de la mortalité prématurée, calculé sur les 0-69 ans dans l'exemple France 2015 : 3013 années perdues pour 100 000 habitants). Les années de vie perdues SANS INCAPACITÉ sont un autre indicateur — nuance piège." },
+  { q:"Selon le cours (données France 2015), l'espérance de vie à la naissance est de…",
+    opts:["85,5 années pour les hommes et 79,2 années pour les femmes","85,5 années pour les femmes et 79,2 années pour les hommes","82,1 années pour les femmes et 78,9 années pour les hommes","79,2 années pour les deux sexes"],
+    a:1, ex:"France, 2015 : femmes 85,5 années ; hommes 79,2 années. Inverser les sexes est LE piège de cette question — les femmes vivent en moyenne plus longtemps, retiens « la femme a 85,5 ans d'espérance »." },
+  { q:"La mortalité NÉONATALE couvre la période…",
+    opts:["De la conception à la naissance","De la naissance à 28 jours de vie","De 28 jours à 1 an","De 22 semaines d'aménorrhée à 7 jours de vie"],
+    a:1, ex:"Sur la ligne de temps : mortalité néonatale = de la naissance à 28 jours, elle-même divisée en précoce (0-7 jours) et tardive (7-28 jours). La mortalité post néonatale va de 28 jours à 1 an ; la mortalité fœtale tardive (mortinatalité) précède la naissance. La dernière proposition mélange des bornes qui ne constituent pas une période unique." },
+  { q:"Un formateur demande la définition de la mortalité périnatale. La meilleure réponse est…",
+    opts:["Les décès des enfants de moins d'un an","Mortalité fœtale tardive (mortinatalité) et mortalité néonatale précoce","Mortalité néonatale tardive et mortalité post néonatale","L'ensemble des décès survenus pendant la grossesse"],
+    a:1, ex:"Sur la ligne de temps du cours : mortalité périnatale = mortalité fœtale tardive + mortalité néonatale précoce (jusqu'à 7 jours). Toute la première année = mortalité infantile — ne pas confondre périnatale et infantile, c'est la confusion classique du chapitre." },
+  { q:"L'espérance de vie à la naissance est définie comme le nombre moyen d'années qu'un nouveau-né peut espérer vivre…",
+    opts:["Si les taux de mortalité actuels n'évoluent pas","Si la population ne vieillit pas","En excluant la mortalité évitable","Si les conditions sanitaires s'améliorent au rythme des trente dernières années"],
+    a:0, ex:"Phrase exacte du cours : « si le taux de mortalité actuel n'évolue pas ». C'est un calcul sur table de mortalite par âge, pas une prédiction individuelle — et la correction officielle précise qu'il ne nécessite pas de connaître les âges de décès de l'ensemble de la population." }
+];
+var cur=0, score=0, answered=false, catScores={};
+function esc(s){ return s.replace(/</g,"&lt;"); }
+function render(){
+  answered=false;
+  if(cur>=QUESTIONS.length){ finish(); return; }
+  const Q=QUESTIONS[cur];
+  document.getElementById('quiz').innerHTML='<div class="card"><div class="meta"><span class="qnum">Q'+(cur+1)+'/'+QUESTIONS.length+'</span><span>Score: '+score+'</span></div><h2 class="q">'+esc(Q.q)+'</h2>'+Q.opts.map((o,i)=>'<button class="opt" id="opt'+i+'" onclick="pick('+i+')">'+esc(o)+'</button>').join('')+'<div class="expl" id="expl"></div><div style="margin-top:14px;text-align:right;"><button class="btn hidden" id="next" onclick="next()">Suivante →</button></div></div>';
+}
+function pick(i){
+  if(answered) return; answered=true;
+  const Q=QUESTIONS[cur];
+  for(let k=0;k<Q.opts.length;k++){ const b=document.getElementById('opt'+k); b.disabled=true; if(k===Q.a) b.classList.add('correct'); }
+  if(i!==Q.a){ document.getElementById('opt'+i).classList.add('wrong'); } else { score++; catScores[cur]=true; }
+  const ex=document.getElementById('expl');
+  ex.textContent=(i===Q.a?"✅ Correct — ":"❌ Non — ")+Q.ex;
+  ex.classList.add('show');
+  document.getElementById('next').classList.remove('hidden');
+}
+function next(){ cur++; render(); }
+function finish(){
+  document.getElementById('quiz').classList.add('hidden');
+  const r=document.getElementById('result'); r.classList.remove('hidden');
+  document.getElementById('score').textContent=score+'/'+QUESTIONS.length;
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let lbl,adv;
+  if(pct>=90){ lbl="Niveau partiel validé — excellent."; adv="Tu maîtrises les définitions ET leurs pièges. La veille de l'examen, retrace une dernière fois de mémoire la ligne de temps foeto-infantile et les deux standardisations (directe : tes taux × effectifs de référence ; indirecte : taux de référence × tes effectifs, puis observé sur attendu)."; }
+  else if(pct>=70){ lbl="Solide — quelques pièges à revoir."; adv="Revois les questions marquées faux : la plupart sont des inversions (prévalence/incidence, directe/indirecte, prématurée 65 ans contre années potentielles de vie perdues 70 ans, périnatale/infantile, femmes 85,5 contre hommes 79,2). Relis le tableau §2 de la fiche puis refais le quiz."; }
+  else if(pct>=50){ lbl="Fragmentaire — fiche à relire avant de retenter."; adv="Relis d'abord le §1 (l'histoire : photo contre flux, pourquoi standardiser) puis le tableau §2 définition par définition. Sans les définitions exactes, les questions de calcul (ratio de mortalité standardisé) resteront des devinettes. Retente ensuite le quiz."; }
+  else { lbl="Risque d'échec — reprends le cours pas à pas."; adv="Reprends la fiche depuis le début en reconstruisant chaque définition avec un exemple chiffré du cours (les deux régions pour la standardisation, la ligne de temps pour la mortalité foeto-infantile). Ne passe pas au par-cœur avant de savoir redessiner la ligne de temps de 22 semaines à 1 an."; }
+  document.getElementById('scorelbl').textContent=lbl;
+  document.getElementById('advice').innerHTML="<strong>Conseil :</strong> "+adv;
+  document.getElementById('bars').innerHTML=QUESTIONS.map((Q,i)=>'<div class="bar-row"><div class="bar-label">Q'+(i+1)+'</div><div class="bar-track"><div class="bar-fill" style="width:'+(catScores[i]?100:0)+'%"></div></div><span>'+(catScores[i]?'✔':'✘')+'</span></div>').join('');
+}
+render();
+</script>
+</body>
+</html>
