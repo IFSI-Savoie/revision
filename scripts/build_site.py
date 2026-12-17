@@ -167,8 +167,7 @@ def home_page(domains):
     body = ["<header><h1><a href='index.html'>Révisions IFSI</a></h1>",
             "<p>Fiches et quiz de révision — Cours 2026-2029</p></header>",
             "<div class='progress-global'><div class='track'><div class='fill' id='prog-fill'></div></div>",
-            "<div id='prog-count'>Chargement…</div></div>", "<nav class='cards'>",
-            "<a href='stats.html' style='display:block;text-align:right;color:var(--muted);font-size:.85rem;margin-bottom:10px;text-decoration:none'>📊 Statistiques de visites</a>"]
+            "<div id='prog-count'>Chargement…</div></div>", "<nav class='cards'>"]
     for d, ues in domains.items():
         body.append("<div class='domain'><h3>%s</h3>" % esc(d))
         for u, mods in ues.items():
