@@ -625,5 +625,38 @@
   "status": "DONE",
   "fiche": "fiches/domaine-c-prevention-et-promotion-de-la-sante/ue-c-1-sante-publique-promotion-de-la-sante-et-prevention-education-therapeutique/indicateurs-de-sante/",
   "quiz": "quiz/domaine-c-prevention-et-promotion-de-la-sante/ue-c-1-sante-publique-promotion-de-la-sante-et-prevention-education-therapeutique/indicateurs-de-sante/"
+ },
+ {
+  "module": "Initiatives et programmes",
+  "domaine": "Domaine C « Prévention et promotion de la santé »",
+  "ue": "UE C.1 « Santé publique, promotion de la santé et prévention, éducation thérapeutique »",
+  "slug": "initiatives-et-programmes",
+  "dslug": "domaine-c-prevention-et-promotion-de-la-sante",
+  "uslug": "ue-c-1-sante-publique-promotion-de-la-sante-et-prevention-education-therapeutique",
+  "status": "DONE",
+  "fiche": "fiches/domaine-c-prevention-et-promotion-de-la-sante/ue-c-1-sante-publique-promotion-de-la-sante-et-prevention-education-therapeutique/initiatives-et-programmes/",
+  "quiz": "quiz/domaine-c-prevention-et-promotion-de-la-sante/ue-c-1-sante-publique-promotion-de-la-sante-et-prevention-education-therapeutique/initiatives-et-programmes/"
+ },
+ {
+  "module": "La santé dans le monde - Contexte, Gouvernance et initiatives",
+  "domaine": "Domaine C « Prévention et promotion de la santé »",
+  "ue": "UE C.1 « Santé publique, promotion de la santé et prévention, éducation thérapeutique »",
+  "slug": "la-sante-dans-le-monde-contexte-gouvernance-et-initiatives",
+  "dslug": "domaine-c-prevention-et-promotion-de-la-sante",
+  "uslug": "ue-c-1-sante-publique-promotion-de-la-sante-et-prevention-education-therapeutique",
+  "status": "DONE",
+  "fiche": "fiches/domaine-c-prevention-et-promotion-de-la-sante/ue-c-1-sante-publique-promotion-de-la-sante-et-prevention-education-therapeutique/la-sante-dans-le-monde-contexte-gouvernance-et-initiatives/",
+  "quiz": "quiz/domaine-c-prevention-et-promotion-de-la-sante/ue-c-1-sante-publique-promotion-de-la-sante-et-prevention-education-therapeutique/la-sante-dans-le-monde-contexte-gouvernance-et-initiatives/"
+ },
+ {
+  "module": "La santé mondiale contexte - Démographie, épidémiologie, mondialisation",
+  "domaine": "Domaine C « Prévention et promotion de la santé »",
+  "ue": "UE C.1 « Santé publique, promotion de la santé et prévention, éducation thérapeutique »",
+  "slug": "la-sante-mondiale-contexte-demographie-epidemiologie-mondialisation",
+  "dslug": "domaine-c-prevention-et-promotion-de-la-sante",
+  "uslug": "ue-c-1-sante-publique-promotion-de-la-sante-et-prevention-education-therapeutique",
+  "status": "DONE",
+  "fiche": "fiches/domaine-c-prevention-et-promotion-de-la-sante/ue-c-1-sante-publique-promotion-de-la-sante-et-prevention-education-therapeutique/la-sante-mondiale-contexte-demographie-epidemiologie-mondialisation/",
+  "quiz": "quiz/domaine-c-prevention-et-promotion-de-la-sante/ue-c-1-sante-publique-promotion-de-la-sante-et-prevention-education-therapeutique/la-sante-mondiale-contexte-demographie-epidemiologie-mondialisation/"
  }
 ]
