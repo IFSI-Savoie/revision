@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Cognition, groupes et équipes de soins — IFSI</title>
+<style>
+  :root { --purple:#6d4aff; --purple-dark:#5233cc; --green:#2e9e5b; --red:#d64545; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:24px 16px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  header { text-align:center; margin-bottom:24px; }
+  header h1 { color:var(--purple); font-size:1.6rem; }
+  header p { color:var(--muted); margin-top:6px; font-size:.95rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:24px; margin-bottom:16px; }
+  .meta { display:flex; justify-content:space-between; color:var(--muted); font-size:.9rem; margin-bottom:14px; }
+  .qnum { background:var(--purple); color:#fff; border-radius:999px; padding:2px 12px; font-weight:700; font-size:.85rem; }
+  h2.q { font-size:1.1rem; line-height:1.45; margin-bottom:18px; }
+  .opt { display:block; width:100%; text-align:left; background:#f3f1ff; border:2px solid transparent; border-radius:12px; padding:13px 16px; margin-bottom:10px; cursor:pointer; font-size:.98rem; color:var(--text); transition:all .15s ease; }
+  .opt:hover:not(:disabled) { border-color:var(--purple); }
+  .opt:disabled { cursor:default; opacity:.85; }
+  .opt.correct { background:#e5f6ec; border-color:var(--green); font-weight:700; }
+  .opt.wrong { background:#fdeaeb; border-color:var(--red); }
+  .expl { display:none; background:#fffbe8; border-left:4px solid #e5b800; padding:12px 14px; border-radius:8px; font-size:.92rem; margin-top:6px; line-height:1.5; }
+  .expl.show { display:block; }
+  .btn { background:var(--purple); color:#fff; border:none; border-radius:12px; padding:12px 22px; font-size:1rem; font-weight:700; cursor:pointer; }
+  .btn:hover { background:var(--purple-dark); }
+  .btn.ghost { background:transparent; color:var(--purple); border:2px solid var(--purple); }
+  .hidden { display:none; }
+  #result .big { font-size:2.4rem; font-weight:800; color:var(--purple); text-align:center; }
+  #result .lbl { text-align:center; color:var(--muted); margin-bottom:16px; }
+  .bars { margin:14px 0; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.9rem; }
+  .bar-label { width:130px; color:var(--muted); }
+  .bar-track { flex:1; background:#eee9ff; border-radius:8px; height:14px; overflow:hidden; }
+  .bar-fill { height:100%; background:var(--purple); border-radius:8px; }
+  .advice { background:#eef6ff; border-left:4px solid #3d84ff; padding:12px 14px; border-radius:8px; font-size:.92rem; line-height:1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>👥 Quiz Cognition, groupes et équipes de soins</h1>
+    <p>Cognition, groupes et équipes de soins · 12 questions · pièges classiques inclus</p>
+  </header>
+  <div id="quiz"></div>
+  <div id="result" class="card hidden">
+    <div class="big" id="score">–</div>
+    <div class="lbl" id="scorelbl"></div>
+    <div class="bars" id="bars"></div>
+    <div class="advice" id="advice"></div>
+    <div style="text-align:center; margin-top:16px;">
+      <button class="btn ghost" onclick="location.reload()">↻ Recommencer</button>
+    </div>
+  </div>
+</div>
+<script>
+window.QUESTIONS = QUESTIONS =  [
+ {
+  "q": "La définition de la HAS d'une équipe de soins insiste sur :",
+  "opts": [
+   "L'engagement de professionnels à travailler ensemble autour d'un projet commun, le patient",
+   "La présence d'un chef unique prenant toutes les décisions",
+   "Un groupe de personnes partageant le même diplôme",
+   "La rotation permanente des membres"
+  ],
+  "a": 0,
+  "ex": "HAS : équipe de professionnels qui s'engagent à travailler ensemble autour d'un projet commun, le patient, avec des compétences complémentaires selon ses besoins — pas une hiérarchie unitaire ni un groupe de clones."
+ },
+ {
+  "q": "Un membre tenu responsable de tous les dysfonctionnements du groupe :",
+  "opts": [
+   "Le bouc émissaire",
+   "Le déviant",
+   "L'opposant",
+   "Le leader charismatique"
+  ],
+  "a": 0,
+  "ex": "Le bouc émissaire absorbe les tensions du groupe et révèle des conflits latents — piège : le déviant est individualisé/marginalisé, ce n'est pas la même fonction pour le groupe."
+ },
+ {
+  "q": "La différence entre opposant et déviant :",
+  "opts": [
+   "L'opposant tient la contradiction sans être marginalisé",
+   "Le déviant est apprécié de tous",
+   "L'opposant refuse de participer",
+   "Le déviant est toujours leader"
+  ],
+  "a": 0,
+  "ex": "L'opposant joue la contradiction, notamment en discussion, mais n'est pas déviant pour autant ; le déviant est individualisé et peut être mis à l'écart."
+ },
+ {
+  "q": "Le rôle du « populaire » dans un groupe :",
+  "opts": [
+   "Apprécié de tous mais sans autorité ; on ne souhaite pas qu'il prenne des responsabilités",
+   "Décideur légitime du groupe",
+   "Toujours en conflit avec le leader",
+   "Marginalisé par le groupe"
+  ],
+  "a": 0,
+  "ex": "Populaire = sympathie unanime mais pas d'autorité : on ne secharge pas qu'il prenne des responsabilités — piège : confusion avec le leader."
+ },
+ {
+  "q": "Un patient amnésique antérograde :",
+  "opts": [
+   "N'arrive plus à enregistrer de nouvelles informations dans sa mémoire",
+   "Perd ses souvenirs les plus anciens",
+   "Refuse de reconnaître sa famille",
+   "Traumatisme moteur des membres"
+  ],
+  "a": 0,
+  "ex": "Antérograde = plus d'enregistrement du nouveau (vers l'avenir) ; rétrograde = perte des souvenirs passés. Piège classique d'inversion."
+ },
+ {
+  "q": "L'anosognosie est :",
+  "opts": [
+   "La non-conscience des troubles par le patient",
+   "Un trouble du langage",
+   "Une paralysie acquise",
+   "Un délire de persécution"
+  ],
+  "a": 0,
+  "ex": "Anosognosie = le patient n'a pas conscience de ses troubles ; cela fragilise le partage du quotidien et la relation soignant–soigné."
+ },
+ {
+  "q": "Un patient sait ce qu'il veut faire, mais ses gestes sont erronés malgré une motricité intacte. Il s'agit d'une :",
+  "opts": [
+   "Apraxie",
+   "Aphasie",
+   "Amnésie",
+   "Anosognosie"
+  ],
+  "a": 0,
+  "ex": "Apraxie = incapacité à réaliser les bons gestes alors que la motricité est conservée ; l'aphasie touche le langage — confusion fréquente."
+ },
+ {
+  "q": "« Éternel présent », absence d'anticipation, apathie : cela décrit :",
+  "opts": [
+   "L'évolution des troubles de la mémoire au long cours",
+   "Une phase aiguë du deuil",
+   "La réaction d'alarme de Selye",
+   "Un effet du leadership démocratique"
+  ],
+  "a": 0,
+  "ex": "Au fil de l'avancée des troubles mnésiques, plus d'envisager demain, plus d'anticipation, apathie (attendre qu'on lui dise quoi faire)."
+ },
+ {
+  "q": "Un groupe suppose :",
+  "opts": [
+   "Environ 3 personnes et plus, un but commun et une interdépendance",
+   "Au moins 20 personnes",
+   "L'absence totale de structure",
+   "Une homogénéité de métiers"
+  ],
+  "a": 0,
+  "ex": "Groupe restreint : ±3 personnes et plus, but commun, interdépendance (si un membre a un problème, tout le groupe est influencé), structuration formelle ET informelle, éléments solidarisants."
+ },
+ {
+  "q": "La pression de conformité dans un groupe :",
+  "opts": [
+   "Processus social servant la cohésion mais pouvant masquer des dysfonctionnements",
+   "Est illégale en milieu hospitalier",
+   "Ne concerne jamais les équipes soignantes",
+   "Signifie un recrutement sélectif"
+  ],
+  "a": 0,
+  "ex": "La pression de conformité participe à la cohésion et au bon fonctionnement, mais elle peut étouffer la parole : c'est un point de vigilance clinique."
+ },
+ {
+  "q": "Parmi les 7 critères de bon fonctionnement d'une équipe :",
+  "opts": [
+   "Leadership simple et démocratique qui valorise chacun",
+   "Leadership autoritaire et centralisé",
+   "Absence de règles écrites",
+   "La compétition interne permanente"
+  ],
+  "a": 0,
+  "ex": "Cadre/objectifs/missions définis, leadership démocratique valorisant chacun, valeurs partagées, membres stables (sentiment d'appartenance), bonnes relations valorisées, communication chaleureuse et fonctionnelle, pression de conformité encadrée."
+ },
+ {
+  "q": "Un trouble de la production ou de la compréhension du langage s'appelle :",
+  "opts": [
+   "Aphasie",
+   "Apraxie",
+   "Aboulie",
+   "Agnosie"
+  ],
+  "a": 0,
+  "ex": "Aphasie = langage ; apraxie = gestes ; anosognosie = conscience des troubles. Ces suffixes en « a- » sont à ne pas confondre."
+ }
+];
+var cur=0, score=0, answered=false, catScores={};
+function esc(s){ return s.replace(/</g,"&lt;"); }
+function render(){
+  answered=false;
+  if(cur>=QUESTIONS.length){ finish(); return; }
+  const Q=QUESTIONS[cur];
+  document.getElementById('quiz').innerHTML='<div class="card"><div class="meta"><span class="qnum">Q'+(cur+1)+'/'+QUESTIONS.length+'</span><span>Score: '+score+'</span></div><h2 class="q">'+esc(Q.q)+'</h2>'+Q.opts.map((o,i)=>'<button class="opt" id="opt'+i+'" onclick="pick('+i+')">'+esc(o)+'</button>').join('')+'<div class="expl" id="expl"></div><div style="margin-top:14px;text-align:right;"><button class="btn hidden" id="next" onclick="next()">Suivante →</button></div></div>';
+}
+function pick(i){
+  if(answered) return; answered=true;
+  const Q=QUESTIONS[cur];
+  for(let k=0;k<Q.opts.length;k++){ const b=document.getElementById('opt'+k); b.disabled=true; if(k===Q.a) b.classList.add('correct'); }
+  if(i!==Q.a){ document.getElementById('opt'+i).classList.add('wrong'); } else { score++; catScores[cur]=true; }
+  const ex=document.getElementById('expl');
+  ex.textContent=(i===Q.a?"✅ Correct — ":"❌ Non — ")+Q.ex;
+  ex.classList.add('show');
+  document.getElementById('next').classList.remove('hidden');
+}
+function next(){ cur++; render(); }
+function finish(){
+  document.getElementById('quiz').classList.add('hidden');
+  const r=document.getElementById('result'); r.classList.remove('hidden');
+  document.getElementById('score').textContent=score+'/'+QUESTIONS.length;
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let lbl,adv;
+  if(pct>=90){ lbl="Niveau partiel validé — excellent."; adv="Très bien : groupes, rôles et troubles cognitifs sont acquis. Tu peux cibler les cas cliniques."; }
+  else if(pct>=70){ lbl="Solide — quelques pièges à revoir."; adv="Relis le tableau des rôles (déviant/bouc émissaire/opposant/populaire) : ce sont des distinctions très piégeuses."; }
+  else if(pct>=50){ lbl="Fragmentaire — fiche à relire avant de retenter."; adv="Reprends la fiche en commençant par les définitions cognitive (amnésie/apraxie/aphasie), puis les rôles de groupe."; }
+  else { lbl="Risque d'échec — reprends le cours pas à pas."; adv="Reprends le cours pas à pas avec la fiche : définitions cognitives d'abord, rôles de groupe ensuite, équipe HAS enfin."; }
+  document.getElementById('scorelbl').textContent=lbl;
+  document.getElementById('advice').innerHTML="<strong>Conseil :</strong> "+adv;
+  document.getElementById('bars').innerHTML=QUESTIONS.map((Q,i)=>'<div class="bar-row"><div class="bar-label">Q'+(i+1)+'</div><div class="bar-track"><div class="bar-fill" style="width:'+(catScores[i]?100:0)+'%"></div></div><span>'+(catScores[i]?'✔':'✘')+'</span></div>').join('');
+}
+render();
+</script>
+
+<script>
+(function(){
+  var QZ = "domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-2-sciences-humaines-et-sociales/cognition_groupes_equipes";
+  function save(score, total){
+    try {
+      var p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}');
+      var prev = p[QZ] || {};
+      p[QZ] = {best: Math.max(prev.best||0, score), last: score, total: total,
+               attempts: (prev.attempts||0)+1, done: score/total >= 0.5};
+      localStorage.setItem('ifsi_progress', JSON.stringify(p));
+    } catch(e){}
+  }
+  window.addEventListener('load', function(){
+    var _orig = window.finish;
+    if (typeof _orig !== 'function') return;
+    window.finish = function(){
+      _orig.apply(this, arguments);
+      try { save(window.score||0, (window.QUESTIONS&&window.QUESTIONS.length)||12); } catch(e){}
+    };
+  });
+})();
+</script>
+</body>
+</html>

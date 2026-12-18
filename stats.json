@@ -658,5 +658,49 @@
   "status": "DONE",
   "fiche": "fiches/domaine-c-prevention-et-promotion-de-la-sante/ue-c-1-sante-publique-promotion-de-la-sante-et-prevention-education-therapeutique/la-sante-mondiale-contexte-demographie-epidemiologie-mondialisation/",
   "quiz": "quiz/domaine-c-prevention-et-promotion-de-la-sante/ue-c-1-sante-publique-promotion-de-la-sante-et-prevention-education-therapeutique/la-sante-mondiale-contexte-demographie-epidemiologie-mondialisation/"
+ },
+ {
+  "module": "Introduction à la psychologie",
+  "domaine": "Domaine B « Pratiques cliniques infirmières, qualité et gestion des risques »",
+  "ue": "UE B.2 « Sciences humaines et sociales »",
+  "slug": "psychologie",
+  "dslug": "domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques",
+  "uslug": "ue-b-2-sciences-humaines-et-sociales",
+  "status": "DONE",
+  "fiche": "fiches/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-2-sciences-humaines-et-sociales/psychologie/",
+  "quiz": "quiz/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-2-sciences-humaines-et-sociales/psychologie/"
+ },
+ {
+  "module": "Famille, deuils et stress",
+  "domaine": "Domaine B « Pratiques cliniques infirmières, qualité et gestion des risques »",
+  "ue": "UE B.2 « Sciences humaines et sociales »",
+  "slug": "famille_deuils_stress",
+  "dslug": "domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques",
+  "uslug": "ue-b-2-sciences-humaines-et-sociales",
+  "status": "DONE",
+  "fiche": "fiches/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-2-sciences-humaines-et-sociales/famille_deuils_stress/",
+  "quiz": "quiz/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-2-sciences-humaines-et-sociales/famille_deuils_stress/"
+ },
+ {
+  "module": "Cognition, groupes et équipes de soins",
+  "domaine": "Domaine B « Pratiques cliniques infirmières, qualité et gestion des risques »",
+  "ue": "UE B.2 « Sciences humaines et sociales »",
+  "slug": "cognition_groupes_equipes",
+  "dslug": "domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques",
+  "uslug": "ue-b-2-sciences-humaines-et-sociales",
+  "status": "DONE",
+  "fiche": "fiches/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-2-sciences-humaines-et-sociales/cognition_groupes_equipes/",
+  "quiz": "quiz/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-2-sciences-humaines-et-sociales/cognition_groupes_equipes/"
+ },
+ {
+  "module": "Sociologie et interprofessionnalité",
+  "domaine": "Domaine B « Pratiques cliniques infirmières, qualité et gestion des risques »",
+  "ue": "UE B.2 « Sciences humaines et sociales »",
+  "slug": "sociologie_interprofessionnalite",
+  "dslug": "domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques",
+  "uslug": "ue-b-2-sciences-humaines-et-sociales",
+  "status": "DONE",
+  "fiche": "fiches/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-2-sciences-humaines-et-sociales/sociologie_interprofessionnalite/",
+  "quiz": "quiz/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-2-sciences-humaines-et-sociales/sociologie_interprofessionnalite/"
  }
 ]
