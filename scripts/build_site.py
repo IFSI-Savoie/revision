@@ -256,7 +256,7 @@ def main():
             os.makedirs(fd, exist_ok=True)
             fh = open(os.path.join(src_dir, fiches[0]), encoding="utf-8").read()
             if "</head>" in fh:
-                fh = fh.replace("</head>", JS_TRACK % json.dumps(WORKER_URL) + "\n</head>", 1)
+                fh = fh.replace("</head>", "<script>" + JS_TRACK % json.dumps(WORKER_URL) + "</script>\n</head>", 1)
             open(os.path.join(fd, "index.html"), "w", encoding="utf-8").write(fh)
             entry["fiche"] = "fiches/%s/%s/%s/" % (entry["dslug"], entry["uslug"], entry["slug"])
         if quizs:
@@ -264,7 +264,7 @@ def main():
             html = open(os.path.join(src_dir, quizs[0]), encoding="utf-8").read()
             html = html.replace("let cur=0, score=0", "var cur=0, score=0")
             html = html.replace("const QUESTIONS =", "var QUESTIONS =", 1)
-            inject = JS_TRACK % json.dumps(WORKER_URL) + "\n" + QUIZ_INJECT % json.dumps(entry["slug"])
+            inject = "<script>" + JS_TRACK % json.dumps(WORKER_URL) + "</script>\n" + QUIZ_INJECT % json.dumps(entry["slug"])
             html = html.replace("</head>", inject + "\n</head>", 1)
             open(os.path.join(qd, "index.html"), "w", encoding="utf-8").write(html)
             entry["quiz"] = "quiz/%s/%s/%s/" % (entry["dslug"], entry["uslug"], entry["slug"])
