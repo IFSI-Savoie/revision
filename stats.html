@@ -79,7 +79,7 @@ window.IFSI_WORKER_URL = "https://ifsi-stats-worker.ifsi-savoie.workers.dev";
   <div class='card'><h2>Fréquentation des domaines (visites, 30 derniers jours)</h2>
     <table><thead><tr><th>Domaine</th><th>Visites</th><th style="width:35%">&nbsp;</th></tr></thead>
     <tbody id='domains'></tbody></table>
-    <p class="empty" id='dom-empty' style="display:none">Pas encore de données.</p>
+    <p class="empty" id='domains-empty' style="display:none">Pas encore de données.</p>
   </div>
 
   <div class='card'><h2>Vos visites — compteur local</h2>
@@ -105,7 +105,7 @@ window.IFSI_WORKER_URL = "https://ifsi-stats-worker.ifsi-savoie.workers.dev";
   var ENDPOINT = window.IFSI_WORKER_URL ? window.IFSI_WORKER_URL + '/stats' : 'analytics.json';
   fetch(ENDPOINT).then(function(r){ return r.ok ? r.json() : null; }).then(function(s){
     if (!s) { document.getElementById('top-empty').style.display='block';
-              document.getElementById('dom-empty').style.display='block'; return; }
+              document.getElementById('domains-empty').style.display='block'; return; }
     document.getElementById('k-visits').textContent = fmt(s.visits_7d);
     document.getElementById('k-pageviews').textContent = fmt(s.pageviews_7d);
     document.getElementById('k-today').textContent = fmt(s.visits_today);
@@ -114,7 +114,7 @@ window.IFSI_WORKER_URL = "https://ifsi-stats-worker.ifsi-savoie.workers.dev";
     fillBars('domains', s.domains, function(x){ return [x.name, x.visits]; });
   }).catch(function(){
     document.getElementById('top-empty').style.display='block';
-    document.getElementById('dom-empty').style.display='block';
+    document.getElementById('domains-empty').style.display='block';
   });
 
   /* Tableau « Vos visites » */
