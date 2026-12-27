@@ -8,7 +8,8 @@
   "uslug": "ue-a-1-fondements-des-sciences-infirmieres-et-raisonnement-clinique",
   "status": "DONE",
   "fiche": "fiches/domaine-a-sciences-infirmieres-et-raisonnement-clinique/ue-a-1-fondements-des-sciences-infirmieres-et-raisonnement-clinique/ressources-pedagogiques-du-semestre-1/",
-  "quiz": "quiz/domaine-a-sciences-infirmieres-et-raisonnement-clinique/ue-a-1-fondements-des-sciences-infirmieres-et-raisonnement-clinique/ressources-pedagogiques-du-semestre-1/"
+  "quiz": "quiz/domaine-a-sciences-infirmieres-et-raisonnement-clinique/ue-a-1-fondements-des-sciences-infirmieres-et-raisonnement-clinique/ressources-pedagogiques-du-semestre-1/",
+  "key": "ue-a-1-ressources-pedagogiques-du-semestre-1"
  },
  {
   "module": "De la réflexion sur les valeurs à l'émergence d'une éthique professionnelle - J.Soustre",
@@ -41,7 +42,8 @@
   "uslug": "ue-a-2-legislation-deontologie-ethique",
   "status": "DONE",
   "fiche": "fiches/domaine-a-sciences-infirmieres-et-raisonnement-clinique/ue-a-2-legislation-deontologie-ethique/ressources-pedagogiques-du-semestre-1/",
-  "quiz": "quiz/domaine-a-sciences-infirmieres-et-raisonnement-clinique/ue-a-2-legislation-deontologie-ethique/ressources-pedagogiques-du-semestre-1/"
+  "quiz": "quiz/domaine-a-sciences-infirmieres-et-raisonnement-clinique/ue-a-2-legislation-deontologie-ethique/ressources-pedagogiques-du-semestre-1/",
+  "key": "ue-a-2-ressources-pedagogiques-du-semestre-1"
  },
  {
   "module": "Antiarythmiques",
@@ -338,7 +340,8 @@
   "uslug": "ue-b-1-sciences-biomedicales",
   "status": "DONE",
   "fiche": "fiches/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-1-sciences-biomedicales/ressources-pedagogiques-du-semestre-1/",
-  "quiz": "quiz/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-1-sciences-biomedicales/ressources-pedagogiques-du-semestre-1/"
+  "quiz": "quiz/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-1-sciences-biomedicales/ressources-pedagogiques-du-semestre-1/",
+  "key": "ue-b-1-ressources-pedagogiques-du-semestre-1"
  },
  {
   "module": "Système Neurologie",

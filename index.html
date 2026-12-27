@@ -91,7 +91,7 @@ fetch('stats.json').then(r=>r.json()).then(function(cat){
   var p; try { p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}'); } catch(e){ p={}; }
   var done = 0;
   cat.forEach(function(m){
-    var q = p[m.slug], read = p['__read__'+m.slug];
+    var k = m.key || m.slug; var q = p[k], read = p['__read__'+k];
     if ((q && q.done) || read) done++;
   });
   var pct = Math.round(done/cat.length*100);

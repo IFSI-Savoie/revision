@@ -133,7 +133,7 @@ fetch('stats.json').then(r=>r.json()).then(function(cat){
   var p; try { p = JSON.parse(localStorage.getItem('ifsi_progress')||'{}'); } catch(e){ p={}; }
   var done = 0;
   cat.forEach(function(m){
-    var q = p[m.slug], read = p['__read__'+m.slug];
+    var k = m.key || m.slug; var q = p[k], read = p['__read__'+k];
     if ((q && q.done) || read) done++;
   });
   var pct = Math.round(done/cat.length*100);
@@ -163,6 +163,25 @@ document.getElementById('markBtn').onclick = function(){
 };
 refresh();"""
 
+
+def progress_keys(mods):
+    """Clé localStorage par module : le slug, sauf collision entre modules.
+
+    Deux modules de même nom (ex. « Ressources pédagogiques du semestre 1 »
+    présent dans 3 UE) partageaient le même slug et donc la même progression.
+    Dans ce cas la clé est préfixée par l'UE.
+    """
+    from collections import Counter
+    def key_parts(m):
+        parts = [x for x in m["relpath"].split("/") if x.strip()]
+        return (slug(parts[0]), slug(parts[1]) if len(parts) > 1 else "sans-ue", slug(m["module"]))
+    cnt = Counter(k[2] for k in (key_parts(m) for m in mods))
+    out = {}
+    for m in mods:
+        ds, us, sl = key_parts(m)
+        out[(ds, us, sl)] = (us.split("-")[0] + "-" + us.split("-")[1] + "-" + us.split("-")[2] + "-" + sl) if cnt[sl] > 1 else sl
+    return out
+
 def home_page(domains):
     body = ["<header><h1><a href='index.html'>Révisions IFSI</a></h1>",
             "<p>Fiches et quiz de révision — Cours 2026-2029</p></header>",
@@ -188,7 +207,7 @@ def ue_page(domains):
                     "<div class='crumb'><a href='%sindex.html'>Accueil</a> › %s</div>" % (root, esc(d)),                    "<nav class='cards'><div class='domain'>"]
             for m in mods:
                 body.append("<a class='row' href='%s/index.html'>%s<span class='badge todo' data-slug='%s'>?</span></a>"
-                            % (slug(m["module"]), esc(m["module"]), m["slug"]))
+                            % (slug(m["module"]), esc(m["module"]), m.get("key") or m["slug"]))
             body.append("</div></nav>")
             js = """
 fetch('../../stats.json').then(r=>r.json()).then(function(cat){
@@ -218,7 +237,7 @@ def module_page(m):
         body.append("<a class='link-card' href='%sindex.html'><h2>Quiz</h2><p>12 questions difficiles avec explication des pièges. Le score s'enregistre automatiquement.</p></a>" % (root + m["quiz"]))
     body.append("</div><a class='up' href='%s%s/%s/index.html'>Retour à l'UE</a>"
                 % (root, m["dslug"], m["uslug"]))
-    return PAGE % (m["module"], STYLE, "\n".join(body), "", JS_TRACK % json.dumps(WORKER_URL) + "\n" + JS_MODULE % json.dumps(m["slug"]))
+    return PAGE % (m["module"], STYLE, "\n".join(body), "", JS_TRACK % json.dumps(WORKER_URL) + "\n" + JS_MODULE % json.dumps(m.get("key") or m["slug"]))
 
 def init_analytics():
     """Crée/réinitialise analytics.json (instantané vide si première publication)."""
@@ -236,6 +255,7 @@ def main():
         os.makedirs(os.path.join(SITE, sub))
     status = json.load(open(STATUS))
     mods = status if isinstance(status, list) else status.get("modules", status)
+    keys = progress_keys(mods)
     catalog, skipped, domains = [], [], {}
     for m in mods:
         src_dir = os.path.join(DRIVE, m["relpath"])
@@ -250,6 +270,9 @@ def main():
                  "slug": slug(m["module"]), "dslug": slug(parts[0]),
                  "uslug": slug(parts[1]) if len(parts) > 1 else "sans-ue",
                  "status": m.get("status", ""), "fiche": None, "quiz": None}
+        _k = keys.get((entry["dslug"], entry["uslug"], entry["slug"]))
+        if _k and _k != entry["slug"]:
+            entry["key"] = _k
         fd = os.path.join(SITE, "fiches", entry["dslug"], entry["uslug"], entry["slug"])
         qd = os.path.join(SITE, "quiz", entry["dslug"], entry["uslug"], entry["slug"])
         if fiches:
@@ -264,7 +287,7 @@ def main():
             html = open(os.path.join(src_dir, quizs[0]), encoding="utf-8").read()
             html = html.replace("let cur=0, score=0", "var cur=0, score=0")
             html = html.replace("const QUESTIONS =", "var QUESTIONS =", 1)
-            inject = "<script>" + JS_TRACK % json.dumps(WORKER_URL) + "</script>\n" + QUIZ_INJECT % json.dumps(entry["slug"])
+            inject = "<script>" + JS_TRACK % json.dumps(WORKER_URL) + "</script>\n" + QUIZ_INJECT % json.dumps(entry.get("key") or entry["slug"])
             html = html.replace("</head>", inject + "\n</head>", 1)
             open(os.path.join(qd, "index.html"), "w", encoding="utf-8").write(html)
             entry["quiz"] = "quiz/%s/%s/%s/" % (entry["dslug"], entry["uslug"], entry["slug"])
