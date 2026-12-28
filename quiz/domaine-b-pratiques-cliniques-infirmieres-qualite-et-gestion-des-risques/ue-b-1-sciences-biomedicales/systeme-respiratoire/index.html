@@ -145,7 +145,7 @@ var QUESTIONS = [
   { q:"Sous ventilation artificielle en pression positive, le débit inspiratoire est généré par :",
     opts:["La contraction du diaphragme du patient","L'augmentation de la pression appliquée au-dessus de la Patm","Une chute de la Palv obtenue par relâchement musculaire","Les intercostaux externes"],
     a:1, ex:"Logique inversée vs respiration spontanée : la machine AUGMENTE la Patm au-dessus de Palv, l'air entre, et c'est le volume qui déplace ensuite diaphragme et paroi thoracique." },
-  }];
+  ];
 var cur=0, score=0, answered=false, catScores={};
 function esc(s){ return s.replace(/</g,"&lt;"); }
 function render(){
@@ -157,7 +157,7 @@ function render(){
 function pick(i){
   if(answered) return; answered=true;
   const Q=QUESTIONS[cur];
-  for(let k=0;k<Q.opts.length;k++){ const b=document.getElementById('opt'+k'); b.disabled=true; if(k===Q.a) b.classList.add('correct'); }
+  for(let k=0;k<Q.opts.length;k++){ const b=document.getElementById('opt'+k); b.disabled=true; if(k===Q.a) b.classList.add('correct'); }
   if(i!==Q.a){ document.getElementById('opt'+i).classList.add('wrong'); } else { score++; catScores[cur]=true; }
   const ex=document.getElementById('expl');
   ex.textContent=(i===Q.a?"✅ Correct — ":"❌ Non — ")+Q.ex;

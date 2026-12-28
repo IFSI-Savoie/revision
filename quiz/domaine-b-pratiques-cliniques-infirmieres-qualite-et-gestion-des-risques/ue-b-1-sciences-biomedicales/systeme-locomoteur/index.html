@@ -157,7 +157,7 @@ function render(){
 function pick(i){
   if(answered) return; answered=true;
   const Q=QUESTIONS[cur];
-  for(let k=0;k<Q.opts.length;k++){ const b=document.getElementById('opt'+k'); b.disabled=true; if(k===Q.a) b.classList.add('correct'); }
+  for(let k=0;k<Q.opts.length;k++){ const b=document.getElementById('opt'+k); b.disabled=true; if(k===Q.a) b.classList.add('correct'); }
   if(i!==Q.a){ document.getElementById('opt'+i).classList.add('wrong'); } else { score++; catScores[cur]=true; }
   const ex=document.getElementById('expl');
   ex.textContent=(i===Q.a?"✅ Correct — ":"❌ Non — ")+Q.ex;
