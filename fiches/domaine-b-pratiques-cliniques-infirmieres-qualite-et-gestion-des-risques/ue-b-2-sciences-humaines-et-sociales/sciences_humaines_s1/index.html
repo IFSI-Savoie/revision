@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche — Sciences humaines et sociales — cours et travaux dirigés (semestre 1)</title>
+<style>
+  :root { --purple:#6d4aff; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; --accent:#e5b800; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); padding:24px 16px; }
+  .wrap { max-width:760px; margin:0 auto; }
+  header { text-align:center; margin-bottom:20px; }
+  header h1 { color:var(--purple); font-size:1.7rem; }
+  header p { color:var(--muted); margin-top:4px; font-size:.9rem; }
+  .card { background:var(--card); border-radius:16px; box-shadow:0 4px 18px rgba(109,74,255,.10); padding:22px; margin-bottom:16px; }
+  h2 { color:var(--purple); font-size:1.15rem; margin-bottom:12px; }
+  p, li { line-height:1.6; font-size:.97rem; }
+  ul { padding-left:22px; margin:8px 0; }
+  .story { background:#f3f1ff; border-left:4px solid var(--purple); padding:12px 14px; border-radius:8px; line-height:1.6; }
+  table { border-collapse:collapse; width:100%; margin:8px 0; }
+  th, td { border:1px solid #e3e0f5; padding:8px 12px; text-align:left; font-size:.93rem; }
+  th { background:#f3f1ff; color:var(--purple); }
+  .tip { background:#fffbe8; border-left:4px solid var(--accent); padding:10px 14px; border-radius:8px; margin:10px 0; font-size:.93rem; }
+  .memo ol { padding-left:22px; }
+  .memo li { margin-bottom:7px; }
+  .memo b { color:var(--purple); }
+  footer { text-align:center; color:var(--muted); font-size:.8rem; margin-top:18px; }
+  @media print { body { background:#fff; padding:0; } .card { box-shadow:none; border:1px solid #ddd; page-break-inside:avoid; } }
+</style>
+<script>
+var WORKER_URL = "https://ifsi-stats-worker.ifsi-savoie.workers.dev";
+(function(){
+  try {
+    var path = decodeURIComponent(location.pathname).replace(/^.*\/revision\//,'').replace(/index\.html$/,'').replace(/\/$/,'');
+    if (!path) path = '(accueil)';
+    if (path === 'stats') return;
+    var day = new Date().toISOString().slice(0,10);
+    var mine = {};
+    try { mine = JSON.parse(localStorage.getItem('ifsi_views')||'{}'); } catch(e){}
+    mine[path] = mine[path] ? { n: mine[path].n+1, last: day } : { n:1, last:day };
+    try { localStorage.setItem('ifsi_views', JSON.stringify(mine)); } catch(e){}
+    send(path, day);
+  } catch(e){}
+  function send(path, day){
+    var vid = null;
+    try { vid = localStorage.getItem('ifsi_vid'); } catch(e){}
+    if (!vid) {
+      vid = Math.random().toString(36).slice(2,10) + Math.random().toString(36).slice(2,10);
+      try { localStorage.setItem('ifsi_vid', vid); } catch(e){}
+    }
+    var payload = JSON.stringify({ path: path, visitorId: vid, day: day });
+    try {
+      navigator.sendBeacon && navigator.sendBeacon(WORKER_URL + '/visit', new Blob([payload], { type: 'application/json' }));
+    } catch(e) {
+      fetch(WORKER_URL + '/visit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(function(){});
+    }
+  }
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>📚 Fiche de révision — Sciences humaines et sociales — cours et travaux dirigés (semestre 1)</h1>
+    <p>Unité d'enseignement B.2 — Sciences humaines et sociales · cours magistraux de Guilaine Petit Barat, Sylvette Martinez et Émilie Granchamp, travaux dirigés de l'équipe pédagogique, référents de l'unité (institut de formation en soins infirmiers de Savoie, promotion 2029)</p>
+  </header>
+  <div class="card">
+    <h2>1 · L'histoire : pourquoi lire la personne, sa famille et son équipe</h2>
+<div class="story">
+<p><b>Pourquoi des sciences humaines en soins infirmiers ?</b> Prendre soin, ce n'est pas seulement exécuter un geste technique sur un corps : c'est rencontrer une personne qui a une histoire, une famille, des croyances, un groupe d'appartenance, une manière propre de réagir à la maladie et à la perte. L'unité B.2 donne les outils pour lire cette épaisseur humaine : la <b>psychologie</b> (ce qui se passe dans la tête et dans la relation), la <b>sociologie</b> (ce que le groupe, l'institution, les normes font à l'individu), et la méthode des <b>travaux dirigés</b> : partir d'une situation clinique, repérer, interpréter, proposer une intervention.</p>
+<p><b>Ce qui se transmet.</b> Côté psychologie : la psychologie comme discipline et ses six domaines, la psychométrie et les échelles, le développement de la personne de la naissance à la vieillesse, la psychologie de la santé (stress, coping, mécanismes de défense, résilience), le deuil. Côté sociologie : les concepts socles (fait social, socialisation, identité, statut et rôle, représentations sociales, stéréotypes et préjugés), la famille et ses dynamiques, la sociologie des professions et de l'organisation du travail, le handicap et les aidants. Côté groupes : la dynamique des groupes restreints et l'équipe de soins.</p>
+<p><b>Ce que les travaux dirigés ajoutent.</b> Les séances ne sont pas des résumés du cours : elles confrontent la théorie à des situations. Un résident en établissement d'hébergement pour personnes âgées dépendantes qui perd son épouse et dont on guette les larmes ; un chef d'équipe qui annule ses rendez-vous de bilan après l'annonce d'un cancer ; une fille qui répond à la place de sa mère de 82 ans ; un infirmier qui Range une patiente alcoolique « au fond du couloir » ; une infirmière qui transmet à l'aide-soignant, au médecin, à la cadre de santé et à la secrétaire. À chaque fois la même consigne : <b>remarquer</b>, <b>interpréter</b> avec les concepts, <b>intervenir</b>.</p>
+</div>
+  </div>
+  <div class="card">
+    <h2>2 · Psychologie, psychométrie et développement — les tableaux à connaître</h2>
+<table>
+<tr><th>Repère</th><th>Contenu à connaître</th></tr>
+<tr><td>La psychologie</td><td>Discipline scientifique des sciences humaines : faits psychiques, comportements, processus mentaux, chez l'individu et dans les groupes ; elle s'intéresse à l'individu sain comme malade</td></tr>
+<tr><td>Six domaines</td><td>Clinique (le cas individuel, « au lit du malade », entretien et tests) — neuropsychologie (cerveau et fonctions, lésions, maladies neurodégénératives) — psychopathologie (décrit, explique, classe les troubles mentaux) — psychologie de la santé (facteurs psychologiques et comportementaux sur la santé et la maladie) — psychologie du développement (de la naissance à la vieillesse) — psychologie sociale (influence, relations interpersonnelles, processus de groupe, représentations sociales)</td></tr>
+<tr><td>Les professionnels</td><td><b>Psychiatre</b> : médecin (bac + 6 puis spécialisation d'environ 4 ans) ; diagnostique, traite, <b>seul à prescrire des médicaments</b>. <b>Psychologue</b> : master (bac + 5) ; évalue, écoute, assure le suivi psychothérapeutique ; ne prescrit pas. <b>Psychométricien</b> : mesure en psychologie, tests standardisés (échelle d'estime de soi de Rosenberg). <b>Infirmier en santé mentale et psychiatrie</b> : formation renforcée en psychopathologie, entretiens infirmiers spécifiques, outils et méthodes psychothérapeutiques</td></tr>
+<tr><td>Psychométrie</td><td>Tests standardisés, auto- ou hétéro-administrés ; échelles citées : échelle hospitalière d'anxiété et de dépression, échelle de Hamilton (dépression, connaissances en psychopathologie requises), échelle de stress perçu, échelle de bien-être de l'Organisation mondiale de la santé, échelle d'estime de soi de Rosenberg. <b>Échelles indicatives, non diagnostiques</b> : toujours replacer le score dans le contexte de vie, l'histoire et la situation</td></tr>
+</table>
+<div class="tip">💡 Le piège du domaine : une échelle n'est ni un diagnostic ni un verdict — « l'évaluation psychologique aide à mieux comprendre une personne, mais ne doit jamais l'enfermer ».</div><table>
+<tr><th>Âge</th><th>Repères de développement</th></tr>
+<tr><td>0 – 18 mois</td><td>Motricité : tête et préhension 4 à 6 mois — position assise 8 mois — coordination visuo-manuelle 9 mois — quatre pattes 9 à 10 mois — marche 12 mois — course 15 mois. Langage : gazouillis 3 à 4 mois — syllabes 7 mois — premiers mots 9 à 10 mois — explosion du vocabulaire 18 mois. Piaget, stade sensori-moteur (0 à 2 ans) : permanence de l'objet, conduite intentionnelle. Freud : stade oral (0 à 1 an), stade anal (2 ans). Attachement (Bowlby) : succion, étreinte, sourire, cris et pleurs, poursuite visuelle ; figures d'attachement, attachement secure ou insécure (Ainsworth : évitant, résistant ou ambivalent). Winnicott : mère « suffisamment bonne », holding, handling, object presenting ; objet transitionnel</td></tr>
+<tr><td>2 – 12 ans</td><td>Piaget : stade pré-opératoire (2 à 7 ans), opérations concrètes (7 à 12 ans) ; assimilation, accommodation, équilibration ; pensée égocentrique, épreuve des trois montagnes ; théorie de l'esprit vers 4 à 5 ans. Langage : 20 mots à 2 ans, environ 2 500 mots à 6 ans. Freud : stade phallique (3 ans), complexe d'Œdipe (4 à 7 ans), période de latence. Apprentissages : conditionnement classique (Pavlov), conditionnement opérant (Skinner), imitation (Bandura, poupée Bobo). Styles éducatifs (Baumrind) : démocratique, autoritaire, indulgent et permissif, désengagé. Kohlberg : morale pré-conventionnelle, conventionnelle, post-conventionnelle</td></tr>
+<tr><td>Adolescence</td><td>Puberté vers 9 à 10 ans chez les filles, 12 ans chez les garçons, sur environ 6 ans. Piaget : opérations formelles (raisonnement hypothético-déductif). Cortex préfrontal immature jusqu'à environ 25 ans. Troubles dépressifs : 5 à 8 % des adolescents, 20 % des adolescents hospitalisés, 2 filles pour 1 garçon. Le temps passé en famille passe d'environ 35 % à 14 % entre la fin de l'enfance et le milieu de l'adolescence</td></tr>
+<tr><td>Adulte et personne âgée</td><td>Jeune adulte 20 à 40 ans, adulte mûr 40 à 65 ans, personne âgée à partir de 65 ans. Intelligence fluide et intelligence cristallisée (Cattell) ; personnalité : modèle des cinq facteurs (Big Five) — extraversion, agréabilité, conscience, névrosisme, ouverture. Maslow et les quatorze besoins de Virginia Henderson. Système familial : frontière, auto-organisation, homéostasie. Crise : « tournant, période cruciale de vulnérabilité accrue et de potentialité accentuée » (Erikson)</td></tr>
+</table>
+  </div>
+  <div class="card">
+    <h2>3 · Stress, coping, deuil — le tableau des modèles</h2>
+<table>
+<tr><th>Concept</th><th>À retenir</th></tr>
+<tr><td>Stress (Selye)</td><td>« Réponse de l'organisme à toute sollicitation qui lui est faite » ; réaction non spécifique (le même mécanisme quel que soit le stresseur), libération de cortisol. Trois phases : alarme, résistance, épuisement. Bon stress (eustress) : positif, court, fonction d'alerte ; mauvais stress (distress) : négatif, chronique. Distinguer le stress réel de l'événement et le stress perçu (échelle de stress perçu, Cohen et coll.)</td></tr>
+<tr><td>Modèle bio-psycho-social</td><td>La santé et la maladie se lisent à trois niveaux : biologique, psychologique, social — en interaction</td></tr>
+<tr><td>Deuil (Kübler-Ross)</td><td>Choc ou déni — colère — marchandage — tristesse ou dépression — acceptation et reconstruction. Phases <b>non linéaires</b>, avec allers-retours, pas forcément toutes traversées. Le déni est un mécanisme de défense inconscient et involontaire, normal et adaptatif s'il est bref, pathologique s'il dure</td></tr>
+<tr><td>Deuil (Worden)</td><td>Quatre tâches actives : (I) accepter la réalité de la perte — (II) traverser la douleur du deuil — (III) s'adapter au milieu d'où le défunt est absent — (IV) réinvestir la vie tout en maintenant un lien avec le défunt</td></tr>
+<tr><td>Deuil normal, compliqué, pathologique</td><td>Deuil <b>compliqué ou prolongé</b> (trouble du deuil prolongé, DSM-5-TR) : réaction persistante et intense <b>au-delà de 12 mois</b>, souffrance quotidienne invalidante, altération durable du fonctionnement social et professionnel. Deuil <b>pathologique</b> : manifestations psychiatriques (troubles anxieux, syndrome dépressif caractérisé, syndrome de stress post-traumatique). Le deuil normal dure 1 à 2 ans</td></tr>
+<tr><td>Coping (Lazarus et Folkman)</td><td>« Faire face » : moyens cognitifs et comportementaux pour modérer, gérer, tolérer, résoudre une situation stressante. Trois grandes catégories : coping centré sur le problème (favorable), coping centré sur les émotions (favorable), coping d'évitement (inefficace, voire délétère à long terme). La <b>résilience</b> (Cyrulnik) n'est pas l'absence de douleur, c'est la capacité à traverser l'épreuve et à se reconstruire ; facteurs individuels, familiaux, socio-environnementaux</td></tr>
+<tr><td>Mécanismes de défense</td><td>Processus psychiques <b>inconscients et automatiques</b> qui protègent du conflit émotionnel : le déni en est l'exemple princeps (déni de grossesse ; un patient récemment diagnostiqué affirme que les résultats sont faux). Normaux s'ils permettent l'adaptation, pathologiques s'ils désadaptent</td></tr>
+</table>
+  </div>
+  <div class="card">
+    <h2>4 · Groupes, équipes et sociologie — le tableau des concepts</h2>
+<table>
+<tr><th>Concept</th><th>À retenir</th></tr>
+<tr><td>Groupe restreint (primaire)</td><td>Trois personnes au moins, but commun, interdépendance, structuration, éléments solidarisants (buts, sentiment d'appartenance, codes, valeurs), structure formelle <b>et</b> informelle, dynamique propre. Types : groupe naturel (la famille), artificiel ou occasionnel, durable ou persistant. À distinguer de la foule, du groupe secondaire (hôpital, entreprise) et du groupement (syndicat, association)</td></tr>
+<tr><td>Étapes de la vie d'un groupe</td><td>Formation (apprendre à se connaître) — lancement ou « storming » (individualités, conflits, sous-groupes) — régularisation (normes, codes) — exécution (homéostasie, travail efficace) — clôture (séparation)</td></tr>
+<tr><td>Rôles</td><td>Leader (autorité, moteur du groupe ; fonctions : organisation, valeurs, cohésion, représentation) — suiveurs — populaire (apprécié, sans autorité) — étranger (de passage, ne s'intégrera jamais complètement : l'étudiant en stage) — nouveau (arrive dans un groupe formé, doit se conformer avant d'exister) — déviant (s'individualise, subit la pression de conformité) — opposant (contradicteur, pas déviant pour autant) — bouc émissaire (tenu responsable de tous les dysfonctionnements, révélateur de conflits sous-jacents)</td></tr>
+<tr><td>Influence</td><td>Pression de conformité : processus inconscient par lequel un membre adopte l'idéologie, les normes et le fonctionnement du groupe ; but stratégique (solidarité) et but psychologique (sécurité, appartenance, approbation)</td></tr>
+<tr><td>Équipe de soins (Haute Autorité de santé)</td><td>« Un groupe de professionnels qui s'engagent à travailler ensemble autour d'un projet commun centré sur le patient », avec des compétences complémentaires dont le patient a besoin. La plupart des événements indésirables liés à des erreurs dans les soins sont dus à un mauvais fonctionnement d'équipe</td></tr>
+<tr><td>Sociologie — concepts socles</td><td><b>Fait social</b> (Durkheim) : extériorité, contrainte, inévitabilité. <b>Socialisation</b> : intériorisation des normes, valeurs, rôles. <b>Identité</b> (Dubar) : identité pour soi et identité pour autrui ; identité professionnelle construite par le métier, le groupe, l'entreprise. <b>Statut</b> (position, plutôt statique) et <b>rôle</b> (comportement attendu). <b>Représentations sociales</b> (Jodelet) : noyau central peu variable et système périphérique souple ; quatre fonctions : savoir, identité, orientation, justification</td></tr>
+<tr><td>Stéréotype, préjugé, discrimination</td><td><b>Stéréotype</b> (Leyens) : croyance partagée sur les caractéristiques d'un groupe, jugement catégoriel, peut être positif, neutre ou négatif. <b>Préjugé</b> (Allport) : attitude, souvent négative et irrationnelle, chargée affectivement, jugement de valeur. <b>Discrimination</b> : ne pas traiter de la même façon quelqu'un du fait des stéréotypes et des préjugés. <b>Stigmatisation</b> : exclusion d'un groupe jugé différent de la norme. <b>Âgisme</b> (Robert Butler, fin des années 1960) ; <b>grossophobie</b> ; <b>jeunisme</b></td></tr>
+<tr><td>Organisation du travail</td><td><b>Division du travail</b> : qui fait quoi. <b>Délégation</b> : transfert d'activités d'un professionnel à un autre, avec responsabilité. <b>Coordination</b> : articulation des interventions autour du patient (transmissions, réunions, dossier partagé). <b>Coopération</b> : professionnels interdépendants qui ajustent mutuellement leurs actions, chacun selon son rôle et ses compétences. <b>Hiérarchie</b> : autorité verticale, chaque subordonné obéit et rend des comptes à son supérieur</td></tr>
+<tr><td>Collaboration interprofessionnelle</td><td>Collaboration <b>intentionnelle, structurée</b>, entre professionnels de <b>différentes disciplines</b>, centrée sur les besoins du patient. Bases : connaître son rôle et son champ de compétences, connaître le champ des autres, décider dans les limites de ses fonctions, respect mutuel, communication, objectif commun. Référentiel 2026 : domaine D et compétence 9 (coopération), transversalement domaines A et C</td></tr>
+<tr><td>Handicap et aidants</td><td>Définition : limitation d'activité ou restriction de participation à la vie en société subie dans son environnement, en raison d'une altération substantielle, durable ou définitive d'une ou plusieurs fonctions. Six catégories. Handicaps invisibles : autisme, trouble déficit de l'attention avec ou sans hyperactivité, accident vasculaire cérébral, maladies neurodégénératives (sclérose en plaques, maladie de Charcot, maladie de Parkinson). L'aidant est accueilli et concerté, avec l'accord du patient ; l'hospitalisation peut être un répit</td></tr>
+</table>
+  </div>
+  <div class="card">
+    <h2>5 · Zoom 1 — Travail dirigé : le deuil de M. Dupont, phase par phase</h2>
+<p><b>Le deuil, exercice d'application : M. Dupont (situation clinique n° 1).</b> M. Marcel Dupont, 78 ans, résident en établissement d'hébergement pour personnes âgées dépendantes depuis 12 mois, en fauteuil roulant après une fracture du bassin ; son épouse, elle-même atteinte de la maladie de Parkinson, est décédée d'un accident vasculaire cérébral massif 48 heures après son admission, sans qu'il ait pu la revoir. Le décès lui est annoncé par le médecin coordonnateur, en présence de l'infirmière et de sa fille aînée.</p>
+<ul>
+<li><b>Premier jour</b> — « il ne pleure pas », « vous avez appelé ma femme, elle viendra aujourd'hui ? », « ta mère est juste fatiguée » : <b>déni</b>. Le déni se situe après le décès, il est <b>involontaire</b> et protecteur ; il dure de quelques minutes à quelques jours — au-delà, cela signe une perturbation importante du processus de deuil.</li>
+<li><b>Le mois suivant</b> — « pourquoi vous ne m'avez pas laissé la voir ? », refus des soins, plateau renversé, cris : <b>colère</b>. La perte est vécue comme une injustice, le sujet cherche un responsable.</li>
+<li><b>Plus tard</b> — « mon Dieu, fais qu'elle revienne, je ferai tout ce que tu veux », « si j'avais fait plus attention » : <b>marchandage</b>. On tente d'annuler la perte, on retarde la douleur.</li>
+<li><b>Les mois suivants</b> — pleurs, repli, « sans elle je ne suis plus rien », appétit et sommeil perturbés, isolement : <b>tristesse</b>, la phase souvent la plus longue ; répercussions somatiques fréquentes. À noter : la dépression du deuil est une réaction normale et attendue — elle ne doit pas être confondue d'emblée avec une dépression pathologique.</li>
+<li><b>Aucun élément</b> de la vignette ne permet d'interpréter l'<b>acceptation et la reconstruction</b> : le corrigé le dit explicitement.</li>
+</ul>
+<p><b>Le piège conceptuel.</b> Le modèle de Kübler-Ross n'est <b>pas prescriptif ni linéaire</b> : les réactions dépendent de la culture, de la personnalité, de la nature de l'attachement, du contexte de la perte (attendue ou accidentelle), des pertes antérieures. Le modèle sert à repérer et comprendre les réactions typiques, prévoir les besoins de soutien, et repérer les écarts qui signeraient une problématique justifiant une prise en charge spécialisée.</p>
+<p><b>Le deuil ne se résume pas à la mort.</b> On parle de deuil de la santé et de deuil de l'autonomie ; l'entrée en établissement est décrite comme un deuil à faire : perte du domicile et du « chez-soi », perte d'intimité et de vie privée, perte de liberté et d'autodétermination, perte des rôles sociaux et du statut. Le décès d'un conjoint affectivement investi est l'un des événements de vie les plus stressants (travaux de Holmes et Rahe).</p>
+<p><b>Intervenir avec Worden :</b> tâche I (accepter la réalité) — accepter le choc et le déni transitoires, respecter le rythme, rester disponible, impliquer l'entourage, proposer de voir le défunt ou de préparer les formalités et les pratiques culturelles ; tâche II (traverser la douleur) — favoriser la verbalisation des émotions, offrir un espace empathique et sécurisé pour les pleurs, la colère, la culpabilité ; tâche III (s'adapter) — encourager la verbalisation des souvenirs et des peurs de l'avenir, aider à identifier les stratégies efficaces, fixer des objectifs réalistes ; tâche IV (réinvestir) — soutenir l'évolution tout en restant vigilant aux signes de deuil compliqué.</p>
+  </div>
+  <div class="card">
+    <h2>6 · Zoom 2 — Travail dirigé : coping de M. Marin, le faux déni</h2>
+<p><b>Le piège du « déni » : M. Marin (situation clinique n° 2).</b> M. Jules Marin, 52 ans, chef d'équipe, refuse de parler de son diagnostic de cancer bronchique, dit « je n'ai pas le temps de m'occuper de ça maintenant », a annulé deux rendez-vous de bilan et se surcharge de travail. Le corrigé du travail dirigé est explicite : <b>ce n'est pas un mécanisme de défense appelé « déni »</b>, car le déni est <b>inconscient et involontaire</b>. Ici le patient sait qu'il a un diagnostic de cancer (« le médecin a dit cancer ») et dit être angoissé : il s'agit de <b>stratégies d'évitement</b> (coping passif) — minimisation, refus de parler, annulation des rendez-vous, surcharge de travail.</p>
+<p><b>Ce que le coping d'évitement peut coûter.</b> Une protection psychique transitoire est compréhensible dans les premiers temps de l'annonce ; mais s'il persiste ou empêche le patient de s'informer, de suivre un traitement ou d'obtenir du soutien, il expose à un retard de prise en charge, une perte de chance de guérison, un risque de non-observance, un isolement social et une aggravation de la détresse psychologique. Les stratégies favorables sont le coping centré sur le problème (se renseigner sur le programme thérapeutique, planifier le début du traitement, poser des questions) et le coping centré sur l'émotion (accepter de parler du diagnostic pour verbaliser, évoquer son angoisse pour obtenir des conseils et des méthodes).</p>
+<p><b>Le parallèle à connaître :</b> les stratégies de coping sont l'ensemble des moyens cognitifs et comportementaux qu'un individu mobilise pour modérer, gérer, tolérer, résoudre une situation stressante ; le patient n'est pas passif face à la maladie. L'enjeu du soignant est de repérer, comprendre et accompagner ces mécanismes, et de soutenir l'émergence de stratégies plus favorables en respectant la singularité de chacun.</p>
+  </div>
+  <div class="card">
+    <h2>7 · Zoom 3 — Travail dirigé : stéréotypes, préjugés et discrimination en soins</h2>
+<p><b>Stéréotype, préjugé, discrimination : Mme Martin (situation clinique n° 1 du travail dirigé « dynamiques familiales »).</b> Mme Martin a 82 ans, aucun déficit cognitif, est hospitalisée pour une déshydratation. Sa fille Sophie, 55 ans, cadre supérieure, « a l'habitude de gérer » sa mère et interrompt systématiquement les réponses de sa mère : « les informations médicales c'est trop compliqué. Ma mère ne va rien comprendre, elle est trop âgée ». Mme Martin baisse les yeux et murmure : « je comprends très bien, je peux répondre moi-même ». Sophie refuse de sortir de la chambre : « elle a besoin de moi ».</p>
+<ul>
+<li><b>Le stéréotype</b> est ici <b>lié à l'âge</b> (âgisme) : « trop âgée pour comprendre » est un jugement catégoriel sur un groupe, pas sur cette patiente-là — alors que le contexte précise qu'elle n'a aucun déficit cognitif.</li>
+<li><b>Le préjugé</b> est l'attitude qui en découle, chargée affectivement ; il est propre à chaque individu et l'on peut décider d'agir en fonction ou pas de ses préjugés — d'où la possibilité de les travailler.</li>
+<li><b>L'intervention soignante</b> consiste à s'adresser à la patiente elle-même, à respecter son autonomie de réponse, et à réintégrer la fille sans la disqualifier : expliciter la place de chacun, proposer un temps d'échange, rappeler les droits du patient.</li>
+</ul>
+<p><b>Le stéréotype qui tue : Mme Dubois (situation clinique n° 2).</b> Mme Dubois, 52 ans, douleurs abdominales intenses, échelle visuelle analogique à 8 sur 10, agitée. L'infirmier repère « des signes d'éthylisme chronique » et projette ses expériences passées : patients « non fiables », « peu coopératifs voire agressifs », « responsables de leur état ». Il adopte une attitude froide, pose peu de questions, note « patiente éthylique, probablement en manque », décide de ne pas administrer d'antalgiques — « elle exagère ses douleurs pour obtenir des médicaments » — et la place au fond du couloir. Une heure plus tard : pancréatite aiguë sévère.</p>
+<p><b>Le mécanisme est le même que dans le cours :</b> stéréotype (croyance sur un groupe) → préjugé (attitude négative) → discrimination (ne pas traiter de la même façon) → stigmatisation (exclusion). Le cours rappelle que ces attitudes « contribuent à des inégalités dans les prises en soins » et vont à l'encontre du code de déontologie, qui impose le devoir de non-discrimination. Le point clé : si l'on ne peut pas empêcher l'existence des stéréotypes — nous sommes nous-mêmes le produit d'une socialisation —, il est possible d'agir sur ses propres préjugés dès lors qu'on en a conscience.</p>
+<p><b>Quelques faits du cours à citer :</b> moins de 1 % des crimes sont commis par des personnes atteintes de troubles graves de santé mentale, qui ont environ 12 fois plus de risques d'être victimes d'un crime violent et 140 fois plus de risques d'être victimes de vols ; 90 % des suicides sont associés aux troubles psychiques. Les infirmières ayant moins de six ans d'expérience montrent davantage d'attitudes négatives envers les patients obèses.</p>
+  </div>
+  <div class="card">
+    <h2>8 · Zoom 4 — Travail dirigé : la sociologie d'un temps d'échange ordinaire</h2>
+<p><b>Lire une situation de travail avec la sociologie des professions : le temps d'échange de 9 h 30 (travail dirigé « sociologie des professions »).</b> L'infirmière Sarah demande à Karim, aide-soignant, de s'occuper de Mme Lefèvre — toilette et habillage — pendant qu'elle repique un bilan sanguin. Karim signale que la patiente avait mal au dos la nuit ; Sarah lui demande de vérifier pendant la toilette si la douleur est positionnelle ou au mouvement, de transmettre, et d'appeler immédiatement en cas de rougeur ou de douleur aiguë. Karim répond à Mme Lefèvre sur l'éventualité d'un retour à domicile : « je la note, je vais en parler à Sarah, elle verra avec le médecin et l'assistante sociale ». Le médecin, qui a décalé sa visite, demande un point sur les documents de sortie. Sarah fait les macrocibles, voit la secrétaire, informe la cadre de santé, qui verra le service de gestion des lits. Le médecin dit : « dites à la cadre de contacter l'assistante sociale ».</p>
+<ul>
+<li><b>Division du travail</b> : qui fait quoi — soins techniques (bilan), soins de base (toilette), coordination, administration (secrétariat), gestion des lits (cadre).</li>
+<li><b>Délégation</b> : confier un soin en transférant avec lui une part de responsabilité, avec des critères d'alerte explicites (« si tu repères une rougeur ou une douleur aiguë, tu m'appelles immédiatement »).</li>
+<li><b>Coordination</b> : transmissions, réunions, dossier partagé — sans elles, le mal de dos de Mme Lefèvre ne remonte pas au médecin le matin même.</li>
+<li><b>Hiérarchie</b> : autorité verticale ; le médecin dit qui doit appeler qui ; la cadre relaie vers le service de gestion des lits.</li>
+<li><b>Règles formelles</b> : protocoles de service, documents de sortie à préparer. <b>Règles informelles</b> : habitudes de service, transmission orale de couloir, ton employé.</li>
+</ul>
+<p><b>La dynamique des groupes appliquée à l'équipe.</b> Le travail dirigé « dynamique des groupes » ne distribue pas de feuille : il passe par un exercice de 30 minutes — « la survie » — puis une mise en commun avec questionnaire et un apport théorique sur la transférabilité à l'équipe de soins. Les critères d'une équipe qui fonctionne bien : cadre, objectif, missions claires et corrélées aux aptitudes ; chef qui remplit ses rôles avec un leadership souple et démocratique ; valeurs partagées ; communication souple, fonctionnelle et chaleureuse où chacun a la parole ; membres stables, solidaires, fort sentiment d'appartenance ; relations souples avec l'extérieur, équipe reconnue et valorisée ; phénomènes psychosociaux positifs. La question de l'étudiant en stage relève du rôle de <b>l'étranger</b> : il doit s'intégrer et trouver sa place pour le temps du stage, sans jamais être investi comme un membre du groupe à part entière.</p>
+  </div>
+  <div class="card memo">
+    <h2>9 · Impératifs par cœur 🧠</h2>
+    <ol>
+      <li><b>Six domaines</b> : clinique, neuropsychologie, psychopathologie, psychologie de la santé, développement, sociale.</li>
+      <li><b>Psychiatre</b> = médecin, seul à prescrire ; <b>psychologue</b> = master, suivi psychothérapeutique ; <b>psychométricien</b> = tests standardisés ; échelles <b>indicatives, non diagnostiques</b>.</li>
+      <li><b>Kübler-Ross</b> : déni – colère – marchandage – tristesse – acceptation et reconstruction ; phases non linéaires, pas forcément toutes vécues.</li>
+      <li><b>Worden</b> : 4 tâches — accepter la réalité, traverser la douleur, s'adapter à l'environnement sans le défunt, réinvestir en gardant un lien.</li>
+      <li><b>Deuil compliqué ou prolongé</b> : au-delà de 12 mois (DSM-5-TR) ; <b>deuil pathologique</b> : manifestations psychiatriques ; deuil normal : 1 à 2 ans.</li>
+      <li><b>M. Dupont</b> : déni le premier jour, colère le mois suivant, marchandage (« fais qu'elle revienne »), tristesse ensuite — aucune acceptation dans la vignette.</li>
+      <li><b>M. Marin</b> : ce n'est pas un déni mais un <b>coping d'évitement</b> (le déni est inconscient et involontaire).</li>
+      <li><b>Coping</b> : centré sur le problème + centré sur les émotions = favorables ; évitement = délétère à long terme (Lazarus et Folkman).</li>
+      <li><b>Selye</b> : le stress est la réponse de l'organisme à toute sollicitation ; réaction non spécifique ; alarme, résistance, épuisement.</li>
+      <li><b>Stéréotype</b> (croyance, jugement catégoriel, Leyens) ≠ <b>préjugé</b> (attitude, jugement de valeur, Allport) ≠ <b>discrimination</b> (inégalité de traitement) ≠ <b>stigmatisation</b> (exclusion).</li>
+      <li><b>Âgisme</b> (Butler) et <b>grossophobie</b> : Mme Martin « trop âgée pour comprendre » alors qu'elle n'a aucun déficit cognitif ; Mme Dubois « éthylique donc exagérant sa douleur » → ralentissement de prise en charge.</li>
+      <li><b>Groupe</b> : au moins trois personnes, but commun, interdépendance, structuration, structure formelle et informelle ; étapes : formation, lancement, régularisation, exécution, clôture.</li>
+      <li><b>Bouc émissaire</b> = responsable de tous les dysfonctionnements, révélateur de conflits latents ; <b>opposant</b> = contradicteur, pas déviant ; <b>étranger</b> = de passage (l'étudiant en stage) ; <b>nouveau</b> = s'intègre durablement.</li>
+      <li><b>Durkheim</b> : fait social = extériorité, contrainte, inévitabilité. <b>Jodelet</b> : représentation sociale = noyau central + système périphérique ; fonctions : savoir, identité, orientation, justification.</li>
+      <li><b>Division du travail</b> = qui fait quoi ; <b>délégation</b> = transfert d'activité avec responsabilité ; <b>coordination</b> = articulation autour du patient ; <b>hiérarchie</b> = autorité verticale ; <b>coopération</b> = ajustement mutuel selon les compétences.</li>
+      <li><b>Collaboration interprofessionnelle</b> : intentionnelle, structurée, entre disciplines différentes, centrée sur les besoins du patient ; référence 2026 : domaine D, compétence 9 (coopération).</li>
+      <li><b>Travail dirigé</b> : chaque fois la même trilogie — remarquer, interpréter avec les concepts, intervenir.</li>
+    </ol>
+  </div>
+
+  <footer>Fiche générée à partir des cours et travaux dirigés IFSI de Savoie — UE B.2 Sciences humaines et sociales (promotion 2029) · Ctrl+P / ⌘+P pour imprimer en PDF</footer>
+</div>
+</body>
+</html>

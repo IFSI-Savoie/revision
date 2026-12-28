@@ -705,5 +705,16 @@
   "status": "DONE",
   "fiche": "fiches/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-2-sciences-humaines-et-sociales/sociologie_interprofessionnalite/",
   "quiz": "quiz/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-2-sciences-humaines-et-sociales/sociologie_interprofessionnalite/"
+ },
+ {
+  "module": "Sciences humaines et sociales — cours et travaux dirigés",
+  "domaine": "Domaine B « Pratiques cliniques infirmières, qualité et gestion des risques »",
+  "ue": "UE B.2 « Sciences humaines et sociales » (Élisabeth)",
+  "slug": "sciences_humaines_s1",
+  "dslug": "domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques",
+  "uslug": "ue-b-2-sciences-humaines-et-sociales",
+  "status": "DONE",
+  "fiche": "fiches/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-2-sciences-humaines-et-sociales/sciences_humaines_s1/",
+  "quiz": "quiz/domaine-b-pratiques-cliniques-infirmieres-qualite-et-gestion-des-risques/ue-b-2-sciences-humaines-et-sociales/sciences_humaines_s1/"
  }
 ]
