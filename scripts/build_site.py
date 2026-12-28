@@ -7,7 +7,7 @@ Sortie  : ~/Sites/ifsi-revisions (index.html, pages UE/modules, fiches/, quiz/, 
 Le score des quiz est enregistré dans localStorage du navigateur (injection dans les
 copies uniquement — les originaux du Drive restent intacts).
 """
-import json, os, re, shutil, time, unicodedata
+import json, os, re, shutil, sys, time, unicodedata
 
 try:
     from paths import DRIVE, STATUS
@@ -249,13 +249,49 @@ def init_analytics():
                "top_pages": [], "domains": []},
               open(apath, "w"), ensure_ascii=False, indent=1)
 
+def orphan_modules(catalog, mods):
+    """Modules présents sur le site (stats.json) mais absents de STATUS.
+
+    Le générateur fait shutil.rmtree sur fiches/ et quiz/ : un module du site
+    qui n'est pas dans STATUS (ex. les 4 modules de l'UE B.2, ajoutés à la
+    main) disparaîtrait au rebuild sans avertissement. On refuse de démarrer
+    dans ce cas, sauf avec --force.
+    """
+    known = {(slug(m["module"]),) for m in mods}
+    known_rel = set()
+    for m in mods:
+        parts = [p for p in m["relpath"].split("/") if p.strip()]
+        if len(parts) > 1:
+            known_rel.add((slug(parts[0]), slug(parts[1]), slug(m["module"])))
+    out = []
+    for e in catalog:
+        if (e.get("dslug"), e.get("uslug"), e.get("slug")) not in known_rel:
+            out.append(e)
+    return out
+
+
 def main():
-    for sub in ["fiches", "quiz"]:
-        shutil.rmtree(os.path.join(SITE, sub), ignore_errors=True)
-        os.makedirs(os.path.join(SITE, sub))
+    force = "--force" in sys.argv
+    catalog_path = os.path.join(SITE, "stats.json")
+    catalog_exists = os.path.exists(catalog_path)
     status = json.load(open(STATUS))
     mods = status if isinstance(status, list) else status.get("modules", status)
     keys = progress_keys(mods)
+    if catalog_exists and not force:
+        try:
+            prev = json.load(open(catalog_path, encoding="utf-8"))
+        except Exception:
+            prev = []
+        missing = orphan_modules(prev, mods)
+        if missing:
+            print("ABANDON : %d module(s) du site ne figurent pas dans le STATUS." % len(missing))
+            for e in missing:
+                print("  -", e.get("module"), "(%s/%s)" % (e.get("uslug"), e.get("slug")))
+            print("Les ajouter au STATUS, ou relancer avec --force pour les supprimer.")
+            return 1
+    for sub in ["fiches", "quiz"]:
+        shutil.rmtree(os.path.join(SITE, sub), ignore_errors=True)
+        os.makedirs(os.path.join(SITE, sub))
     catalog, skipped, domains = [], [], {}
     for m in mods:
         src_dir = os.path.join(DRIVE, m["relpath"])
