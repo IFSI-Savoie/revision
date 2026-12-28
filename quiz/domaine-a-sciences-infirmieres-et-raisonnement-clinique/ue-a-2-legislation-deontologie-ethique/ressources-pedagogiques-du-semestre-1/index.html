@@ -110,7 +110,7 @@ var WORKER_URL = "https://ifsi-stats-worker.ifsi-savoie.workers.dev";
 <script>
 var QUESTIONS = [
   { q:"Un patient décède. Sa fille demande à consulter le dossier médical « pour comprendre ». Dans quel cas les ayants droit peuvent-ils y accéder ?",
-    opts:["Uniquement pour 3 motifs : connaître les causes du décès, faire valoir leurs droits, défendre la mémoire du défunt","Toujours, en qualité d'héritiers","Uniquement si le médecin de famille donne son accord","Jamais : le secret survit au décès dans tous les cas"],a:0,
+    opts:["Uniquement pour 3 motifs : connaître les causes du décès, faire valoir leurs droits, défendre la mémoire du défunt", "Toujours, en qualité d'héritiers, sans avoir à préciser le motif de cette demande auprès de l'établissement", "Uniquement si le médecin de famille donne son accord écrit et si le patient ne s'y était pas opposé de son vivant", "Jamais : le secret professionnel survit au décès dans tous les cas, sans aucune exception possible"],a:0,
     ex:"Trois motifs exactement (L. 1111-7 CSP) — sauf opposition exprimée par la personne de son vivant. « Toujours » et « jamais » sont les deux pièges extrêmes classiques." },
   { q:"Quel délai encadre la communication du dossier médical à un patient qui en fait la demande écrite ?",
     opts:["Immédiatement, sans délai","15 jours ouvrés à compter de la demande","Au plus tôt après 8 jours de réflexion et au plus tard dans 2 mois, dans tous les cas","Au plus tôt après 48 h de réflexion et au plus tard dans les 8 jours"],a:3,
@@ -143,7 +143,7 @@ var QUESTIONS = [
     opts:["R. 4311-5 et R. 4311-6","L. 4311-1 et R. 4311-7","R. 4311-7 et R. 4311-4","R. 4311-4 et R. 4311-7"],a:3,
     ex:"Rôle propre = R. 4311-4 ; prescription = R. 4311-6 (signature : médecin, sage-femme ou IPA) ; confier un acte = R. 4311-5 (la responsabilité de l'IDE demeure engagée) ; urgence = R. 4311-7 (gestes conservatoires décidés SEUL, compte-rendu écrit daté et signé annexé au dossier). Ne pas inverser 5 et 7." },
   { q:"Concernant la réforme 2025-2026 du cadre d'exercice, quel duo est correct ?",
-    opts:["La loi n° 2025-581 redéfinit l'infirmier par ses missions (6, avec raisonnement clinique et diagnostic), les arrêtés du 26 juin 2026 fixent actes/soins et prescriptions","La loi n° 2025-581 redéfinit l'infirmier par une liste d'actes, l'arrêté du 26 juin 2026 fixe les missions","Le décret n° 2025-1306 a modifié l'article L. 4311-1 du CSP","Le renouvellement d'une contraception orale par l'IDE est possible pour 12 mois renouvelables"],a:0,
+    opts:["La loi n° 2025-581 redéfinit l'infirmier par ses missions (6, avec raisonnement clinique et diagnostic), les arrêtés du 26 juin 2026 fixent actes/soins et prescriptions", "La loi n° 2025-581 redéfinit l'infirmier par une liste d'actes, et l'arrêté du 26 juin 2026 fixe les missions", "Le décret n° 2025-1306 a modifié l'article L. 4311-1 du CSP pour y inscrire les 6 missions de l'infirmier", "Le renouvellement d'une contraception orale par l'IDE est possible pour 12 mois renouvelables sur ordonnance"],a:0,
     ex:"Chaîne exacte : LOI 2025-581 (27 juin 2025) modifie L. 4311-1 → définition par MISSIONS (6) ; décret 2025-1306 (24 déc. 2025) ; arrêtés du 26 juin 2026 (actes + prescriptions). Contraception orale : 6 mois MAX, non renouvelable, ordonnance initiale de moins d'un an. Prescription infirmière : inscrite au dossier, sans validation médicale a posteriori." }
 ];
 var cur=0, score=0, answered=false, catScores={};
