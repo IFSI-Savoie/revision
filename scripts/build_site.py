@@ -51,6 +51,31 @@ QUIZ_INJECT = """<script>
 })();
 </script>"""
 
+THEME_HEAD = """<link rel="stylesheet" href="%sassets/theme.css">
+<script src="%sassets/theme.js"></script>
+"""
+
+
+def theme_head(root):
+    """Balises du thème clair/sombre (assets/theme.css + theme.js) pour une page."""
+    return THEME_HEAD % (root, root)
+
+BACK_UE = '<a class="back-ue" href="%s">← Retour vers l\'UE</a>'
+
+
+def add_back_link(html, href):
+    """Insère le bouton « Retour vers l'UE » en tête de la page quiz (dans .wrap)."""
+    link = BACK_UE % href
+    m = re.search(r'<div class="wrap">\n', html)
+    if m:
+        return html[:m.end()] + "  " + link + "\n" + html[m.end():]
+    i = html.find("<body")
+    if i != -1:
+        j = html.find(">", i) + 1
+        return html[:j] + link + "\n" + html[j:]
+    return link + html
+
+
 STYLE = """  :root { --purple:#6d4aff; --purple-dark:#5233cc; --bg:#f6f5ff; --card:#fff; --text:#1c1b2e; --muted:#6b6890; --green:#2e9e5b; --gold:#e5b800; }
   * { box-sizing:border-box; margin:0; padding:0; }
   body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); padding:24px 16px; }
@@ -92,7 +117,7 @@ PAGE = """<!DOCTYPE html>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>%s — Révisions IFSI</title>
 <style>%s</style>
-</head>
+%s</head>
 <body><div class="wrap">%s%s
 <script>%s</script>
 </div></body></html>"""
@@ -207,7 +232,7 @@ def home_page(domains, ue_slugs=None):
                         % (slug(d) + "/" + us + "/index.html", esc(u), ndone, len(mods)))
         body.append("</div>")
     body.append("</nav>")
-    return PAGE % ("Accueil", STYLE, "\n".join(body), "", JS_TRACK % json.dumps(WORKER_URL) + "\n" + JS_PROGRESS_HOME)
+    return PAGE % ("Accueil", STYLE, theme_head(""), "\n".join(body), "", JS_TRACK % json.dumps(WORKER_URL) + "\n" + JS_PROGRESS_HOME)
 
 def ue_page(domains, ue_slugs=None):
     pages = {}
@@ -232,7 +257,7 @@ fetch('../../stats.json').then(r=>r.json()).then(function(cat){
   });
 });"""
             us = (ue_slugs or {}).get((d, u)) or slug(u)
-            pages[(slug(d), us)] = PAGE % (u, STYLE, "\n".join(body), "", JS_TRACK % json.dumps(WORKER_URL) + "\n" + js)
+            pages[(slug(d), us)] = PAGE % (u, STYLE, theme_head(root), "\n".join(body), "", JS_TRACK % json.dumps(WORKER_URL) + "\n" + js)
     return pages
 
 def module_page(m):
@@ -250,7 +275,7 @@ def module_page(m):
         body.append("<a class='link-card' href='%sindex.html'><h2>Quiz</h2><p>12 questions difficiles avec explication des pièges. Le score s'enregistre automatiquement.</p></a>" % (root + m["quiz"]))
     body.append("</div><a class='up' href='%s%s/%s/index.html'>Retour à l'UE</a>"
                 % (root, m["dslug"], m["uslug"]))
-    return PAGE % (m["module"], STYLE, "\n".join(body), "", JS_TRACK % json.dumps(WORKER_URL) + "\n" + JS_MODULE % json.dumps(m.get("key") or m["slug"]))
+    return PAGE % (m["module"], STYLE, theme_head(root), "\n".join(body), "", JS_TRACK % json.dumps(WORKER_URL) + "\n" + JS_MODULE % json.dumps(m.get("key") or m["slug"]))
 
 def init_analytics():
     """Crée/réinitialise analytics.json (instantané vide si première publication)."""
@@ -340,8 +365,11 @@ def main():
         if fiches:
             os.makedirs(fd, exist_ok=True)
             fh = open(os.path.join(src_dir, fiches[0]), encoding="utf-8").read()
+            inject = "<script>" + JS_TRACK % json.dumps(WORKER_URL) + "</script>\n" + theme_head("../../../../")
             if "</head>" in fh:
-                fh = fh.replace("</head>", "<script>" + JS_TRACK % json.dumps(WORKER_URL) + "</script>\n</head>", 1)
+                fh = fh.replace("</head>", inject + "</head>", 1)
+            else:
+                fh = inject + fh
             open(os.path.join(fd, "index.html"), "w", encoding="utf-8").write(fh)
             entry["fiche"] = "fiches/%s/%s/%s/" % (entry["dslug"], entry["uslug"], entry["slug"])
         if quizs:
@@ -350,7 +378,8 @@ def main():
             html = html.replace("let cur=0, score=0", "var cur=0, score=0")
             html = html.replace("const QUESTIONS =", "var QUESTIONS =", 1)
             inject = "<script>" + JS_TRACK % json.dumps(WORKER_URL) + "</script>\n" + QUIZ_INJECT % json.dumps(entry.get("key") or entry["slug"])
-            html = html.replace("</head>", inject + "\n</head>", 1)
+            html = html.replace("</head>", inject + "\n" + theme_head("../../../../") + "</head>", 1)
+            html = add_back_link(html, "../../../../%s/%s/index.html" % (entry["dslug"], entry["uslug"]))
             open(os.path.join(qd, "index.html"), "w", encoding="utf-8").write(html)
             entry["quiz"] = "quiz/%s/%s/%s/" % (entry["dslug"], entry["uslug"], entry["slug"])
         catalog.append(entry)

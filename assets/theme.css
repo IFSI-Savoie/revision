@@ -1,0 +1,87 @@
+/* Thème clair / sombre partagé par toutes les pages du site.
+   Le mode sombre est activé par l'attribut data-theme="dark" posé sur <html> (assets/theme.js). */
+
+#theme-toggle {
+  display: flex; align-items: center; justify-content: center;
+  width: 42px; height: 42px; margin: 0 0 8px auto; padding: 0;
+  border-radius: 999px; border: 2px solid var(--purple);
+  background: var(--card); color: var(--purple);
+  font-size: 1.1rem; line-height: 1; cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .18);
+}
+#theme-toggle:hover { border-color: var(--purple-dark); }
+
+/* Bouton « Retour vers l'UE » des pages quiz */
+.back-ue {
+  display: inline-block; margin: 0 0 14px; padding: 9px 16px;
+  border-radius: 10px; background: var(--purple); color: #fff;
+  text-decoration: none; font-weight: 700; font-size: .9rem;
+}
+.back-ue:hover { background: var(--purple-dark); }
+
+@media print { #theme-toggle { display: none; } }
+
+@media screen {
+  html[data-theme="dark"] {
+    --purple: #b3a0ff;
+    --purple-dark: #cbbfff;
+    --green: #4ecb83;
+    --red: #ff7b7b;
+    --gold: #f0c419;
+    --accent: #f0c419;
+    --bg: #131120;
+    --card: #1e1c33;
+    --text: #ece9fb;
+    --muted: #a8a3cc;
+  }
+
+  html[data-theme="dark"] body { background: var(--bg); color: var(--text); }
+
+  /* Surfaces claires -> sombres */
+  html[data-theme="dark"] .opt,
+  html[data-theme="dark"] a.row,
+  html[data-theme="dark"] .story,
+  html[data-theme="dark"] th,
+  html[data-theme="dark"] .badge,
+  html[data-theme="dark"] .badge.todo { background: #272445; }
+  html[data-theme="dark"] .track,
+  html[data-theme="dark"] .bar-track { background: #2b2850; }
+
+  /* Bordures */
+  html[data-theme="dark"] th,
+  html[data-theme="dark"] td { border-color: #3a3663; }
+  html[data-theme="dark"] td { border-bottom-color: #3a3663; }
+  html[data-theme="dark"] h2.section { border-bottom-color: #3a3663; }
+  html[data-theme="dark"] tr:nth-child(even) td { background: #232141; }
+
+  /* Réponses, explications, conseils */
+  html[data-theme="dark"] .opt.correct { background: #1c3a2a; border-color: var(--green); }
+  html[data-theme="dark"] .opt.wrong { background: #3e1f25; border-color: var(--red); }
+  html[data-theme="dark"] .expl,
+  html[data-theme="dark"] .tip { background: #332d16; }
+  html[data-theme="dark"] .advice { background: #18283f; }
+
+  /* Badges */
+  html[data-theme="dark"] .badge.ok { background: #173a26; color: var(--green); }
+  html[data-theme="dark"] .badge.read { background: #3a3214; color: #f2ce4f; }
+
+  /* Éléments pleins (texte blanc sur violet / vert) */
+  html[data-theme="dark"] .btn,
+  html[data-theme="dark"] .qnum,
+  html[data-theme="dark"] .bar-fill,
+  html[data-theme="dark"] button.mark,
+  html[data-theme="dark"] .back-ue { background: #6d4aff; color: #fff; }
+  html[data-theme="dark"] .btn:hover,
+  html[data-theme="dark"] .back-ue:hover { background: #5233cc; }
+  html[data-theme="dark"] .btn.ghost { background: transparent; color: var(--purple); }
+  html[data-theme="dark"] button.mark.done { background: #2e9e5b; }
+
+  /* Ombres */
+  html[data-theme="dark"] .card,
+  html[data-theme="dark"] .domain,
+  html[data-theme="dark"] .progress-global,
+  html[data-theme="dark"] .status-row,
+  html[data-theme="dark"] .link-card,
+  html[data-theme="dark"] .kpi { box-shadow: 0 4px 18px rgba(0, 0, 0, .45); }
+  html[data-theme="dark"] #theme-toggle { box-shadow: 0 2px 10px rgba(0, 0, 0, .5); }
+}
