@@ -164,6 +164,16 @@ document.getElementById('markBtn').onclick = function(){
 refresh();"""
 
 
+def module_slug(m):
+    """Slug d'un module : « slug » explicite du STATUS, sinon dérivé du nom.
+
+    Certains modules gardent un slug historique court (ex. « psychologie »)
+    différent de slug(module) ; un rebuild doit le conserver, sinon les
+    dossiers et les clés de progression changent.
+    """
+    return m.get("slug") or slug(m["module"])
+
+
 def progress_keys(mods):
     """Clé localStorage par module : le slug, sauf collision entre modules.
 
@@ -174,7 +184,8 @@ def progress_keys(mods):
     from collections import Counter
     def key_parts(m):
         parts = [x for x in m["relpath"].split("/") if x.strip()]
-        return (slug(parts[0]), slug(parts[1]) if len(parts) > 1 else "sans-ue", slug(m["module"]))
+        uslug = m.get("uslug") or (slug(parts[1]) if len(parts) > 1 else "sans-ue")
+        return (slug(parts[0]), uslug, module_slug(m))
     cnt = Counter(k[2] for k in (key_parts(m) for m in mods))
     out = {}
     for m in mods:
@@ -182,7 +193,7 @@ def progress_keys(mods):
         out[(ds, us, sl)] = (us.split("-")[0] + "-" + us.split("-")[1] + "-" + us.split("-")[2] + "-" + sl) if cnt[sl] > 1 else sl
     return out
 
-def home_page(domains):
+def home_page(domains, ue_slugs=None):
     body = ["<header><h1><a href='index.html'>Révisions IFSI</a></h1>",
             "<p>Fiches et quiz de révision — Cours 2026-2029</p></header>",
             "<div class='progress-global'><div class='track'><div class='fill' id='prog-fill'></div></div>",
@@ -191,13 +202,14 @@ def home_page(domains):
         body.append("<div class='domain'><h3>%s</h3>" % esc(d))
         for u, mods in ues.items():
             ndone = sum(1 for m in mods if m["status"] == "DONE")
+            us = (ue_slugs or {}).get((d, u)) or slug(u)
             body.append("<a class='row' href='%s'>%s<span class='cnt'>%d/%d</span></a>"
-                        % (slug(d) + "/" + slug(u) + "/index.html", esc(u), ndone, len(mods)))
+                        % (slug(d) + "/" + us + "/index.html", esc(u), ndone, len(mods)))
         body.append("</div>")
     body.append("</nav>")
     return PAGE % ("Accueil", STYLE, "\n".join(body), "", JS_TRACK % json.dumps(WORKER_URL) + "\n" + JS_PROGRESS_HOME)
 
-def ue_page(domains):
+def ue_page(domains, ue_slugs=None):
     pages = {}
     for d, ues in domains.items():
         for u, mods in ues.items():
@@ -207,7 +219,7 @@ def ue_page(domains):
                     "<div class='crumb'><a href='%sindex.html'>Accueil</a> › %s</div>" % (root, esc(d)),                    "<nav class='cards'><div class='domain'>"]
             for m in mods:
                 body.append("<a class='row' href='%s/index.html'>%s<span class='badge todo' data-slug='%s'>?</span></a>"
-                            % (slug(m["module"]), esc(m["module"]), m.get("key") or m["slug"]))
+                            % (m["slug"], esc(m["module"]), m.get("key") or m["slug"]))
             body.append("</div></nav>")
             js = """
 fetch('../../stats.json').then(r=>r.json()).then(function(cat){
@@ -219,7 +231,8 @@ fetch('../../stats.json').then(r=>r.json()).then(function(cat){
     else { el.className='badge todo'; el.textContent='À faire'; }
   });
 });"""
-            pages[(slug(d), slug(u))] = PAGE % (u, STYLE, "\n".join(body), "", JS_TRACK % json.dumps(WORKER_URL) + "\n" + js)
+            us = (ue_slugs or {}).get((d, u)) or slug(u)
+            pages[(slug(d), us)] = PAGE % (u, STYLE, "\n".join(body), "", JS_TRACK % json.dumps(WORKER_URL) + "\n" + js)
     return pages
 
 def module_page(m):
@@ -262,7 +275,9 @@ def orphan_modules(catalog, mods):
     for m in mods:
         parts = [p for p in m["relpath"].split("/") if p.strip()]
         if len(parts) > 1:
-            known_rel.add((slug(parts[0]), slug(parts[1]), slug(m["module"])))
+            known_rel.add((slug(parts[0]),
+                           m.get("uslug") or slug(parts[1]),
+                           module_slug(m)))
     out = []
     for e in catalog:
         if (e.get("dslug"), e.get("uslug"), e.get("slug")) not in known_rel:
@@ -293,18 +308,29 @@ def main():
         shutil.rmtree(os.path.join(SITE, sub), ignore_errors=True)
         os.makedirs(os.path.join(SITE, sub))
     catalog, skipped, domains = [], [], {}
+    ue_slugs = {}
     for m in mods:
         src_dir = os.path.join(DRIVE, m["relpath"])
         if not os.path.isdir(src_dir):
             skipped.append((m["module"], "dossier introuvable")); continue
-        fiches = [f for f in os.listdir(src_dir) if f.startswith("fiche_") and f.endswith(".html")]
-        quizs = [f for f in os.listdir(src_dir) if f.startswith("quiz_") and f.endswith(".html")]
+        # tri stable et exclusion des copies « Edit conflict » (Proton Drive)
+        def _src(prefix):
+            return sorted(f for f in os.listdir(src_dir)
+                          if f.startswith(prefix) and f.endswith(".html")
+                          and "edit conflict" not in f.lower())
+        fiches = _src("fiche_")
+        quizs = _src("quiz_")
+        if m.get("fiche"):
+            fiches = [f for f in fiches if f == m["fiche"]]
+        if m.get("quiz"):
+            quizs = [f for f in quizs if f == m["quiz"]]
         if not fiches and not quizs:
             skipped.append((m["module"], "pas de fiche/quiz")); continue
         parts = [p for p in m["relpath"].split("/") if p.strip()]
-        entry = {"module": m["module"], "domaine": parts[0], "ue": parts[1] if len(parts) > 1 else "",
-                 "slug": slug(m["module"]), "dslug": slug(parts[0]),
-                 "uslug": slug(parts[1]) if len(parts) > 1 else "sans-ue",
+        entry = {"module": m["module"], "domaine": parts[0],
+                 "ue": m.get("ue") or (parts[1] if len(parts) > 1 else ""),
+                 "slug": module_slug(m), "dslug": slug(parts[0]),
+                 "uslug": m.get("uslug") or (slug(parts[1]) if len(parts) > 1 else "sans-ue"),
                  "status": m.get("status", ""), "fiche": None, "quiz": None}
         _k = keys.get((entry["dslug"], entry["uslug"], entry["slug"]))
         if _k and _k != entry["slug"]:
@@ -329,9 +355,10 @@ def main():
             entry["quiz"] = "quiz/%s/%s/%s/" % (entry["dslug"], entry["uslug"], entry["slug"])
         catalog.append(entry)
         domains.setdefault(entry["domaine"], {}).setdefault(entry["ue"] or "(sans UE)", []).append(entry)
+        ue_slugs[(entry["domaine"], entry["ue"] or "(sans UE)")] = entry["uslug"]
     # pages statiques
-    open(os.path.join(SITE, "index.html"), "w", encoding="utf-8").write(home_page(domains))
-    for (ds, us), html in ue_page(domains).items():
+    open(os.path.join(SITE, "index.html"), "w", encoding="utf-8").write(home_page(domains, ue_slugs))
+    for (ds, us), html in ue_page(domains, ue_slugs).items():
         d = os.path.join(SITE, ds, us); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(html)
     for e in catalog:

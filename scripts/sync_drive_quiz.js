@@ -59,7 +59,8 @@ function main() {
   const DRIVE = drivePath();
   if (!DRIVE || !fs.existsSync(DRIVE)) { console.error('DRIVE introuvable (scripts/paths.py)'); process.exit(2); }
   const siteFiles = walk(QUIZ, n => n === 'index.html').sort();
-  const driveFiles = walk(DRIVE, n => /^quiz_.*\.html$/.test(n));
+  // ignore les copies « Edit conflict » créées par Proton Drive
+  const driveFiles = walk(DRIVE, n => /^quiz_.*\.html$/.test(n) && !/edit conflict/i.test(n));
   const drive = driveFiles.map(f => {
     const html = fs.readFileSync(f, 'utf8');
     return { f, html, loc: locate(html) };
